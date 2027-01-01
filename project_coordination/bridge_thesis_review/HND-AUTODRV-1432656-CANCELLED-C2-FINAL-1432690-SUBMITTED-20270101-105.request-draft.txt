@@ -1,0 +1,110 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432656-CANCELLED-C2-FINAL-1432690-SUBMITTED-20270101-105]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432656-CANCELLED-C2-FINAL-1432690-SUBMITTED-20270101-105",
+  "task_id": "AUTODRV_1432656_CANCELLED_C2_FINAL_1432690_SUBMITTED_20270101_105",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "1432656 CANCELLED (F Exit 271, 17 files preserved @ 8b531ab18) + FRESH REDUCED FINAL Case2 1432690 SUBMITTED ONCE (R longq, template DC5F8DFD, VerifyOnly PASS_BOTH, 27/27 fast tests, Step-0 2,906->6,371 el); 1432671 & 1432672 untouched R 02:36",
+  "timestamp_local": "2027-01-01T15:46:20+01:00",
+  "commit_sha": "55a8f8d1e2e0d1541f1804e3aa4da28206f21364",
+  "branch": "exp/autonomous-driver-v1",
+  "cancelled_1432656_case3_v4_2": {
+    "pbs_job_id": "1432656.mmaster02",
+    "job_state": "F",
+    "exit_status": 271,
+    "obittime": "Fri Jan 1 15:40:44 2027",
+    "walltime": "07:04:57",
+    "cput": "07:30:38",
+    "mem": "53008028kb",
+    "comment": "terminated by pr21vyci@mlogin01.cluster",
+    "reason": "HND-104 authorized qdel: identical 19,127-el wedge=0..3 meshes, repeated c2_a5..a7 coverage aborts inc391-394 (x=14.69..14.97 max_d=1.0), rejected solver 78.51%, mem 53.01/64 GB rising, report-first sequence.",
+    "preserved_commit_sha": "8b531ab18b34d2d83815740e6ac96478fd29c732",
+    "preserved_dir": "results/validation/adaptive_increment_controller_v1/harvest_1432656_cancelled_20270101 (17 files: checkpoint, config_snapshot, cost_accounting, cycle_cost_breakdown csv/json, full_history csv/json, driver.log.jsonl, manifest, pbs, pbs_qstat_x_f_1432656_cancelled.txt, c1_a2 rf_u/energy/prepare_meta/mesh_damage_snapshot, c2_a8 feed/prepare_meta)",
+    "remote_run_dir_deleted": false
+  },
+  "submitted_1432690_case2_reduced_final": {
+    "pbs_job_id": "1432690.mmaster02",
+    "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_FINAL_R1",
+    "pbs_state": "R",
+    "queue": "longq",
+    "elapsed_at_submit": "00:00",
+    "resources": "1 node / 1 task / 64gb / 168:00:00",
+    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v2d030_reduced_fresh_final_r1_lq64_entryq",
+    "template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/REDUCED_FROZEN_FRAMEWORK_TEMPLATE_20270101.json",
+    "template_sha256": "DC5F8DFD13190010663A032B2489BDD77C08229753E653D41D649004942AC1C1",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_reduced_fresh_final_r1.json",
+    "config_sha256": "D6225E0AD55622B35835CA5F26E8AD8D6DECA8C6FC7E185801134410B655EC97",
+    "manifest_sha256": "56617C0EE7C612D54486FDF47AB063EC97ADC02E0654FC11F448A12C15FFC437",
+    "pbs_sha256": "DDF643C65A9A37BBB7DEC1E2FE394C015A188234C4336014F6DD586B1A2F76EE",
+    "bundle_sha256": "A1A87645B91555B1FA6C0A6B562FE43825F22B1025E89934A280FF27EF831D73",
+    "step0": {
+      "initial_coarse_elems": 2906,
+      "refined_elems": 6371,
+      "refined_nodes": 5956,
+      "q4": 4995,
+      "t3": 1376,
+      "disc_elems": 1489,
+      "disc_max_h_over_l0": 0.4239,
+      "annulus_elems": 441,
+      "annulus_max_h_over_l0": 0.4457,
+      "budget_reporting_only": "PASS_TARGET (6,371 <= 14,000)"
+    },
+    "shared_blocks_vs_C1_C3_C4": "reduced_refinement, final_stage_band (false), multi_hotspot, coverage_guard, max_halvings (3), adaptive_advance (disabled), and all executable fields of documented_snap_accept IDENTICAL across C1/C2_FINAL/C3/C4 (only prose .notes differed in C3; C2_FINAL matches C1/C4/template byte-for-byte). No V4.2/V1.1 features.",
+    "config_diff_counts": {"vs_old_c2_reduced": 23, "vs_c1_reduced": 38, "vs_c4_reduced": 45, "vs_c3_reduced": 57},
+    "tests_and_preflight": {
+      "pytest_fast_suite": "25 passed in 3.83s (snap 12/12, reduced+boundary 8/8, coverage/peak 5/5) + 2 passed, 1 deselected in 2.35s (local-patch completion fast subset; heavy test_02 excluded)",
+      "verifyonly": "PASS_BOTH (passed=True, datachecks=PASS_BOTH, active_jobs=2, login notifications verified, compute delivery=UNRESOLVED)",
+      "duplicates_check": "pre-submit qstat: 1432671 & 1432672 only; post-submit qstat: 1432671, 1432672, 1432690 only (zero duplicates)"
+    }
+  },
+  "live_jobs_untouched": {
+    "1432671.mmaster02": "Case 1 reduced fresh R1: R longq 02:36 (untouched)",
+    "1432672.mmaster02": "Case 4 reduced fresh R1: R longq 02:36 (untouched)",
+    "1432690.mmaster02": "Case 2 reduced fresh FINAL R1: R longq 00:00 (just submitted)"
+  },
+  "evidence_manifest": {
+    "commit_sha": "55a8f8d1e2e0d1541f1804e3aa4da28206f21364",
+    "build_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_FINAL_STEP0_PREVIEW_BUILD_20270101.json",
+      "sha256": "09CC8C26D194E5FF8A01C551667F26EDF24D3FD7843F953020BD377E1C0B2698",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/55a8f8d1e2e0d1541f1804e3aa4da28206f21364/results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_FINAL_STEP0_PREVIEW_BUILD_20270101.json"
+    },
+    "config_diff_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_FINAL_CONFIG_DIFF_20270101.json",
+      "sha256": "37461DFBB12A4C67535F9A883F28135B914832D5C9D5761BB27E1224F8A5FF68",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/55a8f8d1e2e0d1541f1804e3aa4da28206f21364/results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_FINAL_CONFIG_DIFF_20270101.json"
+    },
+    "step0_mesh_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_FINAL_STEP0_PREVIEW_20270101/C2_REDUCED_FRESH_FINAL_V2D030_STEP0_mesh_only.png",
+      "sha256": "6CA09C5482321FD97237183F19F086EB65AF889759804944E8204DC04F8970A2",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/55a8f8d1e2e0d1541f1804e3aa4da28206f21364/results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_FINAL_STEP0_PREVIEW_20270101/C2_REDUCED_FRESH_FINAL_V2D030_STEP0_mesh_only.png"
+    },
+    "step0_damage_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_FINAL_STEP0_PREVIEW_20270101/C2_REDUCED_FRESH_FINAL_V2D030_STEP0_damage_only.png",
+      "sha256": "126A5DEAE39EA7C9F190F1C9D85BC5AB59E66AB3D03BB686DDCC801E4770AE36",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/55a8f8d1e2e0d1541f1804e3aa4da28206f21364/results/validation/adaptive_increment_controller_v1/C2_REDUCED_FRESH_FINAL_STEP0_PREVIEW_20270101/C2_REDUCED_FRESH_FINAL_V2D030_STEP0_damage_only.png"
+    },
+    "cancelled_1432656_commit": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/commit/8b531ab18b34d2d83815740e6ac96478fd29c732",
+    "all_links_http_200": true
+  },
+  "model_used": {
+    "coordinator": "Gemini Helium (High)",
+    "subagents": ["flash (Template and Tests Lookup, read-only)", "flash (C1 and C4 Submission Lookup, read-only)"]
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Fresh reduced-frozen FINAL Case2 1432690 just started Step-0 (2,906->6,371 el); solver-coupled peak/cost/severance unproven. Case1 1432671 and Case4 1432672 remain running.",
+    "expected_numerical_result": "Single-framework reduced dataset across C1 (1432671), C2_FINAL (1432690), C3 (baseline), and C4 (1432672); monitor all three live jobs numbers-only every 10 min and harvest immediately on any exit.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. 1) Confirm 1432656 cleanly cancelled (F Exit 271, 17 files preserved @ 8b531ab18, run dir intact). 2) Confirm fresh reduced final Case2 1432690 submitted once from template DC5F8DFD with VerifyOnly PASS_BOTH, 27/27 fast pytest, and Step-0 PNGs clean (6,371 el). 3) Confirm continued numbers-only 10-min monitoring of 1432671, 1432672, 1432690 with immediate harvest on any exit."
+  },
+  "next_check_local": "2027-01-01T15:56:00+01:00"
+}
