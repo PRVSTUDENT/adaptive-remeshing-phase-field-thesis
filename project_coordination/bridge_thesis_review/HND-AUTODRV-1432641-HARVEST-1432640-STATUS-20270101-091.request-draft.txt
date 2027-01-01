@@ -1,0 +1,184 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432641-HARVEST-1432640-STATUS-20270101-091]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432641-HARVEST-1432640-STATUS-20270101-091",
+  "task_id": "AUTODRV_1432641_HARVEST_1432640_STATUS_20270101_091",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "HARVEST 1432641 V4.1 Case2 (Exit 0 FAILED_PREPROCESSING C5 49,928 el > 16k cap; NOT severed; +0.4651% complete peak) + 1432640 V4.1 Case3 live status (R 04:45, c1 S2 inc 3847 complete, extracting 18 GB ODB)",
+  "timestamp_local": "2027-01-01T06:12:00+01:00",
+  "commit_sha": "33f5b4269d1643d53b1ff4c649589c13c9263fe5",
+  "branch": "exp/autonomous-driver-v1",
+  "harvest_1432641_case2_v4_1": {
+    "pbs": {
+      "job_id": "1432641.mmaster02",
+      "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_1_GENERALISED_R1",
+      "state": "F",
+      "exit_status": 0,
+      "walltime": "01:30:35 (5435 s; prompt note 5434 s)",
+      "cput": "01:28:23",
+      "mem": "8825372kb",
+      "exec_host": "mnode005/0",
+      "obittime": "Fri Jan 1 02:54:55 2027",
+      "checkpoint_saved_at_utc": "2027-01-01T01:54:47Z"
+    },
+    "severance_and_termination": {
+      "severance_achieved": false,
+      "driver_status": "FAILED_PREPROCESSING",
+      "termination_reason": "PREPROCESSING_FAILED_PRESERVE_FOR_REVIEW:PREPROCESSING_FAILED:RuntimeError:ELEMENT_BUDGET_EXCEEDED_REVIEW_REQUIRED: final_elems=49928 > review_max=16000; target_max=14000; solver not run",
+      "exit_0_explanation": "Exit 0 reflects clean driver exit after catching the element-budget guard failure; NOT severance.",
+      "root_cause": "V4.1 fixed 1432636's l0 NameError, allowing build_hole_secondary_protection_sectors to run at cycle05_att01_h0 with sector_radius_policy='hole_rim_to_nearest_far_side_boundary'. Ray from hole center (0.65,0.65) along (0.45679,0.88957) hit top edge y=1.0 at radius 0.39344667 mm (3.93x hole radius), building a full far-side half-disc (far_side_cosine_min=0.0) at core_h=0.00375 mm. Mesh jumped 8,001 -> 50,464 (49,928 even at width_scale=0.1; 45,064 Q4 / 4,864 T3 / 47,979 nodes), exceeding review_max=16,000; solver skipped."
+    },
+    "attempts": {
+      "total_rows": 8,
+      "coarse_donor": 1,
+      "accepted_cycle_attempts": 4,
+      "rejected_attempts": 3,
+      "rejected_details": [
+        "cycle03_att01_h0: REJECTED_COVERAGE_GUARD (6371 el, 646.063 s solve, 698.545 s drv) — COVERAGE_COARSE_ELEMENT_AHEAD_4L0_25_ELEMS_MAXH_0.007186MM",
+        "cycle04_att01_h0: REJECTED_COVERAGE_GUARD (7058 el, 712.370 s solve, 778.304 s drv) — COVERAGE_DAMAGE_OUTSIDE_REFINED_2_NODES_MAXD_0.3234; COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.014454MM_1.927L0",
+        "cycle05_att01_h0: REJECTED_COVERAGE_GUARD / FAILED_PREPROCESSING (0.0 s solve, 692.602 s pre / 692.618 s drv) — COVERAGE_GUARD_METRICS_MISSING (budget fail 49,928 > 16,000; solver not run)"
+      ],
+      "rejected_solver_share_pct": 31.68,
+      "rejected_driver_share_pct": 39.96
+    },
+    "peaks_and_terminal": {
+      "fixed_ref_1431472_kN": 0.54471624,
+      "complete_accepted_peak_kN": 0.54724945,
+      "complete_peak_location": "cycle02_att01_h0 step 2 inc 46 u2=0.0051643953 mm",
+      "complete_peak_vs_fixed_pct": 0.4651,
+      "endpoint_retained_peak_kN": 0.54169385,
+      "endpoint_peak_location": "cycle02_att01_h0 end",
+      "endpoint_peak_vs_fixed_pct": -0.5549,
+      "final_accepted_attempt": "cycle04_att02_h0",
+      "final_u2_mm": 0.00576514,
+      "final_rf2_kN": 0.47378868,
+      "terminal_pct_of_complete_peak": 86.5764,
+      "terminal_pct_of_retained_peak": 87.4643,
+      "terminal_pct_of_fixed_ref": 86.9790
+    },
+    "healing_snaps_crack_path": {
+      "d_healing_count_all_8": 0,
+      "h_healing_count_all_8": 0,
+      "min_dd": -9.313225746154785e-10,
+      "min_dh": 0.0,
+      "snaps": "0 documented / 0 snap exceptions (0.00% of attempts); hold RF2 jump range [-0.9799%, 0.0%]",
+      "tip_xy_mm_accepted_c4": [0.57669618725, 0.5302246213],
+      "tip_to_hole_rim_mm": 0.04042646,
+      "hole_arrival": false,
+      "hole_re_nucleation": false,
+      "hole_untouched": true,
+      "right_edge_exit": false,
+      "right_edge_exit_coords": null
+    },
+    "elements_and_zones": {
+      "final_accepted_c4_elems": 8001,
+      "final_accepted_c4_q4_t3_nodes": [5531, 2470, 7039],
+      "max_c5_prep_elems": "50,464 (width_scale=1.0) -> 49,928 (width_scale=0.1, rejected)",
+      "c4_zones": {
+        "core": 2148,
+        "ring1": 1036,
+        "ring2": 988,
+        "transition": 2024,
+        "annulus": 414,
+        "wake": 577,
+        "local_patch": 155,
+        "strict_core_incident": 218,
+        "outside_target_coarse": 3415,
+        "total": 8001
+      }
+    },
+    "cost_comparison": {
+      "total_driver_wall_sec": 5428.593388,
+      "total_driver_wall_h": 1.5079,
+      "total_solver_wall_sec_incl_rejected": 4288.085,
+      "total_solver_wall_h_incl_rejected": 1.1911,
+      "accepted_solver_wall_sec": 2228.531,
+      "coarse_donor_solver_wall_sec": 701.123,
+      "rejected_solver_wall_sec": 1358.432,
+      "rejected_driver_wall_sec": 2169.467,
+      "report_case2_ref": "2.52 h (9,072 s), ~-0.5% peak vs fixed; 1432641 driver is -40.16% (solver -52.73%) ONLY because it stopped unsevered at C5 (u2=0.00576514 mm) — NOT a full-severance speedup",
+      "fixed_ref_1431472": "50,024 el, 204,263 s, peak 0.54471624 kN"
+    },
+    "early_abort_feed": {
+      "credited": false,
+      "status": "PRESENT_BROKEN_NOT_CREDITED",
+      "error": "All 7 run attempts wrote observations=[] with AttributeError:'Repository' object has no attribute 'get'"
+    }
+  },
+  "status_1432640_case3_v4_1": {
+    "pbs_state": "R",
+    "elapsed": "04:45:00",
+    "queue_host": "longq / mnode003",
+    "mem_cput": "40528212kb / 04:39:01 (at 04:43:56)",
+    "accepted_cycle": 0,
+    "active_attempt": "cycle01_att01_h0 (Step-2 Inc 3847/3847 THE ANALYSIS HAS COMPLETED SUCCESSFULLY at 06:10; extracting 18 GB ODB via _extract_odb_AUTOC3_CYCLE01_ATT01_H0.py)",
+    "donor_u2_mm": 0.042878874,
+    "donor_rf2_kN": 3.3872176,
+    "donor_rf2_pct_of_fixed_4_820729": 70.2636,
+    "c1_live_tail_u2_mm": 0.055378874,
+    "c1_live_tail_rf2_kN": 3.9324520,
+    "c1_live_tail_pct_of_fixed_4_820729": 81.5738,
+    "complete_peak_kN_checkpoint": 3.3872176,
+    "endpoint_peak_kN_checkpoint": 3.3872176,
+    "elements": 18453,
+    "healing": "pending postprocess (donor n/a; c1 not yet accepted)",
+    "snaps": "0 (donor only recorded)",
+    "rejected_share": "0.00% (0 rejected attempts)",
+    "total_cost_checkpoint": "3224.694 s driver / 2960.146 s solver (donor only; c1 ~4h not yet rolled into checkpoint)",
+    "tip_exit": "donor tip (10.0, 69.95000075) mm; no right-edge exit",
+    "early_abort_feed": "PRESENT_BROKEN_NOT_CREDITED (observations=[]; AttributeError:'Repository' object has no attribute 'get' on donor and c1)",
+    "note": "Do not disturb 1432640. Next check scheduled 2027-01-01T06:22:00+01:00 to confirm c1 postprocess acceptance and c2 start."
+  },
+  "evidence_manifest": {
+    "commit_sha": "33f5b4269d1643d53b1ff4c649589c13c9263fe5",
+    "overlay_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_RF_u_VS_FIXED_OVERLAY_20270101.png",
+      "sha256": "0D6EBD5FAFA9B7325BDDD15D8255490C145620F4C4C1C568520ACB9DFB426AED",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/33f5b4269d1643d53b1ff4c649589c13c9263fe5/results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_RF_u_VS_FIXED_OVERLAY_20270101.png"
+    },
+    "raw_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_RF_u_VS_FIXED_FROM_ZERO_20270101.csv",
+      "sha256": "C97A0AE41BAC09AF7A66226D2362E75274A009916D571C89E26B99E263FD0E29",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/33f5b4269d1643d53b1ff4c649589c13c9263fe5/results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_RF_u_VS_FIXED_FROM_ZERO_20270101.csv"
+    },
+    "mesh_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_CYCLE04_ATT02_ACCEPTED_mesh_only.png",
+      "sha256": "818AA2820ECDB6075BF681E7F701025013CFB9C5021BC2133D531FDC7A540B28",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/33f5b4269d1643d53b1ff4c649589c13c9263fe5/results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_CYCLE04_ATT02_ACCEPTED_mesh_only.png"
+    },
+    "damage_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_CYCLE04_ATT02_ACCEPTED_damage_only.png",
+      "sha256": "3C085C92A8EFEC8FF9C0BA29389FF78B439970EFD3A9140CC9C8B7F703D0A53C",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/33f5b4269d1643d53b1ff4c649589c13c9263fe5/results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_CYCLE04_ATT02_ACCEPTED_damage_only.png"
+    },
+    "harvest_report_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/HARVEST_1432641_REPORT_20270101.json",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/33f5b4269d1643d53b1ff4c649589c13c9263fe5/results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/HARVEST_1432641_REPORT_20270101.json"
+    },
+    "all_links_http_200": true,
+    "link_check_note": "git ls-remote confirmed 33f5b4269d1643d53b1ff4c649589c13c9263fe5 on origin/exp/autonomous-driver-v1; all 5 URLs returned HTTP 200 (TLS unverified locally due to system clock set to 2027-01-01)."
+  },
+  "model_used": {
+    "coordinator": "Gemini Helium (High) (Antigravity coordinator, verification, harvesting, plotting, commit/push, bridge publish)",
+    "subagents": [
+      "flash (research subagent: Autonomous Driver Explorer — read-only repo/commit/script/ledger survey)"
+    ],
+    "note": "Exact models actually used in this session; no other models invoked."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "1432641 stopped unsevered at C5 preprocessing (hole_sector_0 half-disc r=0.3934 mm blew mesh to 49,928 el > 16,000 review cap, solver skipped). Same hole_sector_0 boundary-ray policy exists in 1432640 (Case3) and could trigger near central hole.",
+    "expected_numerical_result": "Harvest 1432641 images/metrics preserved (+0.4651% complete peak, -0.5549% endpoint peak, 0/0 healing, 0 snaps); next Case2 package should cap/narrow hole_sector_0 (e.g. bounded r_hole + 6*l0 or narrow angular wedge) and include the Repository.get producer hotfix. Monitor 1432640 undisturbed through c1 ODB extraction and c2 start.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Please return a valid CHATGPT_SUPERVISOR_V1 JSON including mandatory 'action' field (DIAGNOSE/CONTINUE/WAIT/STOP). 1) Confirm 1432641 harvest (FAILED_PREPROCESSING at C5, NOT severed; Exit 0 != severance; +0.4651% complete peak; root cause hole_sector_0 r=0.3934 mm to y=1.0). 2) Direct Case2 V4.2 fix for hole_sector_0 sizing (cap radius or angular wedge vs far-side half-disc) + producer hotfix before new submission. 3) Confirm letting 1432640 run undisturbed through c1 ODB extraction and c2+ (note next check 2027-01-01T06:22:00+01:00)."
+  },
+  "next_check_local": "2027-01-01T06:22:00+01:00"
+}

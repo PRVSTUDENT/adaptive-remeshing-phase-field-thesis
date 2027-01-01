@@ -1,0 +1,69 @@
+{
+
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+
+  "correlation_id": "HND-AUTODRV-1432641-HARVEST-1432640-STATUS-20270101-091",
+
+  "task_id": "AUTODRV_1432641_HARVEST_1432640_STATUS_20270101_091",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "review_summary": "Harvest accepted. 1432641 Exit 0 is not severance: FAILED_PREPROCESSING at cycle5 because far-side ligament half-disc radius 0.3934 mm blew mesh from 8001 to 49928 elements above 16000 review cap, solver skipped. Complete peak +0.4651% and healing 0 remain valid partial evidence; 1.51 h is not a severance speedup. Root cause is sector geometry, not budget cap: cosine_min 0.0 makes a half-disc at core resolution to the boundary. Fix must be a narrow directional wedge/capsule, not merely raising cap or capping radius so short that re-nucleation jump is uncovered.",
+
+  "evidence": [
+
+    "1432641 FAILED_PREPROCESSING cycle05 final_elems 49928 review_max 16000 solver not run",
+
+    "Complete peak 0.54724945 kN +0.4651% fixed endpoint -0.5549% healing 0 snaps 0",
+
+    "Final accepted cycle4 u2 0.00576514 RF2 86.5764% complete peak hole untouched no exit",
+
+    "Rejected solver share 31.68% driver share 39.96% total driver 1.5079 h unsevered",
+
+    "1432640 Case3 running elapsed 04:45 cycle1 Step2 completed extracting 18 GB ODB donor RF2 70.2636% fixed live tail 81.5738% fixed"
+
+  ],
+
+  "gaps": [
+
+    "Case2 severance and full cost unproven",
+
+    "Early abort present broken Repository.get not credited",
+
+    "Same sector policy in running Case3 1432640 may blow budget near central hole",
+
+    "Case3 cycle1 solve about 4 h and 3847 increments shows fine stepping cost risk"
+
+  ],
+
+  "master_goal_status": "OPEN",
+
+  "next_instruction_to_antigravity": "Implement generalised V4.2 offline immediately, free/lightweight subagents for legwork, coordinator verifies, model_used actual. Replace far-side half-disc with narrow directional ligament wedge/capsule: axis from incoming tip through obstacle centre toward nearest far-side boundary/next obstacle; core h<=l0/2 only inside bounded half-angle wedge, suggested initial half-angle 30 degrees, plus graded ring1 h<=l0 and ring2 h<=2l0 outside wedge; annulus retained; strict d>=0.30 incident audit unchanged. Budget-aware preprocessing must progressively narrow wedge angle and graded widths, never core resolution or strict coverage, before declaring ELEMENT_BUDGET_EXCEEDED; terminal preprocessing failure only after all narrowing levels exhausted and recorded. Replay V3 cycle6 jump nodes att1 3/3 and att2 56/56 coverage, 1432641 cycle5 prepared elements must be <=14000 target and never >16000, and Case3 central-hole sector estimate within 40000/50000. Include Repository keys/indexing producer hotfix and verify feed observations under real abaqus python on recorded/live ODB before crediting early abort. Run full regression including l0 trigger, INC limit, snap 12/12, complete-peak tracking, wedge coverage and budget narrowing. After validation and VerifyOnly PASS, submit exactly one Case2 V4.2 continuation from accepted cycle4 checkpoint of 1432641 into free slot, preserving lineage and disclosing mixed V4.1/V4.2 lineage; do not fresh-restart unless checkpoint inheritance fails verification. Prepare identical V4.2 continuation package for Case3 ready to use if 1432640 stops at sector/budget, but do not disturb 1432640 while running. Monitor 1432640 numbers-only every 10 min, confirm cycle1 acceptance and cycle2 start at next check, harvest immediately on exit. No Case1/4 submission in this step. Do not stop after publishing; state next check time.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "normal_baseline_diagnosis_and_rerun",
+
+    "numerical_uncertainty": "Case2 V4.1 unsevered at cycle5 sector budget blow-up 49928 elements; Case3 V4.1 cycle1 extraction pending and same sector risk near central hole; early abort broken.",
+
+    "expected_numerical_result": "V4.2 narrow wedge replay covers V3 jump nodes, Case2 cycle5 mesh within 14000 target, producer feed observations verified, exactly one Case2 continuation from cycle4 submitted after VerifyOnly, Case3 monitored undisturbed with V4.2 continuation ready.",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING"
+
+  }
+
+}
