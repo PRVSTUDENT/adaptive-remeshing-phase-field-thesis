@@ -1,0 +1,165 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C2-C6-ACCEPTED-C3-LOCALPATCH2-20270101-098]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C2-C6-ACCEPTED-C3-LOCALPATCH2-20270101-098",
+  "task_id": "AUTODRV_C2_C6_ACCEPTED_C3_LOCALPATCH2_20270101_098",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "Material milestone: Case2 1432659 c6 ACCEPTED (RF2 0.45095728=82.4043% peak, 13,530 elems <=14,000, healing0 snaps0, solver874.76s coverage[]) + c7 actual advance0.0003 matches logged; Case3 1432656 c2 att2 early-abort/rejected coverage4 outside maxd1.0 and local-patch level2 retry (3 packed centres from7 nodes) attempt3 started",
+  "timestamp_local": "2027-01-01T10:06:00+01:00",
+  "commit_sha": "a267a8d893113c1d6e39d14cbfb8fdbdbf2579a9",
+  "branch": "exp/autonomous-driver-v1",
+  "hnd097_followup": "HND097 valid APPROVE/CONTINUE; next material progression monitored without intervention.",
+  "1432659_case2": {
+    "accepted_cycles": 6,
+    "current_cycle": 7,
+    "c6_accepted": {
+      "attempt": "cycle06_att01_h0_r2",
+      "u2_end_mm": 0.00666514,
+      "rf2_end_kN": 0.45095728,
+      "rf2_pct_complete_peak": 82.4043,
+      "complete_peak_kN": 0.54724945,
+      "endpoint_peak_kN": 0.54169385,
+      "elems": 13530,
+      "healing": "0/0",
+      "snaps": 0,
+      "solver_wall_sec": 874.759106,
+      "preprocessing_wall_sec": 253.198598,
+      "coverage_reasons": [],
+      "tip_xy_mm": [
+        0.61056442974,
+        0.55810421515
+      ],
+      "secondary_components": 0
+    },
+    "c6_prepare": {
+      "advance_actual_mm": 0.0003,
+      "advance_logged_mm": 0.0003,
+      "elems": 13530,
+      "wedge_level": 4,
+      "width_scale": 0.05,
+      "local_patch_level": 0,
+      "feed_last_inc": 26,
+      "feed_outside": 0
+    },
+    "c7": {
+      "attempt": "cycle07_att01_h0_r2",
+      "actual_advance_mm": 0.0003,
+      "logged_adaptive_advance_mm": 0.0003,
+      "match": true,
+      "target_u2_mm": 0.0069651429,
+      "reasons": [
+        "RF_SLOPE_SIGN_CHANGE",
+        "RF_RISING_AFTER_FALL",
+        "TIP_WITHIN_6L0_OF_OBSTACLE"
+      ]
+    },
+    "cost": {
+      "accepted_cycle_attempts_count": 6,
+      "accepted_solver_wall_sec": 4559.44,
+      "rejected_attempts_count": 4,
+      "rejected_solver_wall_sec": 2636.025,
+      "total_driver_wall_sec": 9771.803824,
+      "total_driver_wall_min": 162.86,
+      "total_solver_wall_incl_rejected_sec": 7896.587
+    }
+  },
+  "1432656_case3": {
+    "accepted_cycles": 1,
+    "current_cycle": 2,
+    "attempt": "cycle02_att03_h0_r1 local_patch_level2 retry",
+    "att2_outcome": {
+      "attempt": "cycle02_att02_h0_r1",
+      "status": "REJECTED_COVERAGE_GUARD",
+      "early_abort": true,
+      "early_abort_reasons": [
+        "EARLY_ABORT_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_1.0000",
+        "EARLY_ABORT_COARSE_H_INCIDENT_1"
+      ],
+      "flag_increment": 314,
+      "outside_nodes": 4,
+      "max_d": 1.0,
+      "coarse_incident": 1,
+      "solver_wall_sec": 2342.884063,
+      "preprocessing_wall_sec": 275.75263,
+      "elems": 18564
+    },
+    "remedy_level2": {
+      "local_patch_level": 2,
+      "candidate_centers": 3,
+      "centers_count": 3,
+      "centers_mm": [
+        [
+          12.53787612915039,
+          69.80355834960938
+        ],
+        [
+          12.400038719177246,
+          70.19766235351562
+        ],
+        [
+          12.67314338684082,
+          69.41986846923828
+        ]
+      ],
+      "radius_mm": 0.285,
+      "previous_level": 1,
+      "sources": {
+        "damage_outside_refined": 7
+      },
+      "skipped_hole_clearance_exempt_centers": 0,
+      "attempt3_start_utc": "2027-01-01T09:03:13Z",
+      "advance_actual_mm": 0.0125,
+      "advance_logged_mm": 0.00625,
+      "no_terminal_stop": true
+    },
+    "cost": {
+      "accepted_cycle_attempts_count": 1,
+      "accepted_solver_wall_sec": 6253.099,
+      "rejected_attempts_count": 3,
+      "rejected_solver_wall_sec": 18164.049,
+      "total_driver_wall_sec": 30703.708895,
+      "total_driver_wall_min": 511.73,
+      "total_solver_wall_incl_rejected_sec": 27377.293
+    }
+  },
+  "honest_gaps": [
+    "1432656 c2 local-patch level2 retry just started; no prepared element count yet; acceptance pending; nominal advance0.0125 vs logged0.00625 persists in old live bundle.",
+    "1432659 c6 accepted with actual/logged0.0003 fine; c7 started actual0.0003; linear_hold peak accuracy and coarse activation still not fully proven.",
+    "Costs high; severance unproven; no thesis replacement."
+  ],
+  "next_check_local": "2027-01-01T10:12:00+01:00",
+  "monitor_policy": "numbers-only every10min; confirm 1432656 c2 local-patch level2 retry prepared elements/coverage/solve and 1432659 c7; harvest immediately on any exit; publish PAD only exit/material milestone; continue",
+  "evidence_urls": {
+    "live_monitor_report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a267a8d893113c1d6e39d14cbfb8fdbdbf2579a9/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_1004/LIVE_MONITOR_1432656_1432659_20270101_1004.json",
+    "case2_history": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a267a8d893113c1d6e39d14cbfb8fdbdbf2579a9/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_1004/1432659_full_history.json",
+    "case2_cost": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a267a8d893113c1d6e39d14cbfb8fdbdbf2579a9/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_1004/1432659_cost_accounting.json",
+    "case3_history": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a267a8d893113c1d6e39d14cbfb8fdbdbf2579a9/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_1004/1432656_full_history.json",
+    "case3_cost": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a267a8d893113c1d6e39d14cbfb8fdbdbf2579a9/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_1004/1432656_cost_accounting.json",
+    "case3_feed": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a267a8d893113c1d6e39d14cbfb8fdbdbf2579a9/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_1004/c3_att2_feed.json"
+  },
+  "all_links_checked_http_200": true,
+  "model_used": {
+    "coordinator": "DeepSeek coordinator current Command Code session: decisions/gates/verification/monitoring/commit/handoff",
+    "subagents": [
+      "stealth/crux-alpha:free live audit",
+      "stealth/glyph-cluster:free stepping-cost audit",
+      "reflection/beam-contributor:free state audit"
+    ],
+    "note": "Actual models used in this session"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "1432659 c6 accepted u2.00666514 RF2.45095728=82.4043% peak elems13530 healing0 snaps0 solver874.759; c7 advance0.0003 actual=logged; 1432656 c2 att2 early-abort coverage4 outside localpatch2 attempt3 started; acceptance pending.",
+    "expected_numerical_result": "Monitor both every10min; verify 1432656 c2 level2 retry and 1432659 c7; harvest immediately on exit.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Confirm c6 acceptance/c7 safe advance0.0003 and Case3 early-abort/local-patch level2 retry; continue monitoring without intervention; next check10:12."
+  }
+}
