@@ -1,0 +1,37 @@
+{
+  "schema": "SURROGATE_CASE3_60M_TRIAL_REVIEW_20270101_V1",
+  "job_id": "1432720.mmaster02",
+  "label": "NON-EQUIVALENT Case3 surrogate (10x scaled geometry, 6.5x12 mm, l0=0.057, Gc/5, displacement/advance /10; never equivalent to full Case3)",
+  "elapsed_min_at_snapshot": 58,
+  "snapshot_time": "2027-01-01T22:42:00+01:00",
+  "pbs_state": "R longq elapsed 00:58",
+  "accepted_cycles": 5,
+  "current_cycle": 6,
+  "current_attempt": "cycle06_att01_h0 Step-1/Step-2 startup; prepare advance 0.000625",
+  "accepted_advances_mm": [
+    {"cycle": 1, "attempt": "cycle01_att01_h0", "u2_end_mm": 0.005425, "rf2_kN": 0.4262334, "advance_mm": 0.000625, "elems": 12225, "fine_triggers": ["NEAR_INITIATION", "NEAR_PEAK"]},
+    {"cycle": 2, "attempt": "cycle02_att01_h0", "u2_end_mm": 0.00605, "rf2_kN": 0.47164604, "advance_mm": 0.000625, "elems": 12225, "fine_triggers": ["NEAR_INITIATION", "NEAR_PEAK"]},
+    {"cycle": 3, "attempt": "cycle03_att01_h0", "u2_end_mm": 0.006675, "rf2_kN": 0.51556836, "advance_mm": 0.000625, "elems": 12225, "fine_triggers": ["NEAR_INITIATION", "NEAR_PEAK"]},
+    {"cycle": 4, "attempt": "cycle04_att01_h0", "u2_end_mm": 0.0073, "rf2_kN": 0.55726926, "advance_mm": 0.000625, "elems": 12225, "fine_triggers": ["NEAR_INITIATION", "NEAR_PEAK"]},
+    {"cycle": 5, "attempt": "cycle05_att02_h1", "u2_end_mm": 0.0076125, "rf2_kN": 0.57100056, "advance_mm": 0.0003125, "halving_level": 1, "elems": 12260, "fine_triggers": ["NEAR_PEAK"]}
+  ],
+  "accepted_total_advance_cycles1_5_mm": 0.0028125,
+  "trigger_count": 0,
+  "cap_governed_count": 0,
+  "rejections": [
+    {"cycle": 5, "attempt": "cycle05_att01_h0", "status": "REJECTED_COVERAGE_GUARD", "reason": "COVERAGE_GUARD_METRICS_MISSING", "elems": 12260, "rejected_solver_wall_sec": 331.167, "remedy": "halve advance 0.000625 -> 0.0003125 (h1), exact previous accepted donor cycle04_att01_h0; cycle05_att02_h1 accepted"}
+  ],
+  "rejection_count": 1,
+  "attempt_count": 6,
+  "rejected_attempt_share_pct": 16.6667,
+  "rejected_solver_wall_share_pct": 10.0322,
+  "cost": {"accepted_solver_wall_sec": 929.018, "rejected_solver_wall_sec": 331.167, "coarse_donor_solver_wall_sec": 2041.554, "total_solver_wall_sec_incl_rejected": 3301.739, "total_driver_wall_sec": 3606.891823, "total_driver_wall_min": 60.11, "monitoring_overhead_sec_total_cost_rows": 0.0, "note": "cost-row overhead total is 0.0 (pre-trigger/donor overhead not rolled up); independently donor feed at 30m was 126.915154 s / 100 probes and cycle6 startup feed 1.198239 s / 2 probes; report separately"},
+  "monitoring_overhead": {"donor_30m_feed_sec": 126.915154, "donor_30m_probes": 100, "cycle6_start_feed_sec": 1.198239, "cycle6_start_probes": 2},
+  "healing": {"d_healing_count": 0, "h_healing_count": 0},
+  "snaps": 0,
+  "tiny_loop": false,
+  "preprocessing_repeat": false,
+  "progress": "5 accepted cycles, cycle6 running",
+  "hard_review_decision": "CONTINUE: single non-recurring rejection (COVERAGE_GUARD_METRICS_MISSING) remedied by halving and accepted; rejected solver-cost share 10.03% (<15%) though attempt-count share 1/6=16.67% (>15%; disclosed); no tiny loop, no preprocessing repeat, clear progress; label remains NON-EQUIVALENT; next 10min checks and harvest on exit.",
+  "next_check": "2027-01-01T23:00:00+01:00"
+}
