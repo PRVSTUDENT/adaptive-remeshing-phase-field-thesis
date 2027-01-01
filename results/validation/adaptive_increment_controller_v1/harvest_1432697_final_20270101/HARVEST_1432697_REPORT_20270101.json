@@ -1,0 +1,187 @@
+{
+  "schema": "HARVEST_1432697_CASE2_V1_1_R2_STOPPED_PREPROCESSING_20270101_V1",
+  "date": "2027-01-01",
+  "job_id": "1432697.mmaster02",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2",
+  "pbs": {
+    "state": "F",
+    "exit_status": 0,
+    "walltime": "01:07:23",
+    "cput": "01:06:30",
+    "mem": "7371384kb",
+    "exec_host": "mnode005/0",
+    "obittime": "Fri Jan 1 19:34:08 2027"
+  },
+  "termination": {
+    "severed": false,
+    "status": "FAILED_PREPROCESSING",
+    "termination_reason": "PREPROCESSING_FAILED_PRESERVE_FOR_REVIEW:PREPROCESSING_FAILED:RuntimeError:LOCAL_PATCH_H_GUARD_UNSATISFIED: receiver local-patch h_target not reached (centers=4, covered=2, max_min_h_at_centers_mm=0.002280770274651217, pending_elems=0, pending_max_h_mm=None, core_incident_coarse_nodes=0, h_allowed_mm=0.00375, iterations_used=2, cap=10)",
+    "accepted_cycles": 9,
+    "current_cycle": 10,
+    "active_attempt_at_exit": "cycle10_att01_h0 SOLVER_FAILED 0 s / COVERAGE_GUARD_METRICS_MISSING; driver preserved preprocessing failure after LOCAL_PATCH_H_GUARD_UNSATISFIED",
+    "no_resubmission_by_coordinator": true,
+    "right_edge_exit": false
+  },
+  "peaks": {
+    "fixed_ref_1431472_peak_kN": 0.54471624,
+    "complete_peak_kN": 0.55132741,
+    "complete_peak_location": {
+      "cycle": 4,
+      "attempt_id": "cycle04_att01_h0",
+      "step": 2,
+      "increment": 23,
+      "u2_mm": 0.0052513929
+    },
+    "endpoint_peak_kN": 0.54712721,
+    "complete_peak_vs_fixed_pct": 1.213690636431175,
+    "endpoint_peak_vs_fixed_pct": 0.44261026621861266,
+    "terminal_accepted_c9_u2_mm": 0.00599014,
+    "terminal_accepted_c9_rf2_kN": 0.42610492,
+    "terminal_pct_of_complete_peak": 77.28709153060248,
+    "terminal_pct_of_fixed_peak": 78.2251177236794
+  },
+  "elements": {
+    "final_accepted_elems": 7367,
+    "q4": 5127,
+    "t3": 2240,
+    "nodes": 6520,
+    "tip_xy_mm": [
+      0.608249,
+      0.559133
+    ]
+  },
+  "cycles_triggers": {
+    "accepted_cycles": 9,
+    "stop_and_accept_accepted_cycles": 5,
+    "trigger_history": [
+      {
+        "cycle": 5,
+        "attempt_id": "cycle05_att01_h0",
+        "reasons": [
+          "STOP_AND_ACCEPT_HS0_D50_WITHIN_1.500L0_AT_1.425L0"
+        ],
+        "stop_step": 2,
+        "stop_inc": 33,
+        "planned_advance_mm": 0.0003,
+        "actual_advance_mm": 0.00012375,
+        "solver_wall_sec": 324.228011
+      },
+      {
+        "cycle": 6,
+        "attempt_id": "cycle06_att01_h0",
+        "reasons": [
+          "STOP_AND_ACCEPT_HS0_D50_WITHIN_1.500L0_AT_1.143L0"
+        ],
+        "stop_step": 2,
+        "stop_inc": 48,
+        "planned_advance_mm": 0.0003,
+        "actual_advance_mm": 0.00018,
+        "solver_wall_sec": 441.274783
+      },
+      {
+        "cycle": 7,
+        "attempt_id": "cycle07_att01_h0",
+        "reasons": [
+          "STOP_AND_ACCEPT_HS0_D30_REACHES_GT_HALF_BOUNDARY"
+        ],
+        "stop_step": 2,
+        "stop_inc": 33,
+        "planned_advance_mm": 0.0003,
+        "actual_advance_mm": 0.00012375,
+        "solver_wall_sec": 379.788168
+      },
+      {
+        "cycle": 8,
+        "attempt_id": "cycle08_att01_h0",
+        "reasons": [
+          "STOP_AND_ACCEPT_HS0_D30_REACHES_GT_HALF_BOUNDARY"
+        ],
+        "stop_step": 2,
+        "stop_inc": 1,
+        "planned_advance_mm": 0.0003,
+        "actual_advance_mm": 3.75e-06,
+        "solver_wall_sec": 129.014935
+      },
+      {
+        "cycle": 9,
+        "attempt_id": "cycle09_att01_h0",
+        "reasons": [
+          "STOP_AND_ACCEPT_HS0_D50_WITHIN_1.589L0_AT_1.430L0"
+        ],
+        "stop_step": 2,
+        "stop_inc": 25,
+        "planned_advance_mm": 0.0003,
+        "actual_advance_mm": 9.375e-05,
+        "solver_wall_sec": 325.187302
+      }
+    ],
+    "safety_rejections": 1,
+    "rejection_history": [
+      {
+        "attempt_id": "cycle10_att01_h0",
+        "cycle": 10,
+        "status": "REJECTED_COVERAGE_GUARD",
+        "solver_status": "SOLVER_FAILED",
+        "rejection_reasons": [
+          "COVERAGE_GUARD_METRICS_MISSING"
+        ],
+        "solver_wall_sec": 0.0
+      }
+    ]
+  },
+  "healing_snaps": {
+    "d_healing_count": 0,
+    "h_healing_count": 0,
+    "snaps": 0,
+    "snap_exception_applied": false
+  },
+  "cost": {
+    "accepted_solver_wall_sec_c1_c4": 1302.15,
+    "accepted_stop_and_accept_solver_wall_sec_c5_c9": 1599.493199,
+    "coarse_donor_solver_wall_sec": 738.332,
+    "genuine_rejected_solver_wall_sec": 0,
+    "total_solver_wall_sec_incl_stop_and_accept": 3639.975,
+    "total_driver_wall_sec": 4036.413837,
+    "total_driver_wall_h": 1.1212260658333333,
+    "genuine_rejected_share_pct": 0.0,
+    "cost_accounting_bug_disclosed": "totals.rejected_solver_wall_sec=1599.493 lumps accepted STOP_AND_ACCEPT solver plus c10 preprocessing 0 s; corrected actual rejected solver=0 s, 0.0%; accepted solver corrected=2901.643199"
+  },
+  "monitoring_overhead": {
+    "total_sec": 188.082,
+    "probes": 198,
+    "note": "summed from all V1.1 live feeds through c9 (donor + c1-c9; c10 failed preprocessing no feed); cost rows omit overhead"
+  },
+  "evidence": {
+    "raw_from_zero_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432697_final_20270101/C2_V1_1_R2_1432697_RF_u_VS_FIXED_FROM_ZERO_20270101.csv",
+      "sha256": "57BC0EDA6DF0085C0C1885993ED6DD6A43FDD34BB7883E998B0E6D721698729E"
+    },
+    "overlay_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432697_final_20270101/C2_V1_1_R2_1432697_RF_u_VS_FIXED_OVERLAY_20270101.png",
+      "sha256": "8F0BCC8D033EE0236EE7E7DDA0A119C984CCE739DADA875BA23A4B5CC71CDA1A"
+    },
+    "images": [
+      {
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_1432697_final_20270101/C2_V1_1_R2_1432697_FINAL_ACCEPTED_CYCLE09_mesh_only.png",
+        "sha256": "B7B8825069EC7A149267628C6F970BFC0976051C38C5E0F5B9FC4F7340B9A563"
+      },
+      {
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_1432697_final_20270101/C2_V1_1_R2_1432697_FINAL_ACCEPTED_CYCLE09_damage_only.png",
+        "sha256": "9C63A3D46CB19DC694F89B6B6C405D2E5EC95AC46F0C1F4A22398955D1156071"
+      }
+    ],
+    "pbs_qstat_x_f": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432697_final_20270101/pbs_qstat_x_f_1432697.txt",
+      "sha256": "2BFD3592444C5CC34AE4430F4A5078F73DA6A8BCF99EAF9465A1C7A8437808B8"
+    }
+  },
+  "model_used": {
+    "coordinator": "DeepSeek coordinator current Command Code session",
+    "subagents": [
+      "stealth/crux-alpha:free read-only trigger audit",
+      "stealth/glyph-cluster:free read-only guard/package audit"
+    ]
+  }
+}
