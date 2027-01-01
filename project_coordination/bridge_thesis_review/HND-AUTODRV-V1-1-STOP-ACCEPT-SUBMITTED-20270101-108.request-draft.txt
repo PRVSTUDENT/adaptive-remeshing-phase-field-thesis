@@ -1,0 +1,84 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-V1-1-STOP-ACCEPT-SUBMITTED-20270101-108]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-V1-1-STOP-ACCEPT-SUBMITTED-20270101-108",
+  "task_id": "AUTODRV_V1_1_STOP_ACCEPT_SUBMITTED_20270101_108",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "REDUCED V1.1 STOP-AND-ACCEPT implemented, tested (35/35), verified (PASS_BOTH), pushed (44a9fb211), and submitted ONCE each: Case2 1432695 (R) FIRST, Case1 1432696 (Q) SECOND + STATUS 1432672 & 1432690",
+  "timestamp_local": "2027-01-01T17:28:00+01:00",
+  "commit_sha": "44a9fb211c5fd755bbb9cf0144ddefb00b73bd2d",
+  "branch": "exp/autonomous-driver-v1",
+  "v1_1_stop_and_accept_submission": {
+    "reduced_frozen_template_sha256": "DC5F8DFD13190010663A032B2489BDD77C08229753E653D41D649004942AC1C1",
+    "submission_order": ["case2_first_1432695", "case1_second_1432696"],
+    "forbidden_features_absent": "No wedge remedy, budget narrowing, predictive capsules, early_abort, stepfix, wake coarsening, or hard-coded path.",
+    "source_sha256": {
+      "autonomous_driver_v1.py": "017714FFD6B27E6487FFC56F49B2030360AD17F13023D364F8E30DC5D96E5CF4",
+      "autonomous_driver_abaqus.py": "CE619033CE538F671BB33704667B50742398058FB169E789AF8495300C5D0415",
+      "live_odb_metrics_producer.py": "0B5E0B0B721A93B7D97D97327EB6A439F6418EBAFC2030DFECF5A0C214DA1E6C"
+    },
+    "tests_passed": {
+      "new_v1_1_suite": "8/8 passed in 2.33s (tests/test_reduced_v1_1_stop_and_accept.py: trigger predictive margin + d>=0.30 boundary, mutually complete stop-frame selection, graded safety ring1 allowed vs coarse rejected, multi-hotspot + hole re-nucleation, immediate trigger + healing=0/hold-gate unchanged, fine stepping + shifted pre-patch, Py2.7 AST compatibility, end-to-end driver ACCEPTED_STOP_AND_ACCEPT + graded rollback)",
+      "existing_regression_suite": "27/27 passed (snap 12/12, reduced+boundary 8/8, coverage/peak 5/5, local-patch 2/2)",
+      "total": "35/35 passed"
+    },
+    "case2_v1_1": {
+      "pbs_job_id": "1432695.mmaster02",
+      "pbs_state_at_handoff": "R 00:00 (longq, freed slot)",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R1",
+      "config_sha256": "149576F2EAAC3086228A924BE869A3E50D12142856A4D19F25DD356A4C8CB4B8",
+      "manifest_sha256": "71D6D0202F3BDF4C93692E19D722FE3753D5C3975688C5E6F24553940A284A2F",
+      "pbs_sha256": "7ECC08CD626DCD2E717F043F977AD3B30A3013D340C5E407EB564A1655164A69",
+      "bundle_sha256": "D060AE105ACC2C125D86C4996C9778E76DB582BB2E65FC2B66982BA17AE3644B",
+      "verify_only": "PASS_BOTH (passed=True, active=2 at verify)",
+      "step0_mesh": "2,906 -> 6,371 elems (4,995 Q4 / 1,376 T3, 5,956 nodes; disc 1,489 maxh/l0=0.4239, annulus 441 maxh/l0=0.4457)",
+      "trial_windows_cet": {"review_30m": "2027-01-01T17:57+01:00", "hard_review_60m": "2027-01-01T18:27+01:00"}
+    },
+    "case1_v1_1": {
+      "pbs_job_id": "1432696.mmaster02",
+      "pbs_state_at_handoff": "Q (longq, queued second)",
+      "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R1",
+      "config_sha256": "294BE84B1C891EC740EF06B416E4A626590FC8BBC57340A0372396FB8B0CD9B2",
+      "manifest_sha256": "4F2A9388E4BD377CB33F2A8E5775F2100A0FB96B312259F628266242EF8098DE",
+      "pbs_sha256": "4A8D752E116C2DDA68D2DFB6DD8F325113F95C29FB4DD0BD4704C02F1EB610DF",
+      "bundle_sha256": "81C872E2FB1B5C264FB2E027898145C3B0FD883B7092188BB7FF9959C2E01417",
+      "verify_only": "PASS_BOTH (passed=True, active=2 at verify)",
+      "step0_mesh": "2,906 -> 4,834 elems (4,346 Q4 / 488 T3, 4,734 nodes; disc 1,154 maxh/l0=0.4090, no holes)"
+    },
+    "implementation_summary": "Opt-in config-gated V1.1: directional core ahead6/lat2/beh1 h<=l0/2, ring1 h<=l0, ring2 h<=2*l0, linear_hold, wake coarsening OFF, separate hotspots, thin annuli. Live Py2.7 ODB producer computes per-hotspot d>=0.50/d>=0.30 boundary distances, tip velocity, graded safety counts, monitoring overhead. Stop-and-accept terminates cleanly on trigger, extracts mutually complete (step,inc) equilibrium frame across ODB+DAT, transfers exact U/d/H, enforces healing=0/force gate/documented snap/graded safety unchanged, seeds next cycle pre-patch shifted 1.5*l0 along tip direction, fine stepping 0.5x on initiation/peak/new hotspot/6*l0 hole boundary/2nd RF rise."
+  },
+  "live_reduced_jobs_untouched": {
+    "1432672.mmaster02_case4_reduced_fresh_r1": "R 04:19 (mnode012), mem 22.24 GB; accepted 2 (c2_a1_h0, 10,534 el, u2=0.00567007, RF2=0.72710339=99.94% peak 0.72756832, tip 0.7462/0.5809); live c3_a1_h0; rej 1 (1,022.16 s = 7.65% sol); cost 14,242.98 s (3.96 h) drv / 13,369.81 s (3.71 h) sol",
+    "1432690.mmaster02_case2_reduced_fresh_final_r1": "R 01:40 (mnode003), mem 13.03 GB; accepted 4 (c4_a1_h0 1st try, 7,174 el, u2=0.00666514, RF2=0.45114049=80.18% peak 0.56264332, ep 0.52066708, tip 0.6092/0.5542); live c5_a1_h0; rej 2 (1,518.13 s = 31.57% sol); cost 5,264.70 s (1.46 h) drv / 4,808.19 s (1.34 h) sol"
+  },
+  "evidence_manifest": {
+    "commit_sha": "44a9fb211c5fd755bbb9cf0144ddefb00b73bd2d",
+    "build_json": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/44a9fb211c5fd755bbb9cf0144ddefb00b73bd2d/results/validation/adaptive_increment_controller_v1/V1_1_STOP_ACCEPT_BUILD_20270101.json",
+    "config_diff_json": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/44a9fb211c5fd755bbb9cf0144ddefb00b73bd2d/results/validation/adaptive_increment_controller_v1/V1_1_STOP_ACCEPT_CONFIG_DIFF_20270101.json",
+    "c2_step0_mesh_only_png": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/44a9fb211c5fd755bbb9cf0144ddefb00b73bd2d/results/validation/adaptive_increment_controller_v1/V1_1_STOP_ACCEPT_STEP0_PREVIEW_20270101/C2_V1_1_STOP_ACCEPT_R1_STEP0_mesh_only.png",
+    "c2_step0_damage_only_png": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/44a9fb211c5fd755bbb9cf0144ddefb00b73bd2d/results/validation/adaptive_increment_controller_v1/V1_1_STOP_ACCEPT_STEP0_PREVIEW_20270101/C2_V1_1_STOP_ACCEPT_R1_STEP0_damage_only.png",
+    "c1_step0_mesh_only_png": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/44a9fb211c5fd755bbb9cf0144ddefb00b73bd2d/results/validation/adaptive_increment_controller_v1/V1_1_STOP_ACCEPT_STEP0_PREVIEW_20270101/C1_V1_1_STOP_ACCEPT_R1_STEP0_mesh_only.png",
+    "c1_step0_damage_only_png": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/44a9fb211c5fd755bbb9cf0144ddefb00b73bd2d/results/validation/adaptive_increment_controller_v1/V1_1_STOP_ACCEPT_STEP0_PREVIEW_20270101/C1_V1_1_STOP_ACCEPT_R1_STEP0_damage_only.png",
+    "all_links_http_200": true
+  },
+  "model_used": {
+    "coordinator": "Gemini Helium (High)",
+    "subagents": ["flash (earlier read-only V1.1 code audit)"]
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "V1.1 stop-and-accept trigger firing rate, clean stop-frame ODB/DAT transfer on live compute nodes, monitoring overhead, cycle count and rejected-share reduction remain unproven until Case2 1432695 and Case1 1432696 execute through initiation and propagation.",
+    "expected_numerical_result": "1432695 (Case2 V1.1, R) and 1432696 (Case1 V1.1, Q) pass 30m/60m trial reviews with trigger firing and rejected share under 10-15% (or get cancelled/fixed/resubmitted per HND-106), while 1432672 (Case4) and 1432690 (Case2 final) continue undisturbed to severance.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. Confirm REDUCED V1.1 STOP-AND-ACCEPT implementation/tests (35/35)/Step-0 previews/VerifyOnly PASS_BOTH/single submission order Case2 1432695 (R) then Case1 1432696 (Q), and confirm 10-min monitoring + 30m/60m trial reviews (~17:57 / ~18:27 CET for 1432695) alongside undisturbed 1432672 & 1432690."
+  },
+  "next_check_local": "2027-01-01T17:32:00+01:00"
+}
