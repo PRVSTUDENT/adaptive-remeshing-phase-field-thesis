@@ -1,0 +1,40 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432697-V1-1-R2-TRIAL30M-20270101-112]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432697-V1-1-R2-TRIAL30M-20270101-112",
+  "task_id": "AUTODRV_1432697_V1_1_R2_TRIAL30M_20270101_112",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "title": "REDUCED V1.1 R2 30M TRIAL 1432697 Case2: accepted3/3 first-try, rejected0 (0% share), trigger0 yet, complete/endpoint peak0.54712721 kN (+0.4426% vs fixed 0.54471624), elems6371, healing0/snaps0, fine 0.5x advance0.0003, monitoring overhead91.85s/102 probes; 1432672/1432690/1432698 status",
+  "timestamp_local": "2027-01-01T18:57:30+01:00",
+  "commit_sha": "25416042b",
+  "branch": "exp/autonomous-driver-v1",
+  "v1_1_r2_case2_1432697_30min": {
+    "pbs": {"job_id": "1432697.mmaster02", "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2", "state": "R", "queue": "longq", "elapsed_at_snapshot": "00:30:29", "memory": "5.56 GB"},
+    "accepted_cycles": 3,
+    "cycles_accepted_first_try": 3,
+    "advance_per_cycle_mm": [0.0003, 0.0003, 0.0003],
+    "advance_note": "0.5x nominal (0.0006) fine stepping active; fine triggers NEAR_INITIATION/NEAR_PEAK for c1-c3",
+    "trigger_stops": 0,
+    "trigger_note": "no stop-and-accept trigger yet; cycle4 live feed at Step-2 inc45: d50 distance 4.61*l0, d30 distance 3.74*l0, expected_tip_advance 0.002273 mm, margin max(1.5*l0=0.01125, exp+0.5*l0=0.00602)=0.01125 mm; front decreasing but not at threshold",
+    "safety_rejections": 0,
+    "rejected_share_pct": 0.0,
+    "peaks": {"complete_peak_kN": 0.54712721, "endpoint_peak_kN": 0.54712721, "fixed_ref_1431472_peak_kN": 0.54471624, "complete_vs_fixed_pct": 0.4426, "endpoint_vs_fixed_pct": 0.4426, "last_accepted_rf2_kN": 0.54712721, "last_accepted_u2_mm": 0.00516514, "last_accepted_pct_of_peak": 100.0},
+    "elements": {"last_accepted_c3": 6371, "q4": 4995, "t3": 1376, "nodes": 5956, "delta_from_step0": 0},
+    "healing_snaps": {"d_healing_count": 0, "h_healing_count": 0, "snaps": 0},
+    "cost": {"accepted_solver_wall_sec": 192.07, "coarse_donor_solver_wall_sec": 738.332, "rejected_solver_wall_sec": 0.0, "accepted_solver_wall_sec_total": 651.154, "total_solver_wall_sec_incl_rejected": 1389.486, "total_driver_wall_sec": 1569.820342, "total_driver_wall_min": 26.16, "rejected_attempts": 0, "rejected_share_pct": 0.0},
+    "monitoring_overhead": {"total_sec": 91.847, "probes": 102, "avg_sec_per_probe": 0.9005, "by_attempt": {"donor": [32.447, 38], "cycle01": [10.097, 11], "cycle02": [8.837, 10], "cycle03": [11.804, 13], "cycle04_in_progress": [28.662, 30]}, "note": "cost rows omit monitoring overhead; summed directly from all v1_1_stop_and_accept_live_metrics.json feeds; reporting separately as required"},
+    "current_attempt": "cycle04_att01_h0 Step-2-Advance inc45 (at 18:57 snapshot), no trigger; cycle4 started after accepted c3"
+  },
+  "other_jobs_1857_1901": {
+    "1432672_case4_reduced": "R longq 05:49, mem 28.69 GB; accepted3 (c3_att02_h0, u2=0.00587007, RF2=0.50704217=69.09% complete peak0.73384602, endpoint0.72710339, elems10874, healing0/snaps0); cycle4 att1 rejected coverage guard 22 outside nodes + secondary hotspot; cycle4 att2 running; rejected3 share25.88% (5021.278/19404.808 s sol); cost 21003.55 s drv/350.06 min",
+    "1432690_case2_reduced_final": "R longq 03:16, mem 21.14 GB; accepted5 (c5_att01_h0, RF2=0.48280848=85.81% peak0.56264332, endpoint0.52066708, elems7186, healing0/snaps0); cycle6 att3 rejected coverage guard 4 outside nodes; cycle6 att4 running; rejected5 share59.10% (5621.759/9512.967 s sol); cost 10334.79 s drv/172.25 min",
+    "1432698_case1_v1_1_r2": "Q longq; comment server running job limit; queued after 1432697; no checkpoint yet"
+  },
+  "model_used": {"coordinator": "DeepSeek coordinator current Command Code session: monitoring/verification/review reporting", "subagents": ["stealth/crux-alpha:free read-only V1.1 trigger/feed audit", "stealth/glyph-cluster:free read-only guard audit", "stealth/glyph-cluster:free read-only package/template audit"], "note": "Actual models used; free subagents read-only"},
+  "research_contract": {"goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1", "method": "METHOD_C", "operation": "normal_baseline_diagnosis_and_rerun", "numerical_uncertainty": "V1.1 R2 trigger/stop-frame transfer still unproven live at 30min (trigger not yet fired); Case2 peak +0.44% vs fixed on 3 cycles only; reduced Case2-final/Case4 still unsevered; Case1 R2 queued and unstarted.", "expected_numerical_result": "Continue 10-min monitoring to 60-min hard review at ~19:27 CET for 1432697; trigger should fire near refined boundary and reject share remain low; 1432698 trial starts when slot frees; 1432672/1432690 harvested on exit.", "indicator_type": "METHOD_C_COMBINED_DRIVER", "indicator_role": "METHOD_C_DRIVER", "causal_evidence_status": "MISSING"},
+  "review_request": {"requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. Confirm R2 30m trial healthy (3 accepted, 0 rejected, peak +0.4426% fixed, trigger not yet fired, overhead 91.85s/102 probes), continue 10-min monitoring to 60m hard review at ~19:27 CET, and keep 1432672/1432690/1432698 tracking."},
+  "next_check_local": "2027-01-01T19:07:00+01:00"
+}
