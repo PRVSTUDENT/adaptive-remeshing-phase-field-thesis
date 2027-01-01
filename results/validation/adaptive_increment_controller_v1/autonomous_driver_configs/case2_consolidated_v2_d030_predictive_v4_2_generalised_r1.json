@@ -1,0 +1,715 @@
+{
+  "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+  "case_id": "case2",
+  "title": "CASE2 GENERALISED V4.2 continuation: V4.1 framework retained + narrow directional ligament wedge core30/ring1 60/ring2 75 + budget-aware wedge/width narrowing before ELEMENT_BUDGET_EXCEEDED + complete peak tracking + producer Repository-safe hotfix; mixed V4.1/V4.2 lineage disclosed",
+  "status": "CONFIGURED_GENERALISED_V4_2_CASE2_R1",
+  "l0_mm": 0.0075,
+  "material": {
+    "E_gpa": 210.0,
+    "nu": 0.3,
+    "gc_kn_mm": 0.0027,
+    "k_res": 1e-07,
+    "provenance": "Frozen benchmark constants (G0-03); unchanged by driver."
+  },
+  "geometry": {
+    "slit_y": 0.5,
+    "slit_a0": 0.5,
+    "notch_root_x_mm": 0.5,
+    "expected_holes": 1,
+    "hole_radius_check_tol_mm": 1.5e-05,
+    "plate_bounds": [
+      0.0,
+      1.0,
+      0.0,
+      1.0
+    ],
+    "hole_center": [
+      0.65,
+      0.65
+    ],
+    "hole_radius": 0.1,
+    "tip_rule": "closest_hole_toward",
+    "tip_d_threshold": 0.5
+  },
+  "coarse_donor": {
+    "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp",
+    "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for",
+    "job_base": "AUTOC2_REDUCED_FRESH_V2D030_STEP0",
+    "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE2",
+    "causal_cutoff": {
+      "rule": "max_d_threshold",
+      "threshold": 0.3,
+      "scan": "chronological_first_crossing",
+      "fallback": "last_frame",
+      "expected_from_recorded": {
+        "note": "Fresh reduced refinement validation from initial coarse mesh; causal max_d>=0.30 cutoff unchanged; no prior donor/path.",
+        "threshold": 0.3
+      }
+    },
+    "fresh_start_step0": {
+      "enabled": true,
+      "disc_enabled": true,
+      "initial_coarse_deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/PK_C2_C00_EXP5R2_DONOR_V4.inp",
+      "disc_center_xy_mm": [
+        0.5,
+        0.5
+      ],
+      "disc_radius_l0_mult": 6.0,
+      "annulus_holes": [
+        {
+          "x": 0.65,
+          "y": 0.65,
+          "r": 0.1
+        }
+      ],
+      "annulus_width_l0_mult": 0.5,
+      "h_over_l0_limit": 0.5,
+      "rp_coords_mm": [
+        0.5,
+        1.0
+      ],
+      "load_target_u2_mm": 0.0048,
+      "quality_repair": true,
+      "min_angle_deg": 15.0,
+      "policy": "Framework-generated Step-0 only: R=6*l0 notch disc + thin hole annulus r+0.5*l0; h<=l0/2; no hand-built donor/predefined crack path/broad-band."
+    }
+  },
+  "cycle": {
+    "refinement": {
+      "strategy": "red_green_current",
+      "ratio": 1.25,
+      "multi_hotspot": {
+        "enabled": false,
+        "notes": "Separate hotspots handled by reduced_refinement local zones; no connecting broad band."
+      },
+      "red_green": {
+        "allowed_max_level": 8,
+        "max_refinement_iterations": 8,
+        "zz_top_frac": 0.02,
+        "zz_top_count": 150,
+        "min_elem_area_mm2": 1e-05,
+        "max_elem_d_elem": 0.6,
+        "apply_arc_snapback": true,
+        "flank_aware": true,
+        "enforce_donor_h_le_l0_half": true,
+        "corridor": {
+          "corridor_bounds_mode": "full_plate",
+          "tip_ahead_l0_mult": 12.0,
+          "wake_back_l0_mult": 0.3,
+          "half_height_l0_mult": 6.0,
+          "damage_node_threshold": 0.3,
+          "include_damage_wake": true,
+          "notes": "V2 full_plate corridor: bounds equal geometry.plate_bounds; path-ahead guard max_ahead=28*l0 and max_tip_jump=24*l0 provide full allowed forward re-nucleation envelope with receiver enlargement6 radius28*l0; hole_clearance geometry-specific and recorded; base refinement 6*l0/eval4*l0 retained.",
+          "corridor_x_min_mm": 0.0,
+          "corridor_x_max_mm": 1.0,
+          "corridor_y_min_mm": 0.0,
+          "corridor_y_max_mm": 1.0,
+          "hole_clearance_mm": 0.03,
+          "tip_ahead_mm": 0.09,
+          "wake_back_mm": 0.00225,
+          "half_height_mm": 0.05
+        },
+        "notes": "C2 V21RFDB_R2: shared red_green_current strategy (as C1/C3/C4), slit/hole-safe conforming green closure with repair; h<=l0/2 band enforced. R4 adds mesh-connected multi-hotspot discs."
+      },
+      "final_stage_band": {
+        "enabled": true,
+        "tip_x_fraction_of_width": 0.85,
+        "x_start_mode": "threshold",
+        "h_limit_over_l0": 0.5,
+        "notes": "Frozen v1: once authentic tip_x >= 0.85*plate_width, refine final rectangular band to right edge at same y extent as selected tip/rightmost hotspot bbox; no pre-seeded future path."
+      },
+      "reduced_refinement": {
+        "enabled": true,
+        "policy": "direction_graded_narrow_wake_thin_annulus_separate_hotspots",
+        "directional": {
+          "ahead_l0_mult": 4.0,
+          "lateral_l0_mult": 2.0,
+          "behind_l0_mult": 1.0,
+          "core_h_over_l0": 0.5,
+          "core_damage_threshold": 0.3
+        },
+        "graded": {
+          "ring1_h_over_l0": 1.0,
+          "ring2_h_over_l0": 2.0,
+          "ring1_width_l0_mult": 1.0,
+          "ring2_width_l0_mult": 2.0
+        },
+        "narrow_wake": {
+          "mature_damage_threshold": 0.5,
+          "fine_margin_l0_mult": 1.5,
+          "wake_coarsening": {
+            "enabled": false,
+            "reason": "Offline saved Case2 snapshot geometry test cannot certify solver-coupled no-healing/force-hold/path invariance for coarsening; disabled per rule; narrow-wake fine retention and graded rings retained."
+          }
+        },
+        "thin_hole_annulus": {
+          "width_l0_mult": 0.5,
+          "ring1_width_l0_mult": 0.5,
+          "ring2_width_l0_mult": 1.0,
+          "core_h_over_l0": 0.5
+        },
+        "separate_hotspots": {
+          "enabled": true,
+          "connect_only_if_damage_bridges": true
+        },
+        "local_patch": {
+          "margin_l0_mult": 1.0,
+          "merge_overlapping": true
+        },
+        "accuracy_safeguards": {
+          "d_coverage_core": 0.3,
+          "path_ahead_guard": true,
+          "h_core_l0_half": 0.5,
+          "no_healing": true,
+          "force_hold_documented_snap": true,
+          "severance_terminal_rf_fraction": 0.05,
+          "no_hardcoded_path": true,
+          "step0_r6_disc_thin_hole_annulus": true
+        }
+      }
+    },
+    "u2_advance_mm": 0.0006,
+    "step2_num_increments": 40,
+    "step1_line_search": false,
+    "step2_line_search": false,
+    "step2_extrapolation": "NO",
+    "max_cycles": 80,
+    "hold_gate_pct": 5.0,
+    "max_halvings": 3,
+    "severance": {
+      "rf2_fraction_of_peak": 0.05
+    },
+    "wall_budget_sec": 590400.0,
+    "step2_settle_frac": 0.49,
+    "step2_ramp": "cosine",
+    "late_stage": {
+      "enabled": false,
+      "rf2_below_pct_of_peak": 50.0,
+      "u2_advance_mm": 0.00015,
+      "step2_settle_frac": 0.49,
+      "step2_num_increments": 100
+    },
+    "snap_exception": {
+      "enabled": true,
+      "rf2_below_pct_of_peak": 40.0,
+      "require_healing_zero": true,
+      "max_abs_e_fr_hold_jump_pct": 10.0,
+      "require_falling_rf2": true,
+      "disclose": true
+    },
+    "cosine_ramp_points": 41,
+    "early_intervention": {
+      "enabled": false,
+      "max_d_threshold": 0.2,
+      "advance_scale": 0.5
+    },
+    "documented_snap_accept": {
+      "enabled": true,
+      "require_invariant_hold_across_halvings": true,
+      "invariant_abs_tol_pct": 0.0005,
+      "require_healing_zero": true,
+      "require_falling_rf2": true,
+      "require_coverage_guard_passed": true,
+      "disclose": true,
+      "notes": "Generic invariant-hold documented snap from accepted c6 onward; exact hold percentage recorded; no first-attempt snap.",
+      "allow_step2_recovery_above_hold": true
+    },
+    "rollback": {
+      "policy": "half_advance",
+      "halve_on_step1_hold_breach": true,
+      "resume_after_terminal_snap": true,
+      "restart_last_accepted_on_resume": false,
+      "allow_config_change_on_snap_resume": true,
+      "allow_config_change_on_resume": true,
+      "resume_from_accepted_cycle": null
+    },
+    "damage_pin": {
+      "saturated_tol": 0.05
+    },
+    "rf_tail_extension": {
+      "enabled": false,
+      "target_rf2_fraction_of_peak": 0.0001,
+      "u2_advance_mm": 0.00015,
+      "step2_num_increments": 100,
+      "step2_settle_frac": 0.49,
+      "notes": "Extend C2 R14 beyond canonical 5% severance (c23 RF2=0.0843% peak, u2=0.007865mm) in clean dedicated run_dir to RF2<=0.01% peak (0.000054 kN); preserves R14 and R15 untouched."
+    },
+    "step2_max_u2_increment_mm": 2e-05,
+    "iteration_cap": 100,
+    "retained_peak_rf2_kN": null,
+    "u2_hold_compare_tol_mm": 1e-08,
+    "predictive_refinement": {
+      "enabled": true,
+      "capsule": {
+        "min_ahead_l0_mult": 6.0,
+        "safety_ahead_l0_mult": 4.0,
+        "max_ahead_l0_mult": 10.0,
+        "min_lateral_half_l0_mult": 2.5,
+        "lateral_half_fraction": 0.3,
+        "core_h_over_l0": 0.5,
+        "ring1_width_l0_mult": 1.0,
+        "ring2_width_l0_mult": 1.0,
+        "ring1_h_over_l0": 1.0,
+        "ring2_h_over_l0": 2.0,
+        "behind_l0_mult": 0.5,
+        "uncertain_direction_min_samples": 2,
+        "uncertain_direction_angle_deg": 20.0
+      },
+      "rejected_retry": {
+        "enabled": true,
+        "safety_margin_l0_mult": 4.0
+      },
+      "adaptive_advance": {
+        "enabled": true,
+        "v3_enabled": true,
+        "nominal_advance_mm": 0.0006,
+        "min_factor": 1.0,
+        "max_factor": 1.25,
+        "restore_multiplier": 1.25,
+        "low_growth_streak_required": 2,
+        "target_extension_l0_mult": 6.0,
+        "small_extension_fraction": 0.5,
+        "allow_subnominal_reduction": false,
+        "rollback_protocol": {
+          "policy": "half_advance_only_after_actual_gate_breach",
+          "halving_factors": [
+            0.5,
+            0.25,
+            0.125
+          ],
+          "max_halvings": 3,
+          "normal_min_factor": 1.0
+        },
+        "policy": "predictive_adaptive_advance_v4_generalised_stepping",
+        "advance_factor": 1.0,
+        "min_advance_mm": 7.5e-05,
+        "v4_enabled": true,
+        "hole_arrival_advance_gate": {
+          "primary_tip_hole_rim_trigger_l0_mult": 6.0,
+          "near_hole_min_factor": 0.5,
+          "note": "normal nominal/larger; reduce advance only when tip within 6*l0 of hole rim; halving only after gate breach"
+        }
+      },
+      "version": "v4",
+      "v2_enabled": true,
+      "v2": {
+        "enabled": true,
+        "policy": "predictive_v2_fresh_rebuild_active_only_downgrade",
+        "rebuild_from_base_mesh": true,
+        "active_growth_l0_mult": 0.05,
+        "wake_half_width_l0_mult": 1.5,
+        "strict_core_radius_l0_mult": 1.5,
+        "wake_ring1_width_l0_mult": 1.0,
+        "wake_ring2_width_l0_mult": 1.0,
+        "strict_ring1_width_l0_mult": 1.0,
+        "strict_ring2_width_l0_mult": 1.0,
+        "hole_downgrade_mature_clearance_l0_mult": 1.5,
+        "remove_expired_regions": true,
+        "retry_expires_after_retry_cycle": true,
+        "ring1_h_over_l0": 1.0,
+        "ring2_h_over_l0": 2.0,
+        "core_h_over_l0": 0.5,
+        "element_budget": {
+          "target_max": 14000,
+          "review_max": 16000,
+          "shrink_scales": [
+            1.0,
+            0.75,
+            0.5,
+            0.25,
+            0.1
+          ]
+        }
+      },
+      "v3_enabled": true,
+      "v3": {
+        "enabled": true,
+        "version": "v3",
+        "policy": "report_case2_base_keep_v2_only_no_subnominal_presolve_audit_early_abort",
+        "report_case2_base": {
+          "local_artifact_exact_match_found": false,
+          "disclosure": "No local artifact with 2.52 h / -0.5% peak Case2 found; base config derives from Case2 reduced/V2 lineage with the KEEP-V2 feature subset per instruction. Report baseline settings cannot be independently reverified locally."
+        },
+        "keep_from_v2": [
+          "rebuild_target_field_each_cycle",
+          "old_capsule_expiry_downgrade",
+          "hole_annulus_downgrade_after_mature_arrival",
+          "narrow_1p5_l0_wake",
+          "strict_d030_incident_audit",
+          "element_budget_target_14000_review_16000"
+        ],
+        "removed_from_v2": [
+          "proactive_adaptive_advance_reduction_below_nominal",
+          "small_adaptive_steps_0p25_to_0p5_nominal"
+        ],
+        "presolve_audit": {
+          "enabled": true,
+          "policy": "predicted_previous_extension_rate_x_advance_plus_4l0_before_solve",
+          "margin_l0_mult": 4.0,
+          "enlarge_before_solve": true,
+          "lateral_recompute_on_enlarge": true,
+          "never_coarsen_active_core": true
+        },
+        "early_abort": {
+          "enabled": true,
+          "policy": "abort_on_live_damage_outside_refined_or_coarse_ahead_or_coarse_incident",
+          "feed_filename": "early_abort_live_metrics.json",
+          "poll_interval_sec": 30.0,
+          "damage_threshold": 0.3,
+          "coarse_ahead_threshold_elems": 1,
+          "coarse_incident_threshold_elems": 1,
+          "remedy": "local_patch_then_enlarge_before_resolve",
+          "note": "Backend polls the sidecar live-increment metrics feed during Abaqus wait and aborts via SIGKILL/terminate; offline evaluator tested. Live ODB-to-feed producer is external/optional; absent feed leaves normal solve untouched."
+        },
+        "solver_increments": {
+          "step2_num_increments": 40,
+          "step2_max_u2_increment_mm": 2e-05,
+          "offline_downsample_peak_rel_error_pct": -0.0011939922,
+          "offline_source": "1432575 all-attempt RF-u fine traces; every-2nd increment peak 0.56281103 vs 0.56281775 kN"
+        }
+      },
+      "presolve_audit": {
+        "enabled": true,
+        "policy": "predicted_previous_extension_rate_x_advance_plus_4l0_before_solve",
+        "margin_l0_mult": 4.0,
+        "enlarge_before_solve": true,
+        "lateral_recompute_on_enlarge": true,
+        "never_coarsen_active_core": true
+      },
+      "early_abort": {
+        "enabled": true,
+        "policy": "abort_on_live_damage_outside_refined_or_coarse_ahead_or_coarse_incident",
+        "feed_filename": "early_abort_live_metrics.json",
+        "poll_interval_sec": 30.0,
+        "damage_threshold": 0.3,
+        "coarse_ahead_threshold_elems": 1,
+        "coarse_incident_threshold_elems": 1,
+        "remedy": "local_patch_then_enlarge_before_resolve",
+        "note": "Python2.7-compatible automatic ODB producer writes atomic feed during solve; backend polls and aborts doomed attempts. Live feed must be observed and reported; never credit abort if feed absent.",
+        "producer_enabled": true,
+        "automatic_odb_producer": true,
+        "producer_module": "live_odb_metrics_producer.py",
+        "producer_interval_sec": 15.0,
+        "never_claim_abort_without_feed": true
+      },
+      "v4_enabled": true,
+      "v4": {
+        "enabled": true,
+        "version": "V4.2",
+        "policy": "v4_never_downgrade_annulus_far_side_hole_sector_hole_arrival_advance_odb_auto_early_abort",
+        "base": "V3 config; keep rebuild-each-cycle, old-capsule expiry, narrow1.5l0 wake, strict d>=0.30 incident audit, 14000 target, nominal/larger advance, presolve audit",
+        "hole_annulus": {
+          "never_downgrade": true,
+          "width_l0_mult": 0.5,
+          "core_h_over_l0": 0.5,
+          "note": "keep thin annulus h<=l0/2 at r+0.5*l0 around every hole until terminal severance"
+        },
+        "secondary_hole_protection": {
+          "enabled": true,
+          "generic_geometry_only": true,
+          "primary_tip_hole_rim_trigger_l0_mult": 6.0,
+          "sector_radius_hole_plus_l0_mult": 6.0,
+          "sector_radius_policy": "hole_rim_to_nearest_far_side_boundary",
+          "extend_to_nearest_boundary_far_side": true,
+          "core_h_over_l0": 0.5,
+          "ring1_width_l0_mult": 1.0,
+          "ring2_width_l0_mult": 2.0,
+          "element_budget": {
+            "target_max": 14000,
+            "review_max": 16000,
+            "fail_closed_review": true
+          },
+          "note": "V4.2 narrow directional ligament wedge: axis tip->obstacle center->nearest far-side boundary/next obstacle; core h<=l0/2 only inside 30deg half-angle wedge; graded ring1 h<=l0 inside ring1 angle 60deg and ring2 h<=2l0 inside ring2 angle 75deg outside core wedge; annulus retained; strict d>=0.30 incident audit unchanged; budget narrowing levels recorded.",
+          "wedge_enabled": true,
+          "wedge_axis_policy": "tip_through_obstacle_center_to_nearest_far_side_boundary_or_next_obstacle",
+          "wedge_core_half_angle_deg": 30.0,
+          "wedge_ring1_half_angle_deg": 60.0,
+          "wedge_ring2_half_angle_deg": 75.0,
+          "budget_narrowing": {
+            "enabled": true,
+            "policy": "v4_2_progressive_wedge_angle_and_graded_width_narrowing_before_budget_failure",
+            "levels": [
+              {
+                "level": 0,
+                "core_half_angle_deg": 30.0,
+                "ring1_half_angle_deg": 60.0,
+                "ring2_half_angle_deg": 75.0,
+                "width_scale": 1.0
+              },
+              {
+                "level": 1,
+                "core_half_angle_deg": 20.0,
+                "ring1_half_angle_deg": 50.0,
+                "ring2_half_angle_deg": 75.0,
+                "width_scale": 0.5
+              },
+              {
+                "level": 2,
+                "core_half_angle_deg": 10.0,
+                "ring1_half_angle_deg": 40.0,
+                "ring2_half_angle_deg": 75.0,
+                "width_scale": 0.25
+              },
+              {
+                "level": 3,
+                "core_half_angle_deg": 5.0,
+                "ring1_half_angle_deg": 35.0,
+                "ring2_half_angle_deg": 75.0,
+                "width_scale": 0.1
+              },
+              {
+                "level": 4,
+                "core_half_angle_deg": 2.5,
+                "ring1_half_angle_deg": 32.5,
+                "ring2_half_angle_deg": 75.0,
+                "width_scale": 0.05
+              },
+              {
+                "level": 5,
+                "core_half_angle_deg": 1.0,
+                "ring1_half_angle_deg": 30.0,
+                "ring2_half_angle_deg": 72.5,
+                "width_scale": 0.025
+              },
+              {
+                "level": 6,
+                "core_half_angle_deg": 0.5,
+                "ring1_half_angle_deg": 15.0,
+                "ring2_half_angle_deg": 72.5,
+                "width_scale": 0.0125
+              }
+            ],
+            "note": "Try levels in order; stop when prepared elems <= target_max; record every narrowing level; core h<=l0/2 and strict d>=0.30 incident audit never relaxed; terminal ELEMENT_BUDGET_EXCEEDED only after all levels exhausted."
+          }
+        },
+        "hole_arrival_advance_gate": {
+          "primary_tip_hole_rim_trigger_l0_mult": 6.0,
+          "near_hole_min_factor": 0.5,
+          "note": "normal nominal/larger; reduce advance only when tip within 6*l0 of hole rim; halving only after gate breach"
+        },
+        "early_abort": {
+          "enabled": true,
+          "policy": "abort_on_live_damage_outside_refined_or_coarse_ahead_or_coarse_incident",
+          "feed_filename": "early_abort_live_metrics.json",
+          "poll_interval_sec": 30.0,
+          "damage_threshold": 0.3,
+          "coarse_ahead_threshold_elems": 1,
+          "coarse_incident_threshold_elems": 1,
+          "remedy": "local_patch_then_enlarge_before_resolve",
+          "note": "Backend polls the sidecar live-increment metrics feed during Abaqus wait and aborts via SIGKILL/terminate; offline evaluator tested. Live ODB-to-feed producer is external/optional; absent feed leaves normal solve untouched.",
+          "producer_enabled": true,
+          "automatic_odb_producer": true,
+          "producer_module": "live_odb_metrics_producer.py",
+          "producer_interval_sec": 15.0,
+          "never_claim_abort_without_feed": true
+        },
+        "solver_increments": {
+          "step2_num_increments": 40,
+          "step2_max_u2_increment_mm": 2e-05,
+          "offline_downsample_peak_rel_error_pct": -0.0011939922,
+          "offline_source": "1432575 all-attempt RF-u fine traces; every-2nd increment peak 0.56281103 vs 0.56281775 kN"
+        },
+        "known_limitation": "V4.2 replaces the V4.1 far-side half-disc core with a bounded directional wedge and adds progressive wedge/width narrowing before terminal budget failure. Live V4.2 peak/cost and live early-abort ODB extraction remain unproven until observed; never credit absent observations.",
+        "stepping": {
+          "enabled": true,
+          "policy": "v4_generalised_accuracy_controlled_stepping",
+          "generic_no_case_coordinates": true,
+          "fine": {
+            "advance_factor": 0.5,
+            "step2_num_increments": 80,
+            "step2_max_u2_increment_mm": 1e-05,
+            "note": "at least 2x finer than V3 40 inc/2e-5"
+          },
+          "coarse": {
+            "advance_factor": 1.25,
+            "step2_num_increments": 40,
+            "step2_max_u2_increment_mm": 2e-05,
+            "note": "V3 increments; stable propagation only"
+          },
+          "triggers": {
+            "peak_passed_rf_fraction_of_peak": 0.95,
+            "approach_local_peak_fraction": 0.98,
+            "peak_passed_tip_beyond_initial_disc": true,
+            "initial_disc_radius_l0_mult": 6.0,
+            "rapid_damage_growth_nodes": 50,
+            "rapid_tip_growth_l0_mult": 1.0,
+            "obstacle_distance_l0_mult": 6.0,
+            "boundary_distance_l0_mult": 6.0,
+            "stable_damage_growth_nodes": 10,
+            "stable_tip_growth_l0_mult": 0.25,
+            "new_disconnected_hotspot_forces_fine": true,
+            "rf_slope_sign_change_forces_fine": true,
+            "rf_rising_after_fall_forces_fine": true,
+            "reenter_fine_automatically": true
+          },
+          "rule": "Fine from start until peak initiation passed (RF<95% recorded peak OR tip beyond initial disc radius); coarse only when peak passed AND no rapid growth/RF slope sign change/approach peak/new hotspot/tip within 6l0 obstacle or boundary/RF rising after fall AND low damage growth<=10 nodes and tip growth<=0.25l0; any trigger re-enters fine automatically. Halving only after actual gate breach."
+        },
+        "step2_inc_limit": {
+          "enabled": true,
+          "safety_factor": 1.25,
+          "safety_margin": 100,
+          "minimum": 200,
+          "policy": "max(minimum, ceil(max(step2_num_increments,ceil(|advance|/max_du2),ceil(|u2_target|*max_amp_slope/max_du2))*safety_factor)+safety_margin); applied to every fine/coarse/halving Step-2 deck"
+        }
+      },
+      "stepping": {
+        "enabled": true,
+        "policy": "v4_generalised_accuracy_controlled_stepping",
+        "generic_no_case_coordinates": true,
+        "fine": {
+          "advance_factor": 0.5,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05,
+          "note": "at least 2x finer than V3 40 inc/2e-5"
+        },
+        "coarse": {
+          "advance_factor": 1.25,
+          "step2_num_increments": 40,
+          "step2_max_u2_increment_mm": 2e-05,
+          "note": "V3 increments; stable propagation only"
+        },
+        "triggers": {
+          "peak_passed_rf_fraction_of_peak": 0.95,
+          "approach_local_peak_fraction": 0.98,
+          "peak_passed_tip_beyond_initial_disc": true,
+          "initial_disc_radius_l0_mult": 6.0,
+          "rapid_damage_growth_nodes": 50,
+          "rapid_tip_growth_l0_mult": 1.0,
+          "obstacle_distance_l0_mult": 6.0,
+          "boundary_distance_l0_mult": 6.0,
+          "stable_damage_growth_nodes": 10,
+          "stable_tip_growth_l0_mult": 0.25,
+          "new_disconnected_hotspot_forces_fine": true,
+          "rf_slope_sign_change_forces_fine": true,
+          "rf_rising_after_fall_forces_fine": true,
+          "reenter_fine_automatically": true
+        },
+        "rule": "Fine from start until peak initiation passed (RF<95% recorded peak OR tip beyond initial disc radius); coarse only when peak passed AND no rapid growth/RF slope sign change/approach peak/new hotspot/tip within 6l0 obstacle or boundary/RF rising after fall AND low damage growth<=10 nodes and tip growth<=0.25l0; any trigger re-enters fine automatically. Halving only after actual gate breach."
+      }
+    },
+    "adaptive_advance": {
+      "enabled": true,
+      "v3_enabled": true,
+      "nominal_advance_mm": 0.0006,
+      "min_factor": 1.0,
+      "max_factor": 1.25,
+      "restore_multiplier": 1.25,
+      "low_growth_streak_required": 2,
+      "target_extension_l0_mult": 6.0,
+      "small_extension_fraction": 0.5,
+      "allow_subnominal_reduction": false,
+      "rollback_protocol": {
+        "policy": "half_advance_only_after_actual_gate_breach",
+        "halving_factors": [
+          0.5,
+          0.25,
+          0.125
+        ],
+        "max_halvings": 3,
+        "normal_min_factor": 1.0
+      },
+      "policy": "predictive_adaptive_advance_v4_generalised_stepping",
+      "advance_factor": 1.0,
+      "min_advance_mm": 7.5e-05,
+      "v4_enabled": true,
+      "hole_arrival_advance_gate": {
+        "primary_tip_hole_rim_trigger_l0_mult": 6.0,
+        "near_hole_min_factor": 0.5,
+        "note": "normal nominal/larger; reduce advance only when tip within 6*l0 of hole rim; halving only after gate breach"
+      }
+    },
+    "load_stepping": {
+      "enabled": true,
+      "policy": "v4_generalised_accuracy_controlled_stepping",
+      "generic_no_case_coordinates": true,
+      "fine": {
+        "advance_factor": 0.5,
+        "step2_num_increments": 80,
+        "step2_max_u2_increment_mm": 1e-05,
+        "note": "at least 2x finer than V3 40 inc/2e-5"
+      },
+      "coarse": {
+        "advance_factor": 1.25,
+        "step2_num_increments": 40,
+        "step2_max_u2_increment_mm": 2e-05,
+        "note": "V3 increments; stable propagation only"
+      },
+      "triggers": {
+        "peak_passed_rf_fraction_of_peak": 0.95,
+        "approach_local_peak_fraction": 0.98,
+        "peak_passed_tip_beyond_initial_disc": true,
+        "initial_disc_radius_l0_mult": 6.0,
+        "rapid_damage_growth_nodes": 50,
+        "rapid_tip_growth_l0_mult": 1.0,
+        "obstacle_distance_l0_mult": 6.0,
+        "boundary_distance_l0_mult": 6.0,
+        "stable_damage_growth_nodes": 10,
+        "stable_tip_growth_l0_mult": 0.25,
+        "new_disconnected_hotspot_forces_fine": true,
+        "rf_slope_sign_change_forces_fine": true,
+        "rf_rising_after_fall_forces_fine": true,
+        "reenter_fine_automatically": true
+      },
+      "rule": "Fine from start until peak initiation passed (RF<95% recorded peak OR tip beyond initial disc radius); coarse only when peak passed AND no rapid growth/RF slope sign change/approach peak/new hotspot/tip within 6l0 obstacle or boundary/RF rising after fall AND low damage growth<=10 nodes and tip growth<=0.25l0; any trigger re-enters fine automatically. Halving only after actual gate breach."
+    },
+    "step2_inc_limit": {
+      "enabled": true,
+      "safety_factor": 1.25,
+      "safety_margin": 100,
+      "minimum": 200,
+      "policy": "max(minimum, ceil(max(step2_num_increments,ceil(|advance|/max_du2),ceil(|u2_target|*max_amp_slope/max_du2))*safety_factor)+safety_margin); applied to every fine/coarse/halving Step-2 deck"
+    }
+  },
+  "path_ahead_guard": {
+    "enabled": true,
+    "max_ahead_mm": 0.27,
+    "max_tip_jump_mm": 0.18,
+    "max_tip_regression_mm": 0.015,
+    "tip_definition": "primary_component_containing_donor_tip_max_x_d_ge_0p5"
+  },
+  "donor_h_guard": {
+    "enabled": true,
+    "max_h_over_l0": 0.5,
+    "tip_radius_l0_mult": 3.0,
+    "eval_radius_l0_mult": 4.0,
+    "refine_radius_l0_mult": 6.0
+  },
+  "solver": {
+    "backend": "abaqus",
+    "abaqus_executable": "abaqus",
+    "cpus": 1,
+    "memory_gb": 16,
+    "per_attempt_timeout_sec": 14400.0,
+    "inactivity_timeout_sec": 7200.0,
+    "job_prefix": "AUTOC2",
+    "notes": "Fresh Case2 Predictive V2 validation; clone predictive R1 config with only Predictive V2 settings (fresh rebuild/narrow wake/active-only/downgrade/element budget/adaptive .5-1 bounds)."
+  },
+  "variant": "CASE2_V2_D030_PREDICTIVE_V4_2_GENERALISED_R1",
+  "coverage_guard": {
+    "enabled": true,
+    "damage_threshold": 0.3,
+    "band_include_damage_threshold": 0.3,
+    "refined_h_over_l0": 0.5,
+    "hotspot_damage_threshold": 0.3,
+    "hotspot_min_nodes": 1,
+    "tip_margin_l0": 2.0,
+    "ahead_h_guard_l0": 4.0,
+    "coarse_ahead_policy": "enlarge_path_ahead_retry",
+    "max_coarse_ahead_enlargements": 8,
+    "coarse_ahead_enlarge_step_l0": 4.0,
+    "max_coverage_halvings": 10,
+    "exclude_plate_boundary_low_damage": true,
+    "plate_boundary_exclude_max_d": 0.3,
+    "band_include_plate_boundary_nodes": false,
+    "notes": "V2 aligned d>=0.30 framework: coverage guard and receiver band use same d>=0.30 threshold; path-ahead 4*l0 guard and max enlargement 6 (4*l0 eval/refine base + 6*4*l0 => 28*l0 forward envelope) aligned with max_tip_jump 24*l0; full-plate corridor; explicit boundary/hole-clearance exclusions recorded; h<=l0/2 unchanged; checkpoint assertion unchanged. | REDUCED generic framework: exact local patch margin 1*l0, coverage-preserving center packing/merge, no halving for spatial violation, patch pending h enforced 0.",
+    "local_patch": {
+      "enabled": true,
+      "max_local_patches": 4,
+      "radius_l0_mult": 1.0,
+      "directional_ahead_l0_mult": 4.0
+    }
+  },
+  "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED",
+  "framework_template": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_D030_PB_LOCAL_PATCH_COMPLETE.json",
+  "driver_version": "2.3.2"
+}

@@ -2197,12 +2197,43 @@ def u2_hold_not_below_accepted(u2_hold: float, accepted_donor_u2: float,
     return float(u2_hold) >= float(accepted_donor_u2) - abs(float(tol_mm))
 
 
+def apply_v42_wedge_narrowing(predictive_context: Optional[Dict[str, Any]],
+                              level: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    if not isinstance(predictive_context, dict) or not level:
+        return predictive_context
+    out = copy.deepcopy(predictive_context)
+    core_deg = float(level.get("core_half_angle_deg", 30.0))
+    ring1_deg = float(level.get("ring1_half_angle_deg", 60.0))
+    ring2_deg = float(level.get("ring2_half_angle_deg", 75.0))
+    if not (0.0 < core_deg <= ring1_deg <= ring2_deg < 90.0):
+        raise ValueError(f"invalid wedge narrowing angles: {core_deg}/{ring1_deg}/{ring2_deg}")
+    cores = [math.cos(math.radians(core_deg)), math.cos(math.radians(ring1_deg)),
+             math.cos(math.radians(ring2_deg))]
+    for key in ("capsules", "hole_secondary_sectors"):
+        for cap in out.get(key) or []:
+            if key == "capsules" and not (cap.get("wedge_enabled") or cap.get("role") == "secondary_hole_sector"):
+                continue
+            if key == "hole_secondary_sectors" and not cap.get("wedge_enabled"):
+                continue
+            cap["wedge_enabled"] = True
+            cap["wedge_core_half_angle_deg"] = core_deg
+            cap["wedge_ring1_half_angle_deg"] = ring1_deg
+            cap["wedge_ring2_half_angle_deg"] = ring2_deg
+            cap["wedge_core_cosine_min"] = cores[0]
+            cap["wedge_ring1_cosine_min"] = cores[1]
+            cap["wedge_ring2_cosine_min"] = cores[2]
+            cap["wedge_narrowing_level"] = int(level.get("level", 0))
+    out["wedge_narrowing_level"] = int(level.get("level", 0))
+    return out
+
+
 def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                              cycle: int, coverage_enlarge_level: int = 0,
                              local_patch: Optional[Dict[str, Any]] = None,
                              predictive_context: Optional[Dict[str, Any]] = None,
                              rebuild_base_st: Optional[aic.CommittedState] = None,
-                             v2_width_scale: float = 1.0
+                             v2_width_scale: float = 1.0,
+                             wedge_narrowing_level: Optional[Dict[str, Any]] = None
                              ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Conforming red-green receiver with path-ahead guard, ZZ proxy, and capped h<=l0/2 iterations."""
     cfg, coverage_enlarge_info = coverage_guard_enlarged_cfg(cfg, coverage_enlarge_level)
@@ -2231,12 +2262,19 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     v2c = core._predictive_v2_cfg(cfg) if v2en else {}
     rebuild_v2 = bool(v2en and rebuild_base_st is not None and bool(v2c.get("rebuild_from_base_mesh", True)))
     start_mesh = rebuild_base_st.mesh if rebuild_v2 else donor_st.mesh
-    if v2en and isinstance(predictive_context, dict) and abs(float(v2_width_scale) - 1.0) > 1e-12:
-        predictive_context = copy.deepcopy(predictive_context)
-        for cap in predictive_context.get("capsules") or []:
-            cap["lateral_half_width_mm"] = float(cap.get("lateral_half_width_mm", 0.0)) * float(v2_width_scale)
-            cap["ring1_width_mm"] = float(cap.get("ring1_width_mm", 0.0)) * float(v2_width_scale)
-            cap["ring2_width_mm"] = float(cap.get("ring2_width_mm", 0.0)) * float(v2_width_scale)
+    if v2en and isinstance(predictive_context, dict):
+        if wedge_narrowing_level is not None:
+            predictive_context = apply_v42_wedge_narrowing(predictive_context, wedge_narrowing_level)
+        if abs(float(v2_width_scale) - 1.0) > 1e-12:
+            if wedge_narrowing_level is None:
+                predictive_context = copy.deepcopy(predictive_context)
+            for cap in predictive_context.get("capsules") or []:
+                cap["lateral_half_width_mm"] = float(cap.get("lateral_half_width_mm", 0.0)) * float(v2_width_scale)
+                cap["ring1_width_mm"] = float(cap.get("ring1_width_mm", 0.0)) * float(v2_width_scale)
+                cap["ring2_width_mm"] = float(cap.get("ring2_width_mm", 0.0)) * float(v2_width_scale)
+                if cap.get("wedge_enabled") or cap.get("role") == "secondary_hole_sector":
+                    cap["wedge_ring1_width_scale"] = float(v2_width_scale)
+                    cap["wedge_ring2_width_scale"] = float(v2_width_scale)
     red_model = build_reduced_refinement_model(donor_st, cfg, cycle, predictive_context=predictive_context,
                                                 v2_width_scale=v2_width_scale)
     reduced_enabled = bool(red_model.get("enabled", False))
@@ -3622,29 +3660,66 @@ class AbaqusBackend:
                 bcfg = v2c.get("element_budget") or {}
                 target_max = int(bcfg.get("target_max", 14000))
                 review_max = int(bcfg.get("review_max", 16000))
-                scales = [float(x) for x in (bcfg.get("shrink_scales") or [1.0, 0.75, 0.5, 0.25, 0.1])]
-                scales = [max(0.05, min(1.0, s)) for s in scales] or [1.0]
+                v4c_budget = core._predictive_v4_cfg(cfg) if core._predictive_v4_enabled(cfg) else {}
+                hs_budget = (v4c_budget.get("secondary_hole_protection") or {})
+                bn = hs_budget.get("budget_narrowing") or {}
+                levels = list(bn.get("levels") or []) if bool(bn.get("enabled", False)) else []
                 budget_attempts = []
                 chosen = None
-                for sc in scales:
-                    ro, ri = build_red_green_receiver(
-                        donor_st, cfg, cycle,
-                        coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
-                        local_patch=request.get("coverage_local_patch"),
-                        predictive_context=request.get("predictive_context"),
-                        rebuild_base_st=base_st, v2_width_scale=sc)
-                    ne = len(ro["quads"]) + len(ro["tris"])
-                    budget_attempts.append({"width_scale": float(sc), "elems": int(ne)})
-                    ri["element_budget"] = {
-                        "target_max": target_max, "review_max": review_max,
-                        "width_scale": float(sc), "elems": int(ne),
-                        "attempts": [dict(x) for x in budget_attempts],
-                    }
-                    if chosen is None or ne < (len(chosen[0]["quads"]) + len(chosen[0]["tris"])):
-                        chosen = (ro, ri)
-                    if ne <= target_max:
-                        chosen = (ro, ri)
-                        break
+                if levels:
+                    for idx_lvl, raw_lvl in enumerate(levels):
+                        lvl = dict(raw_lvl)
+                        sc = max(0.05, min(1.0, float(lvl.get("width_scale", 1.0))))
+                        ro, ri = build_red_green_receiver(
+                            donor_st, cfg, cycle,
+                            coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
+                            local_patch=request.get("coverage_local_patch"),
+                            predictive_context=request.get("predictive_context"),
+                            rebuild_base_st=base_st, v2_width_scale=sc,
+                            wedge_narrowing_level=lvl)
+                        ne = len(ro["quads"]) + len(ro["tris"])
+                        att = {
+                            "narrowing_level": int(lvl.get("level", idx_lvl)),
+                            "core_half_angle_deg": float(lvl.get("core_half_angle_deg", 30.0)),
+                            "ring1_half_angle_deg": float(lvl.get("ring1_half_angle_deg", 60.0)),
+                            "ring2_half_angle_deg": float(lvl.get("ring2_half_angle_deg", 75.0)),
+                            "width_scale": sc, "elems": int(ne),
+                        }
+                        budget_attempts.append(att)
+                        ri["element_budget"] = {
+                            "target_max": target_max, "review_max": review_max,
+                            "width_scale": sc, "elems": int(ne),
+                            "narrowing_level": att["narrowing_level"],
+                            "narrowing_policy": str(bn.get("policy", "v4_2_progressive_wedge_and_width_narrowing_before_budget_failure")),
+                            "attempts": [dict(x) for x in budget_attempts],
+                        }
+                        if chosen is None or ne < (len(chosen[0]["quads"]) + len(chosen[0]["tris"])):
+                            chosen = (ro, ri)
+                        if ne <= target_max:
+                            chosen = (ro, ri)
+                            break
+                else:
+                    scales = [float(x) for x in (bcfg.get("shrink_scales") or [1.0, 0.75, 0.5, 0.25, 0.1])]
+                    scales = [max(0.05, min(1.0, s)) for s in scales] or [1.0]
+                    for sc in scales:
+                        ro, ri = build_red_green_receiver(
+                            donor_st, cfg, cycle,
+                            coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
+                            local_patch=request.get("coverage_local_patch"),
+                            predictive_context=request.get("predictive_context"),
+                            rebuild_base_st=base_st, v2_width_scale=sc)
+                        ne = len(ro["quads"]) + len(ro["tris"])
+                        budget_attempts.append({"narrowing_level": None, "width_scale": float(sc), "elems": int(ne)})
+                        ri["element_budget"] = {
+                            "target_max": target_max, "review_max": review_max,
+                            "width_scale": float(sc), "elems": int(ne),
+                            "attempts": [dict(x) for x in budget_attempts],
+                        }
+                        if chosen is None or ne < (len(chosen[0]["quads"]) + len(chosen[0]["tris"])):
+                            chosen = (ro, ri)
+                        if ne <= target_max:
+                            chosen = (ro, ri)
+                            break
                 ref_out, ref_info = chosen
                 nfinal = len(ref_out["quads"]) + len(ref_out["tris"])
                 bstat_obj = core.v2_element_budget_status(cfg, nfinal)
@@ -3659,7 +3734,8 @@ class AbaqusBackend:
                         "schema": "V2_ELEMENT_BUDGET_FAILURE_V1", "attempt_id": attempt_id,
                         "cycle": int(cycle), "target_max": target_max, "review_max": review_max,
                         "final_elems": int(nfinal), "attempts": budget_attempts,
-                        "reason": "V2_ELEMENT_BUDGET_REVIEW_REQUIRED: target shrink did not reach <=16000; do not solve",
+                        "narrowing_levels_exhausted": bool(levels),
+                        "reason": "V2_ELEMENT_BUDGET_REVIEW_REQUIRED: all wedge/width narrowing levels exhausted without <=review_max; do not solve",
                     }
                     _write_lf(adir / "v2_element_budget_failure.json", json.dumps(_json_safe(diag), indent=2) + "\n")
                     try:

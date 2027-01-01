@@ -1,0 +1,322 @@
+{
+  "schema": "GENERALISED_V4_2_OFFLINE_VALIDATION_20270101_V1",
+  "date": "2027-01-01",
+  "framework": "V4.2",
+  "commit_inputs": {
+    "configs": {
+      "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_generalised_r1.json": "09842728F7A72DEE2A8E36049C7A259D96FF0B34AEE687BCBE70295BB911593D",
+      "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_generalised_r1.json": "260E4C8A227A82363CCC8068C3F87B91176A87EC9A62CEEAC516ADA1002290B8",
+      "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_generalised_cont_c4.json": "BBFA3F41D82AF9A37F52D738F3DB02DB1C4A7D3B88894E6C6A5BCD3BE1076303",
+      "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_cont_c1.json": "B58051297EC3059BDD29167AA0AB5E2BC2796E6B6D9D0D2DD7334A67B0B9C786"
+    },
+    "template_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/GENERALISED_V4_2_FRAMEWORK_TEMPLATE_20270101.json",
+    "template_sha256": "81CC844E1BFF88F5DDE1D3382F14810DEF9C41E68951C353879D4F44A01ACF99",
+    "package_build": "results/validation/adaptive_increment_controller_v1/GENERALISED_V4_2_PACKAGE_BUILD_20270101.json",
+    "package_build_sha256": "D4E4A652AE2622850D4EC0D37F78FC2781968CAB4764B02ED4C7AAA8C3C4433D",
+    "continuation_build": "results/validation/adaptive_increment_controller_v1/GENERALISED_V4_2_CONTINUATION_CONFIG_BUILD_20270101.json"
+  },
+  "wedge": {
+    "policy": "narrow directional ligament wedge; axis tip->obstacle center->nearest far-side boundary/next obstacle; core h<=l0/2 only inside 30deg half-angle wedge; graded ring1 h<=l0 inside 60deg; ring2 h<=2l0 inside 72.5/75deg; annulus retained; strict d>=0.30 incident audit unchanged; far_side_cosine_min=0 removed",
+    "initial": {
+      "core_half_angle_deg": 30.0,
+      "ring1_half_angle_deg": 60.0,
+      "ring2_half_angle_deg": 75.0,
+      "core_cos_min": 0.8660254037844387,
+      "ring1_cos_min": 0.5000000000000001,
+      "ring2_cos_min": 0.25881904510252074
+    },
+    "v3_cycle6_jump_coverage": {
+      "cycle06_att01_h0": "3/3 covered (ring2)",
+      "cycle06_att02_h0": "56/56 covered (ring2)",
+      "all_narrowing_levels_covered": true
+    },
+    "next_obstacle_axis_test": "synthetic 2-hole ray selects obstacle_1 at radius0.3 before boundary"
+  },
+  "budget_narrowing": {
+    "policy": "progressive wedge angle and graded width narrowing before terminal ELEMENT_BUDGET_EXCEEDED; every attempted level recorded; core h and strict incident audit unchanged",
+    "levels": [
+      {
+        "level": 0,
+        "core_half_angle_deg": 30.0,
+        "ring1_half_angle_deg": 60.0,
+        "ring2_half_angle_deg": 75.0,
+        "width_scale": 1.0
+      },
+      {
+        "level": 1,
+        "core_half_angle_deg": 20.0,
+        "ring1_half_angle_deg": 50.0,
+        "ring2_half_angle_deg": 75.0,
+        "width_scale": 0.5
+      },
+      {
+        "level": 2,
+        "core_half_angle_deg": 10.0,
+        "ring1_half_angle_deg": 40.0,
+        "ring2_half_angle_deg": 75.0,
+        "width_scale": 0.25
+      },
+      {
+        "level": 3,
+        "core_half_angle_deg": 5.0,
+        "ring1_half_angle_deg": 35.0,
+        "ring2_half_angle_deg": 75.0,
+        "width_scale": 0.1
+      },
+      {
+        "level": 4,
+        "core_half_angle_deg": 2.5,
+        "ring1_half_angle_deg": 32.5,
+        "ring2_half_angle_deg": 75.0,
+        "width_scale": 0.05
+      },
+      {
+        "level": 5,
+        "core_half_angle_deg": 1.0,
+        "ring1_half_angle_deg": 30.0,
+        "ring2_half_angle_deg": 72.5,
+        "width_scale": 0.025
+      },
+      {
+        "level": 6,
+        "core_half_angle_deg": 0.5,
+        "ring1_half_angle_deg": 15.0,
+        "ring2_half_angle_deg": 72.5,
+        "width_scale": 0.0125
+      }
+    ],
+    "case2_cycle5_replay": {
+      "attempts": [
+        {
+          "narrowing_level": 0,
+          "core_half_angle_deg": 30.0,
+          "ring1_half_angle_deg": 60.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 1.0,
+          "elems": 26430
+        },
+        {
+          "narrowing_level": 1,
+          "core_half_angle_deg": 20.0,
+          "ring1_half_angle_deg": 50.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.5,
+          "elems": 22808
+        },
+        {
+          "narrowing_level": 2,
+          "core_half_angle_deg": 10.0,
+          "ring1_half_angle_deg": 40.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.25,
+          "elems": 17669
+        },
+        {
+          "narrowing_level": 3,
+          "core_half_angle_deg": 5.0,
+          "ring1_half_angle_deg": 35.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.1,
+          "elems": 15548
+        },
+        {
+          "narrowing_level": 4,
+          "core_half_angle_deg": 2.5,
+          "ring1_half_angle_deg": 32.5,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.05,
+          "elems": 14043
+        },
+        {
+          "narrowing_level": 5,
+          "core_half_angle_deg": 1.0,
+          "ring1_half_angle_deg": 30.0,
+          "ring2_half_angle_deg": 72.5,
+          "width_scale": 0.025,
+          "elems": 13389
+        }
+      ],
+      "chosen_level": 5,
+      "chosen_elems": 13389,
+      "target_max": 14000,
+      "review_max": 16000,
+      "within_target": true,
+      "within_review": true,
+      "note": "Preprocessing attempted levels recorded; levels0-3 above review cap were never solved; chosen level5 13389 <=14000 target and <=16000 review; V4.1 baseline was 50464->49928 and failed."
+    },
+    "case3_central_hole_sector_estimate": {
+      "synthetic_central_hole_approach": true,
+      "step0_elements": 18453,
+      "l0_mm": 0.285,
+      "level0": {
+        "core_half_angle_deg": 30.0,
+        "elems": 109572,
+        "within_target": false,
+        "within_review": false
+      },
+      "level5": {
+        "core_half_angle_deg": 1.0,
+        "ring1_half_angle_deg": 30.0,
+        "ring2_half_angle_deg": 72.5,
+        "width_scale": 0.025,
+        "elems": 45700,
+        "within_target": false,
+        "within_review": true
+      },
+      "level6": {
+        "core_half_angle_deg": 0.5,
+        "ring1_half_angle_deg": 15.0,
+        "ring2_half_angle_deg": 72.5,
+        "width_scale": 0.0125,
+        "elems": 38483,
+        "within_target": true,
+        "within_review": true
+      },
+      "target_max": 40000,
+      "review_max": 50000,
+      "within_target_40000": true,
+      "within_review_50000": true,
+      "note": "Synthetic offline central-hole approach estimate only, not a live Case3 solve; intermediate levels 1-4 not individually receiver-built offline; live budget loop records each attempted level."
+    },
+    "terminal_failure_rule": "ELEMENT_BUDGET_EXCEEDED only after all configured levels exhausted; never relax core or strict coverage"
+  },
+  "regression": {
+    "tests": [
+      "tests/test_generalised_v4_2_wedge_budget_20270101.py",
+      "tests/test_generalised_v4_2_regression_bridge_20270101.py",
+      "tests/test_generalised_v4_1_fixes_20261231.py",
+      "tests/test_generalised_v4_stepping_20261231.py",
+      "tests/test_predictive_v4_20261231.py",
+      "tests/test_documented_snap_case3_stop_chains_v1.py",
+      "tests/test_documented_snap_accept.py"
+    ],
+    "result": "44 passed",
+    "coverage": [
+      "l0 trigger/nonempty sector",
+      "INC fine/coarse/halving",
+      "documented snap 12/12",
+      "complete peak vs endpoint",
+      "wedge coverage",
+      "budget narrowing helper",
+      "next-obstacle axis",
+      "Repository producer fake/no-get",
+      "recorded abort before completion"
+    ],
+    "static_analysis": {
+      "pyflakes_undefined_name_errors": 0,
+      "compileall": "clean"
+    }
+  },
+  "producer_repository_hotfix": {
+    "source_sha256": "3AFDBD79BF8D6C99D7293AF204FB2ED2C187E6215750FEDF734E2E4B5AFB671A",
+    "real_abaqus_python": "2.7.15",
+    "recorded_real_odb_test": {
+      "odb": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq/attempts/cycle04_att02_h0/AUTOC2_CYCLE04_ATT02_H0.odb",
+      "run_rc": 0,
+      "feed_written": true,
+      "observations_count": 1,
+      "step": "Step-2-Advance",
+      "increment": 93,
+      "damaged_elems": 683,
+      "damage_outside_refined_new_nodes": 0,
+      "coarse_h_incident_elems": 0,
+      "probe_error": null
+    },
+    "live_first_solve": "pending; do not credit early abort until V4.2 live feed observations validate"
+  },
+  "complete_peak_tracking": {
+    "source": "read_complete_rf_peak_from_rf_u_csv + _set_peak_fields; rows/checkpoint/summary separate complete raw peak vs endpoint",
+    "real_csv_proof": "5.1499293 vs 4.8254016 kN; V4.1 live Case2 complete 0.54724945 vs endpoint 0.54169385"
+  },
+  "step0": {
+    "case2": {
+      "projection_equal_v4_1_base": true,
+      "expected_elems": 6371,
+      "expected_sha256": "2A3114838478CA8CE9C32ECE0F80DB5CDEAABEA79F43739B21271864905349D1"
+    },
+    "case3": {
+      "projection_equal_v4_1_base": true,
+      "expected_elems": 18453
+    },
+    "note": "V4.2 changes only framework wedge/budget/metadata; geometry/l0/coarse_donor projection identical; no new Step0 regenerated offline"
+  },
+  "continuations": {
+    "case2": {
+      "config": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_generalised_cont_c4.json",
+      "sha256": "BBFA3F41D82AF9A37F52D738F3DB02DB1C4A7D3B88894E6C6A5BCD3BE1076303",
+      "resume_from_accepted_cycle": 4,
+      "source_job": "1432641",
+      "source_accepted_attempt": "cycle04_att02_h0",
+      "prior_complete_peak_kN": 0.54724945,
+      "same_run_dir_lineage": true,
+      "mixed_lineage": "V4.1/V4.2 disclosed",
+      "package": {
+        "case": "case2",
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_generalised_cont_c4.json",
+        "config_sha256": "BBFA3F41D82AF9A37F52D738F3DB02DB1C4A7D3B88894E6C6A5BCD3BE1076303",
+        "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_2_GENERALISED_CONT_C4",
+        "out_dir": "P1_case2_predictive_v4_2_generalised_cont_c4_lq64_entryq",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq",
+        "contract_id": "AUTODRV_V1_CASE2_PREDICTIVE_V4_2_GENERALISED_CONT_C4",
+        "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v4_2_generalised_cont_c4_lq64_entryq/M1_PK_AUTODRV_C2_PREDICTIVE_V4_2_GENERALISED_CONT_C4_MANIFEST.json",
+        "manifest_name": "M1_PK_AUTODRV_C2_PREDICTIVE_V4_2_GENERALISED_CONT_C4_MANIFEST.json",
+        "manifest_sha256": "3BE32335811CD99B332D468E9E653BF7D931D0EAF7D985EC2B39B439AB0BF6D7",
+        "pbs_name": "submit_PK_AUTODRV_C2_PREDICTIVE_V4_2_GENERALISED_CONT_C4.pbs",
+        "pbs_sha256": "002C02F729607F416F919FF10A9F12301895B9A6072C89ACA79778284202A09D",
+        "bundle_name": "AUTODRV_C2_PREDICTIVE_V4_2_GENERALISED_CONT_C4_BUNDLE.tar.gz",
+        "bundle_sha256": "549879F5AAD60950AAD72A441EB41F051D8F909E84CC8FF30DAAB366B46FFD8A",
+        "command_sha256": "821469F8B0AD6BB6B055B399DC6FCA08A5481E8D5AB4D68DDB4E160D8F9DE7B6",
+        "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+        "budget": [
+          14000,
+          16000
+        ],
+        "resume_from_accepted_cycle": 4
+      },
+      "verifyonly": {
+        "result": "TECHNICAL_PREFLIGHT_PASS datachecks PASS_BOTH active_jobs 1; VERIFY_ONLY no state change",
+        "local_report": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v4_2_generalised_cont_c4_lq64_entryq/V42_CASE2_CONT_C4_PREFLIGHT_VERIFY_ONLY_R2_20270101.json"
+      }
+    },
+    "case3": {
+      "config": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_cont_c1.json",
+      "sha256": "B58051297EC3059BDD29167AA0AB5E2BC2796E6B6D9D0D2DD7334A67B0B9C786",
+      "resume_from_accepted_cycle": 1,
+      "source_job": "1432640",
+      "source_accepted_attempt": "cycle01_att02_h1_PENDING_VERIFY",
+      "same_run_dir_lineage": true,
+      "status": "prepared locally only; not uploaded/submitted; do not disturb running 1432640",
+      "mixed_lineage": "V4.1/V4.2 disclosed",
+      "package": {
+        "case": "case3",
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_cont_c1.json",
+        "config_sha256": "B58051297EC3059BDD29167AA0AB5E2BC2796E6B6D9D0D2DD7334A67B0B9C786",
+        "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_CONT_C1",
+        "out_dir": "P1_case3_singlejob_v2d030_reduced_fresh_v4_2_cont_c1_lq64_entryq",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_v4_1_generalised_r1_lq64_entryq",
+        "contract_id": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_V4_2_CONT_C1",
+        "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case3_singlejob_v2d030_reduced_fresh_v4_2_cont_c1_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_CONT_C1_MANIFEST.json",
+        "manifest_name": "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_CONT_C1_MANIFEST.json",
+        "manifest_sha256": "9D695756F921997164232F4B66E57289F61867188242AD77003A1B7B9A7E5EDE",
+        "pbs_name": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_CONT_C1.pbs",
+        "pbs_sha256": "08EA98FE14A496625693D14F258394BC6BF0446E3CDFA4D04E29B8CD3DF0FD9A",
+        "bundle_name": "AUTODRV_C3_REDUCED_V4_2_CONT_C1_BUNDLE.tar.gz",
+        "bundle_sha256": "D54F26451583C1B99765E0EA13098683988C94531746DACBA5C4008B06105BC2",
+        "command_sha256": "AF136C8D18DAD571D35C08B324B16CF0FAF7AF43DD755C4FB8EE9B2D72EE4B44",
+        "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+        "budget": [
+          40000,
+          50000
+        ],
+        "resume_from_accepted_cycle": 1
+      }
+    }
+  },
+  "known_gaps": [
+    "Case2 cycle5 preprocessing attempts levels0-3 exceeded review cap but were recorded and never solved; final selected 13389 within 14000/16000.",
+    "Case3 estimate synthetic offline only; only levels0,5,6 receiver-built offline; live levels recorded by implementation; case3 continuation requires actual accepted cycle1 checkpoint before use.",
+    "Early-abort live V4.2 feed observations must be verified during first solve before crediting; recorded ODB proof does not by itself authorize live credit.",
+    "Pre-existing legacy case config differences remain disclosed beyond core V4.2 template.",
+    "Core DRIVER_VERSION constant metadata still reports 2.3.0 while config label says V4.2/2.3.2; metadata-only mismatch disclosed; packages built from same source as report."
+  ]
+}

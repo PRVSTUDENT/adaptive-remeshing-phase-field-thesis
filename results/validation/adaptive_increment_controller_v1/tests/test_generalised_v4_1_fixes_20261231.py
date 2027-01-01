@@ -19,7 +19,7 @@ class TestGeneralisedV41Fixes(unittest.TestCase):
    def cov(p):
     for s in secs:
      cx,cy=s["hole_center_xy_mm"]; dx,dy=p[0]-cx,p[1]-cy; rho=math.hypot(dx,dy); ux,uy=s["far_side_direction_xy"]; dot=(dx*ux+dy*uy)/max(rho,1e-12)
-     if rho<=s["sector_radius_mm"]+1e-9 and dot>=s["far_side_cosine_min"]-1e-9: return True
+     if rho<=s["sector_radius_mm"]+1e-9 and dot>=s.get("wedge_ring2_cosine_min",s.get("far_side_cosine_min",0.0))-1e-9: return True
     return False
    self.assertEqual(len(pts),expected); self.assertEqual(sum(1 for p in pts if cov(p)),expected); self.assertGreaterEqual(len(secs),1)
  def test_inc_limit_fine_coarse_halving_both_cases(self):

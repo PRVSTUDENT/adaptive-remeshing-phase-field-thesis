@@ -1271,7 +1271,7 @@ def _geometry_holes(cfg: Dict[str, Any]) -> List[Dict[str, float]]:
 
 
 def build_hole_secondary_protection_sectors(cfg: Dict[str, Any], tips: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """V4 generic far-side hole protection disc/sector, radius hole_r+6*l0."""
+    """V4.2 generic narrow directional hole-ligament wedge toward far boundary/next obstacle."""
     if not _predictive_v4_enabled(cfg):
         return []
     v4 = _predictive_v4_cfg(cfg); hs = v4.get("secondary_hole_protection") or {}
@@ -1279,12 +1279,18 @@ def build_hole_secondary_protection_sectors(cfg: Dict[str, Any], tips: List[Dict
         return []
     l0 = float(cfg["l0_mm"]); trigger = float(hs.get("primary_tip_hole_rim_trigger_l0_mult", 6.0)) * l0
     grow = float(hs.get("sector_radius_hole_plus_l0_mult", 6.0)) * l0
+    core_deg = float(hs.get("wedge_core_half_angle_deg", 30.0))
+    ring1_deg = float(hs.get("wedge_ring1_half_angle_deg", 60.0))
+    ring2_deg = float(hs.get("wedge_ring2_half_angle_deg", 75.0))
+    if not (0.0 < core_deg <= ring1_deg <= ring2_deg < 90.0):
+        raise ValueError(f"invalid V4.2 wedge half-angles core={core_deg} ring1={ring1_deg} ring2={ring2_deg}")
     primary = next((t for t in tips if t.get("role") == "primary"), tips[0] if tips else None)
     if not primary or not primary.get("tip_xy_mm"):
         return []
     tx, ty = float(primary["tip_xy_mm"][0]), float(primary["tip_xy_mm"][1])
     sectors = []
-    for i, h in enumerate(_geometry_holes(cfg)):
+    holes = _geometry_holes(cfg)
+    for i, h in enumerate(holes):
         dx, dy = h["x"] - tx, h["y"] - ty; dist_center = math.hypot(dx, dy); rim = max(0.0, dist_center - h["r"])
         if dist_center <= 1e-12 or rim > trigger + 1e-12:
             continue
@@ -1298,9 +1304,21 @@ def build_hole_secondary_protection_sectors(cfg: Dict[str, Any], tips: List[Dict
             elif ux < -1e-12: cands.append(((x0 - h["x"]) / ux, "left"))
             if uy > 1e-12: cands.append(((y1 - h["y"]) / uy, "top"))
             elif uy < -1e-12: cands.append(((y0 - h["y"]) / uy, "bottom"))
+            # Nearest other obstacle along the same ray (axis through hole center).
+            for j, h2 in enumerate(holes):
+                if j == i:
+                    continue
+                rx = h2["x"] - h["x"]; ry = h2["y"] - h["y"]
+                proj = rx * ux + ry * uy; perp = abs(-rx * uy + ry * ux)
+                if proj > 0.0 and perp < float(h2["r"]) - 1e-12:
+                    hit_ob = proj - math.sqrt(max(0.0, float(h2["r"]) ** 2 - perp ** 2))
+                    if hit_ob > 0.0:
+                        cands.append((hit_ob, f"obstacle_{j}"))
             cands = [(float(t), s) for t, s in cands if t > 0.0]
             if cands:
                 hit, side = min(cands, key=lambda z: z[0]); radius = max(radius, hit); extent = radius - float(h["r"])
+        if extent <= 1e-12:
+            continue
         sectors.append({
             "id": f"hole_sector_{i}", "hole_center_xy_mm": [float(h["x"]), float(h["y"])],
             "hole_radius_mm": float(h["r"]), "primary_tip_xy_mm": [tx, ty],
@@ -1309,7 +1327,13 @@ def build_hole_secondary_protection_sectors(cfg: Dict[str, Any], tips: List[Dict
             "sector_radius_mm": float(radius), "sector_radius_policy": policy,
             "ligament_extent_from_hole_rim_mm": float(extent), "nearest_boundary_side": side,
             "growth_margin_mm": float(grow),
-            "far_side_only": True, "far_side_cosine_min": float(hs.get("far_side_cosine_min", 0.0)),
+            "wedge_enabled": True, "wedge_axis_policy": "tip_through_obstacle_center_to_nearest_far_side_boundary_or_next_obstacle",
+            "wedge_core_half_angle_deg": core_deg, "wedge_ring1_half_angle_deg": ring1_deg,
+            "wedge_ring2_half_angle_deg": ring2_deg,
+            "wedge_core_cosine_min": float(math.cos(math.radians(core_deg))),
+            "wedge_ring1_cosine_min": float(math.cos(math.radians(ring1_deg))),
+            "wedge_ring2_cosine_min": float(math.cos(math.radians(ring2_deg))),
+            "far_side_only": True,
             "core_h_mm": 0.5 * l0, "ring1_width_mm": l0, "ring2_width_mm": 2.0 * l0,
             "enabled": True,
         })
@@ -1982,7 +2006,15 @@ def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, A
         "ring1_width_mm": s["ring1_width_mm"], "ring2_width_mm": s["ring2_width_mm"],
         "ring1_h_mm": l0 * 1.0, "ring2_h_mm": l0 * 2.0,
         "predicted_extension_mm": 0.0, "direction_uncertain": True,
-        "far_side_only": True, "far_side_cosine_min": s["far_side_cosine_min"],
+        "wedge_enabled": bool(s.get("wedge_enabled", False)),
+        "wedge_axis_policy": s.get("wedge_axis_policy"),
+        "wedge_core_half_angle_deg": s.get("wedge_core_half_angle_deg"),
+        "wedge_ring1_half_angle_deg": s.get("wedge_ring1_half_angle_deg"),
+        "wedge_ring2_half_angle_deg": s.get("wedge_ring2_half_angle_deg"),
+        "wedge_core_cosine_min": s.get("wedge_core_cosine_min"),
+        "wedge_ring1_cosine_min": s.get("wedge_ring1_cosine_min"),
+        "wedge_ring2_cosine_min": s.get("wedge_ring2_cosine_min"),
+        "far_side_only": True,
         "hole_center_xy_mm": s["hole_center_xy_mm"], "hole_radius_mm": s["hole_radius_mm"],
         "active": True,
     } for s in hole_sectors]
@@ -2057,16 +2089,33 @@ def predictive_target_at_point(ctx: Dict[str, Any], l0: float, x: float, y: floa
         hc = float(cap["core_h_mm"]); hr1 = float(cap["ring1_h_mm"]); hr2 = float(cap["ring2_h_mm"])
         if cap.get("kind") == "disc":
             dx = float(x) - ox; dy = float(y) - oy
-            if cap.get("far_side_only"):
-                ux, uy = cap.get("direction_xy") or [1.0, 0.0]
-                cos_min = float(cap.get("far_side_cosine_min", 0.0))
-                denom = max(1e-12, math.hypot(dx, dy))
-                if (dx * ux + dy * uy) / denom < cos_min - 1e-12:
-                    continue
             d = math.hypot(dx, dy)
-            if d <= ahead + 1e-12: apply(hc, "hole_secondary_sector_core")
-            elif d <= ahead + r1 + 1e-12: apply(hr1, "hole_secondary_sector_ring1")
-            elif d <= ahead + r1 + r2 + 1e-12: apply(hr2, "hole_secondary_sector_ring2")
+            if cap.get("wedge_enabled"):
+                ux, uy = cap.get("direction_xy") or [1.0, 0.0]
+                denom = max(1e-12, d)
+                cosang = (dx * ux + dy * uy) / denom
+                c_core = float(cap.get("wedge_core_cosine_min", math.cos(math.radians(float(cap.get("wedge_core_half_angle_deg", 30.0))))))
+                c_r1 = float(cap.get("wedge_ring1_cosine_min", math.cos(math.radians(float(cap.get("wedge_ring1_half_angle_deg", 60.0))))))
+                c_r2 = float(cap.get("wedge_ring2_cosine_min", math.cos(math.radians(float(cap.get("wedge_ring2_half_angle_deg", 75.0))))))
+                if cosang >= c_core - 1e-12:
+                    if d <= ahead + 1e-12: apply(hc, "hole_secondary_sector_core")
+                    elif d <= ahead + r1 + 1e-12: apply(hr1, "hole_secondary_sector_ring1")
+                    elif d <= ahead + r1 + r2 + 1e-12: apply(hr2, "hole_secondary_sector_ring2")
+                elif cosang >= c_r1 - 1e-12:
+                    if d <= ahead + 1e-12: apply(hr1, "hole_secondary_sector_ring1")
+                    elif d <= ahead + r1 + r2 + 1e-12: apply(hr2, "hole_secondary_sector_ring2")
+                elif cosang >= c_r2 - 1e-12:
+                    if d <= ahead + 1e-12: apply(hr2, "hole_secondary_sector_ring2")
+            else:
+                if cap.get("far_side_only"):
+                    ux, uy = cap.get("direction_xy") or [1.0, 0.0]
+                    cos_min = float(cap.get("far_side_cosine_min", 0.0))
+                    denom = max(1e-12, d)
+                    if (dx * ux + dy * uy) / denom < cos_min - 1e-12:
+                        continue
+                if d <= ahead + 1e-12: apply(hc, "hole_secondary_sector_core")
+                elif d <= ahead + r1 + 1e-12: apply(hr1, "hole_secondary_sector_ring1")
+                elif d <= ahead + r1 + r2 + 1e-12: apply(hr2, "hole_secondary_sector_ring2")
         else:
             ux, uy = cap["direction_xy"]; dx = float(x) - ox; dy = float(y) - oy
             s = dx * ux + dy * uy; t = abs(-dx * uy + dy * ux); beh = float(cap.get("behind_length_mm", 0.0))

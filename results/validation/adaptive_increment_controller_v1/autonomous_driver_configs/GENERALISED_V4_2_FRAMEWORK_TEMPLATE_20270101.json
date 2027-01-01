@@ -1,0 +1,192 @@
+{
+  "schema": "GENERALISED_V4_2_FRAMEWORK_TEMPLATE_20270101_V1",
+  "frozen_framework": {
+    "driver_version": "2.3.2",
+    "wedge_common": {
+      "enabled": true,
+      "generic_geometry_only": true,
+      "primary_tip_hole_rim_trigger_l0_mult": 6.0,
+      "sector_radius_hole_plus_l0_mult": 6.0,
+      "sector_radius_policy": "hole_rim_to_nearest_far_side_boundary",
+      "extend_to_nearest_boundary_far_side": true,
+      "core_h_over_l0": 0.5,
+      "ring1_width_l0_mult": 1.0,
+      "ring2_width_l0_mult": 2.0,
+      "wedge_enabled": true,
+      "wedge_axis_policy": "tip_through_obstacle_center_to_nearest_far_side_boundary_or_next_obstacle",
+      "wedge_core_half_angle_deg": 30.0,
+      "wedge_ring1_half_angle_deg": 60.0,
+      "wedge_ring2_half_angle_deg": 75.0,
+      "budget_narrowing": {
+        "enabled": true,
+        "policy": "v4_2_progressive_wedge_angle_and_graded_width_narrowing_before_budget_failure",
+        "levels": [
+          {
+            "level": 0,
+            "core_half_angle_deg": 30.0,
+            "ring1_half_angle_deg": 60.0,
+            "ring2_half_angle_deg": 75.0,
+            "width_scale": 1.0
+          },
+          {
+            "level": 1,
+            "core_half_angle_deg": 20.0,
+            "ring1_half_angle_deg": 50.0,
+            "ring2_half_angle_deg": 75.0,
+            "width_scale": 0.5
+          },
+          {
+            "level": 2,
+            "core_half_angle_deg": 10.0,
+            "ring1_half_angle_deg": 40.0,
+            "ring2_half_angle_deg": 75.0,
+            "width_scale": 0.25
+          },
+          {
+            "level": 3,
+            "core_half_angle_deg": 5.0,
+            "ring1_half_angle_deg": 35.0,
+            "ring2_half_angle_deg": 75.0,
+            "width_scale": 0.1
+          },
+          {
+            "level": 4,
+            "core_half_angle_deg": 2.5,
+            "ring1_half_angle_deg": 32.5,
+            "ring2_half_angle_deg": 75.0,
+            "width_scale": 0.05
+          },
+          {
+            "level": 5,
+            "core_half_angle_deg": 1.0,
+            "ring1_half_angle_deg": 30.0,
+            "ring2_half_angle_deg": 72.5,
+            "width_scale": 0.025
+          },
+          {
+            "level": 6,
+            "core_half_angle_deg": 0.5,
+            "ring1_half_angle_deg": 15.0,
+            "ring2_half_angle_deg": 72.5,
+            "width_scale": 0.0125
+          }
+        ],
+        "note": "Try levels in order; stop when prepared elems <= target_max; record every narrowing level; core h<=l0/2 and strict d>=0.30 incident audit never relaxed; terminal ELEMENT_BUDGET_EXCEEDED only after all levels exhausted."
+      }
+    },
+    "budget_narrowing": {
+      "enabled": true,
+      "policy": "v4_2_progressive_wedge_angle_and_graded_width_narrowing_before_budget_failure",
+      "levels": [
+        {
+          "level": 0,
+          "core_half_angle_deg": 30.0,
+          "ring1_half_angle_deg": 60.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 1.0
+        },
+        {
+          "level": 1,
+          "core_half_angle_deg": 20.0,
+          "ring1_half_angle_deg": 50.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.5
+        },
+        {
+          "level": 2,
+          "core_half_angle_deg": 10.0,
+          "ring1_half_angle_deg": 40.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.25
+        },
+        {
+          "level": 3,
+          "core_half_angle_deg": 5.0,
+          "ring1_half_angle_deg": 35.0,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.1
+        },
+        {
+          "level": 4,
+          "core_half_angle_deg": 2.5,
+          "ring1_half_angle_deg": 32.5,
+          "ring2_half_angle_deg": 75.0,
+          "width_scale": 0.05
+        },
+        {
+          "level": 5,
+          "core_half_angle_deg": 1.0,
+          "ring1_half_angle_deg": 30.0,
+          "ring2_half_angle_deg": 72.5,
+          "width_scale": 0.025
+        },
+        {
+          "level": 6,
+          "core_half_angle_deg": 0.5,
+          "ring1_half_angle_deg": 15.0,
+          "ring2_half_angle_deg": 72.5,
+          "width_scale": 0.0125
+        }
+      ],
+      "note": "Try levels in order; stop when prepared elems <= target_max; record every narrowing level; core h<=l0/2 and strict d>=0.30 incident audit never relaxed; terminal ELEMENT_BUDGET_EXCEEDED only after all levels exhausted."
+    },
+    "stepping": {
+      "enabled": true,
+      "policy": "v4_generalised_accuracy_controlled_stepping",
+      "generic_no_case_coordinates": true,
+      "fine": {
+        "advance_factor": 0.5,
+        "step2_num_increments": 80,
+        "step2_max_u2_increment_mm": 1e-05,
+        "note": "at least 2x finer than V3 40 inc/2e-5"
+      },
+      "coarse": {
+        "advance_factor": 1.25,
+        "step2_num_increments": 40,
+        "step2_max_u2_increment_mm": 2e-05,
+        "note": "V3 increments; stable propagation only"
+      },
+      "triggers": {
+        "peak_passed_rf_fraction_of_peak": 0.95,
+        "approach_local_peak_fraction": 0.98,
+        "peak_passed_tip_beyond_initial_disc": true,
+        "initial_disc_radius_l0_mult": 6.0,
+        "rapid_damage_growth_nodes": 50,
+        "rapid_tip_growth_l0_mult": 1.0,
+        "obstacle_distance_l0_mult": 6.0,
+        "boundary_distance_l0_mult": 6.0,
+        "stable_damage_growth_nodes": 10,
+        "stable_tip_growth_l0_mult": 0.25,
+        "new_disconnected_hotspot_forces_fine": true,
+        "rf_slope_sign_change_forces_fine": true,
+        "rf_rising_after_fall_forces_fine": true,
+        "reenter_fine_automatically": true
+      },
+      "rule": "Fine from start until peak initiation passed (RF<95% recorded peak OR tip beyond initial disc radius); coarse only when peak passed AND no rapid growth/RF slope sign change/approach peak/new hotspot/tip within 6l0 obstacle or boundary/RF rising after fall AND low damage growth<=10 nodes and tip growth<=0.25l0; any trigger re-enters fine automatically. Halving only after actual gate breach."
+    },
+    "step2_inc_limit": {
+      "enabled": true,
+      "safety_factor": 1.25,
+      "safety_margin": 100,
+      "minimum": 200,
+      "policy": "max(minimum, ceil(max(step2_num_increments,ceil(|advance|/max_du2),ceil(|u2_target|*max_amp_slope/max_du2))*safety_factor)+safety_margin); applied to every fine/coarse/halving Step-2 deck"
+    },
+    "documented_snap_recovery": true,
+    "producer_repository_hotfix": true,
+    "complete_peak_tracking": true,
+    "l0_scope_fix": true
+  },
+  "case_differences": [
+    "geometry (holes/plate/notch/l0)",
+    "material/loading inputs",
+    "element budget scaled domain/l0: Case2 14000/16000; Case3 40000/50000",
+    "nominal advance Case2 0.0006/Case3 0.0125",
+    "pre-existing legacy case config fields inherited unchanged beyond common V4.2 template"
+  ],
+  "configs": {
+    "case2": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_generalised_r1.json",
+    "case2_sha256": "09842728F7A72DEE2A8E36049C7A259D96FF0B34AEE687BCBE70295BB911593D",
+    "case3": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_generalised_r1.json",
+    "case3_sha256": "260E4C8A227A82363CCC8068C3F87B91176A87EC9A62CEEAC516ADA1002290B8"
+  }
+}
