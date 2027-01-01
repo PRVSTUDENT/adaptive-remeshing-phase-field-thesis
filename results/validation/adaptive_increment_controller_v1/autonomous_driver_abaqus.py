@@ -4372,7 +4372,10 @@ class AbaqusBackend:
         except Exception as exc:  # noqa: BLE001
             return _fail(f"MEASUREMENT_FAILED:{exc}", "MEASUREMENT")
         if metrics.get("missing_outputs"):
-            if sa_triggered and metrics.get("failure_reason") == "NO_COMPLETE_STEP2_STOP_FRAME":
+            if sa_triggered and metrics.get("failure_reason") in (
+                "NO_COMPLETE_STEP2_STOP_FRAME",
+                "INCOMPLETE_TWO_STEP_OUTPUT",
+            ):
                 # Immediate trigger before any Step-2 equilibrium frame completed:
                 # reject via graded safety with exact stop/front coords so rollback patches!
                 donor = prep.get("effective_donor_state") or {}

@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2",
+  "campaign_id": "AUTODRV_V1_1_CASE2_STOP_ACCEPT_R2",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_reduced_v1_1_stop_accept_r2.json",
+  "config_u2_advance_mm": 0.0006,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v1_1_stop_accept_r2_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "e8868929d6659defb80c938cab377a99c348bbfae7679e78fff4eb35c396be5a",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_reduced_v1_1_stop_accept_r2.json": "1febf605b808ffe657e12cfde9b7e4a3adf2741045b77aeed3770f5d6f798709",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "76616ff04e860bb6ccd6e63c1388b3162d018b4e9698347a75a31cb4d26e9667"
+  },
+  "files": {
+    "AUTODRV_C2_V1_1_STOP_ACCEPT_R2_BUNDLE.tar.gz": "c8be3cc49ca9fc8959fd7f2a26e3aabc3b9375b61ae3aa097693dd0cdeb03b6d",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2.pbs": "858ecc0f1c2ba47023ab28fd64fcca129aee5e713a77b674f55420bb06eef498"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V1_1_STOP_ACCEPT_R2",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v1_1_stop_accept_r2_lq64_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2.pbs\"",
+      "command_sha256": "338f3bef4687a896acf3a192106fd8406048f7a99bb84044d6851038e3a11e64",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2",
+      "input": "AUTODRV_C2_V1_1_STOP_ACCEPT_R2_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_1_CASE2_SINGLEJOB_RUN_STOP_ACCEPT_R2",
+  "purpose": "Case2 REDUCED V1.1 STOP-AND-ACCEPT R2 resubmission after 1432695 cycle07 Step-1-Hold premature trigger bug fix: Step-1-Hold never triggers stop-and-accept, INCOMPLETE_TWO_STEP_OUTPUT routes to local_patch_retry, pre_patch_shift_l0_mult=2.5. All physics/gates/healing=0/documented snap/rollback max 3 unchanged.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v1_1_stop_accept_r2_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

@@ -552,3 +552,28 @@ def test_08_driver_stop_and_accept_and_graded_rollback(tmp_path):
     assert drv.donor["u2_mm"] == pytest.approx(0.00495)  # previous accepted donor preserved!
     assert drv.coverage_local_patch is not None
     assert be.requests[1]["coverage_local_patch"] is not None
+
+
+def test_09_step1_hold_never_triggers_stop_and_accept():
+    """Regression test for 1432695 cycle07 bug: Step-1-Hold must NEVER trigger stop-and-accept."""
+    l0 = 0.0075
+    cfg = _v1_1_cfg(l0)
+    obs_step1 = [{
+        "step": "Step-1-Hold", "increment": 5, "frame_value": 0.5,
+        "u2_mm": 0.00578, "rf2_kN": 0.494,
+        "hotspots": [{
+            "component_id": 0, "tip_xy_mm": [0.577, 0.517],
+            "d50_min_dist_to_gt_half_mm": 1.469 * l0,  # <= 1.5*l0!
+            "d30_min_dist_to_gt_half_mm": 0.0,
+            "d30_reaches_gt_half_boundary": True,
+        }],
+        "d50_in_coarse_gt_half_count": 1,
+        "d50_in_coarse_gt_half_max_d": 0.55,
+    }]
+    r1 = core.evaluate_stop_and_accept_monitor(cfg, obs_step1)
+    assert r1["stop_and_accept"] is False
+
+    # Same observation in Step-2-Advance MUST trigger!
+    obs_step2 = [dict(obs_step1[0], step="Step-2-Advance", increment=1)]
+    r2 = core.evaluate_stop_and_accept_monitor(cfg, obs_step2)
+    assert r2["stop_and_accept"] is True

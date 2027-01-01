@@ -2430,6 +2430,11 @@ def evaluate_stop_and_accept_monitor(cfg: Dict[str, Any],
     for i, o in enumerate(observations or []):
         if not isinstance(o, dict):
             continue
+        # Never trigger stop-and-accept during Step-1-Hold: loading has not
+        # started advancing yet, so killing in Step-1 leaves no Step-2 frame.
+        step_str = str(o.get("step") or "").strip().lower()
+        if step_str and ("step-1" in step_str or "hold" in step_str or step_str == "1"):
+            continue
         obs_adv = _clean_float(o.get("expected_tip_advance_before_next_check_mm"))
         exp_adv = max(0.0, obs_adv if obs_adv is not None else ctx_adv)
         pred_margin = max(d50_mult * l0, exp_adv + extra_mult * l0)
