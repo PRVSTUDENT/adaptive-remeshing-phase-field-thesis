@@ -2,7 +2,7 @@
   "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
   "upgrade_schema": "DRIVER_PATHAHEAD_UPGRADE_V1",
   "case_id": "case3",
-  "title": "CASE3 GENERALISED V4.2 continuation: V4.1 framework retained + narrow directional ligament wedge core30/ring1 60/ring2 75 + budget-aware wedge/width narrowing before ELEMENT_BUDGET_EXCEEDED + complete peak tracking + producer Repository-safe hotfix; mixed V4.1/V4.2 lineage disclosed",
+  "title": "CASE3 GENERALISED V4.2 STEPPING-COST FIX: narrow directional wedge + budget narrowing + damage-growth-adaptive fine/coarse stepping with linear_hold ramp, automatic coarse activation/re-entry, producer Repository hotfix, complete peak tracking; mixed lineage disclosed",
   "status": "CONFIGURED_GENERALISED_V4_2_CASE3_R1",
   "l0_mm": 0.285,
   "material": {
@@ -224,7 +224,7 @@
     },
     "u2_advance_mm": 0.0125,
     "step2_num_increments": 8,
-    "step2_settle_frac": 0.49,
+    "step2_settle_frac": 0.0,
     "stop_on_invariant_hold_breach": true,
     "step1_line_search": false,
     "step1_time_inc_controls": [
@@ -239,7 +239,7 @@
     ],
     "step2_line_search": false,
     "step2_extrapolation": "NO",
-    "step2_ramp": "cosine",
+    "step2_ramp": "linear_hold",
     "cosine_ramp_points": 41,
     "max_cycles": 80,
     "iteration_cap": 100,
@@ -625,9 +625,12 @@
             "new_disconnected_hotspot_forces_fine": true,
             "rf_slope_sign_change_forces_fine": true,
             "rf_rising_after_fall_forces_fine": true,
-            "reenter_fine_automatically": true
+            "reenter_fine_automatically": true,
+            "rf_slope_deadband_fraction_of_peak": 0.005
           },
-          "rule": "Fine from start until peak initiation passed (RF<95% recorded peak OR tip beyond initial disc radius); coarse only when peak passed AND no rapid growth/RF slope sign change/approach peak/new hotspot/tip within 6l0 obstacle or boundary/RF rising after fall AND low damage growth<=10 nodes and tip growth<=0.25l0; any trigger re-enters fine automatically. Halving only after actual gate breach."
+          "rule": "Fine from start until peak initiation passed (RF<95% recorded peak OR tip beyond initial disc radius); coarse only when peak passed AND no rapid growth/RF slope sign change/approach peak/new hotspot/tip within 6l0 obstacle or boundary/RF rising after fall AND low damage growth<=10 nodes and tip growth<=0.25l0; any trigger re-enters fine automatically. Halving only after actual gate breach.",
+          "solver_increment_policy": "damage_growth_adaptive_linear_hold_ramp",
+          "adaptive_cost_note": "Linear hold-to-target Step-2 amplitude removes cosine+settle peak-slope inflation while preserving max_du2 bound; coarse activates when peak passed and all generic triggers clear; coarse weight scales with 1-growth_ratio; fine automatic re-entry on any trigger."
         },
         "step2_inc_limit": {
           "enabled": true,
@@ -702,9 +705,12 @@
         "new_disconnected_hotspot_forces_fine": true,
         "rf_slope_sign_change_forces_fine": true,
         "rf_rising_after_fall_forces_fine": true,
-        "reenter_fine_automatically": true
+        "reenter_fine_automatically": true,
+        "rf_slope_deadband_fraction_of_peak": 0.005
       },
-      "rule": "Fine from start until peak initiation passed (RF<95% recorded peak OR tip beyond initial disc radius); coarse only when peak passed AND no rapid growth/RF slope sign change/approach peak/new hotspot/tip within 6l0 obstacle or boundary/RF rising after fall AND low damage growth<=10 nodes and tip growth<=0.25l0; any trigger re-enters fine automatically. Halving only after actual gate breach."
+      "rule": "Fine from start until peak initiation passed (RF<95% recorded peak OR tip beyond initial disc radius); coarse only when peak passed AND no rapid growth/RF slope sign change/approach peak/new hotspot/tip within 6l0 obstacle or boundary/RF rising after fall AND low damage growth<=10 nodes and tip growth<=0.25l0; any trigger re-enters fine automatically. Halving only after actual gate breach.",
+      "solver_increment_policy": "damage_growth_adaptive_linear_hold_ramp",
+      "adaptive_cost_note": "Linear hold-to-target Step-2 amplitude removes cosine+settle peak-slope inflation while preserving max_du2 bound; coarse activates when peak passed and all generic triggers clear; coarse weight scales with 1-growth_ratio; fine automatic re-entry on any trigger."
     },
     "step2_inc_limit": {
       "enabled": true,

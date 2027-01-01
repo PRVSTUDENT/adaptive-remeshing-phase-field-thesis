@@ -160,9 +160,12 @@
         "new_disconnected_hotspot_forces_fine": true,
         "rf_slope_sign_change_forces_fine": true,
         "rf_rising_after_fall_forces_fine": true,
-        "reenter_fine_automatically": true
+        "reenter_fine_automatically": true,
+        "rf_slope_deadband_fraction_of_peak": 0.005
       },
-      "rule": "Fine from start until peak initiation passed (RF<95% recorded peak OR tip beyond initial disc radius); coarse only when peak passed AND no rapid growth/RF slope sign change/approach peak/new hotspot/tip within 6l0 obstacle or boundary/RF rising after fall AND low damage growth<=10 nodes and tip growth<=0.25l0; any trigger re-enters fine automatically. Halving only after actual gate breach."
+      "rule": "Fine from start until peak initiation passed (RF<95% recorded peak OR tip beyond initial disc radius); coarse only when peak passed AND no rapid growth/RF slope sign change/approach peak/new hotspot/tip within 6l0 obstacle or boundary/RF rising after fall AND low damage growth<=10 nodes and tip growth<=0.25l0; any trigger re-enters fine automatically. Halving only after actual gate breach.",
+      "solver_increment_policy": "damage_growth_adaptive_linear_hold_ramp",
+      "adaptive_cost_note": "Linear hold-to-target Step-2 amplitude removes cosine+settle peak-slope inflation while preserving max_du2 bound; coarse activates when peak passed and all generic triggers clear; coarse weight scales with 1-growth_ratio; fine automatic re-entry on any trigger."
     },
     "step2_inc_limit": {
       "enabled": true,
@@ -185,8 +188,8 @@
   ],
   "configs": {
     "case2": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_generalised_r1.json",
-    "case2_sha256": "09842728F7A72DEE2A8E36049C7A259D96FF0B34AEE687BCBE70295BB911593D",
+    "case2_sha256": "55883C709538F1D299EDD1F42698F9DCD6793BD7F871F1B2543CA1BD88F4E6D5",
     "case3": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_generalised_r1.json",
-    "case3_sha256": "260E4C8A227A82363CCC8068C3F87B91176A87EC9A62CEEAC516ADA1002290B8"
+    "case3_sha256": "21AAFA9531C2C0ADFAE374D0E27A48AEF7296C41E1881D0ABA9043560CBC7063"
   }
 }

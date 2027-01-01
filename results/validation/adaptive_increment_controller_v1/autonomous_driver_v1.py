@@ -56,7 +56,7 @@ UPGRADE_FEATURES = (
     "refinement_ratio_1p25",
 )
 ROLLBACK_ADVANCE_DIVISOR = 2
-ALLOWED_STEP2_RAMPS = ("linear", "cosine")
+ALLOWED_STEP2_RAMPS = ("linear", "cosine", "linear_hold")
 ALLOWED_ROLLBACK_POLICIES = ("half_advance",)
 THIS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = THIS_DIR.parents[2]
@@ -1674,22 +1674,37 @@ def evaluate_accuracy_controlled_stepping(cfg: Dict[str, Any], history_rows: Lis
     donor = next((r for r in (history_rows or []) if isinstance(r, dict) and r.get("kind") == "COARSE_DONOR"), None) or donor_summary or {}
     latest = rows[-1] if rows else donor; prev = rows[-2] if len(rows) >= 2 else donor
     def rf(r): return _clean_float((r or {}).get("rf2_end_kN", (r or {}).get("rf2_kN")))
+    def row_tip(r):
+        if not isinstance(r, dict):
+            return None
+        for kx, ky in (("primary_tip_x_mm", "primary_tip_y_mm"), ("tip_x_mm", "tip_y_mm")):
+            xv = _clean_float(r.get(kx)); yv = _clean_float(r.get(ky))
+            if xv is not None and yv is not None:
+                return [xv, yv]
+        tp = r.get("tip_xy_mm")
+        if isinstance(tp, (list, tuple)) and len(tp) >= 2:
+            xv = _clean_float(tp[0]); yv = _clean_float(tp[1])
+            if xv is not None and yv is not None:
+                return [xv, yv]
+        return None
     rf_latest = rf(latest) or 0.0; rf_prev = rf(prev) or rf_latest; rf_prev2 = rf(rows[-3]) if len(rows) >= 3 else rf_prev
     rf_harness = [rf(r) for r in rows + ([donor] if donor else [])]; rf_harness = [x for x in rf_harness if x is not None]
     peak = max(rf_harness) if rf_harness else 0.0
     peak_passed_rf = bool(peak > 0 and rf_latest < peak * float(trig.get("peak_passed_rf_fraction_of_peak", 0.95)) - 1e-12)
-    tip = None
-    if latest.get("primary_tip_x_mm") is not None and latest.get("primary_tip_y_mm") is not None:
-        tip = [float(latest["primary_tip_x_mm"]), float(latest["primary_tip_y_mm"])]
-    tip_x0 = float((donor or {}).get("primary_tip_x_mm") or (donor or {}).get("tip_max_x_mm") or (latest or {}).get("primary_tip_x_mm") or 0.0)
+    tip = row_tip(latest)
+    tip_x0 = None
+    d_tip = row_tip(donor)
+    if d_tip is not None:
+        tip_x0 = d_tip[0]
+    if tip_x0 is None:
+        tip_x0 = _clean_float((donor or {}).get("tip_max_x_mm")) or _clean_float((latest or {}).get("tip_max_x_mm"))
     step0_cfg = (cfg.get("coarse_donor") or {}).get("fresh_start_step0") or {}
     disc_c = step0_cfg.get("disc_center_xy_mm") or list((cfg.get("geometry") or {}).get("notch_root_x_mm", 0.0) for _ in [0]) * 2
     disc_r = float(step0_cfg.get("disc_radius_l0_mult", 6.0)) * l0
-    tip_beyond_disc = False
-    if tip is None:
-        tip = [tip_x0, 0.0]
-    disc_dist = math.hypot(tip[0] - float(disc_c[0]), tip[1] - float(disc_c[1])) if len(disc_c) >= 2 else 0.0
-    tip_beyond_disc = bool(disc_dist > disc_r + 1e-12)
+    disc_dist = float("inf"); tip_beyond_disc = False
+    if tip is not None and len(disc_c) >= 2:
+        disc_dist = math.hypot(tip[0] - float(disc_c[0]), tip[1] - float(disc_c[1]))
+        tip_beyond_disc = bool(disc_dist > disc_r + 1e-12)
     peak_passed = bool(peak_passed_rf or (tip_beyond_disc and peak > 0 and rf_latest < peak - 1e-12))
     # generic triggers
     reasons: List[str] = []
@@ -1699,8 +1714,9 @@ def evaluate_accuracy_controlled_stepping(cfg: Dict[str, Any], history_rows: Lis
     if rf_near_peak:
         reasons.append("RF_NEAR_LOCAL_PEAK")
     d1 = rf_latest - rf_prev; d0 = rf_prev - rf_prev2
-    slope_sign_change = bool(abs(d1) > 1e-12 and abs(d0) > 1e-12 and (d1 * d0) < 0)
-    rf_rising_after_fall = bool(d0 < 0 and d1 > 0)
+    slope_tol = abs(peak) * float(trig.get("rf_slope_deadband_fraction_of_peak", 0.005))
+    slope_sign_change = bool(abs(d1) > slope_tol + 1e-12 and abs(d0) > slope_tol + 1e-12 and (d1 * d0) < 0)
+    rf_rising_after_fall = bool(d0 < -slope_tol - 1e-12 and d1 > slope_tol + 1e-12)
     if slope_sign_change:
         reasons.append("RF_SLOPE_SIGN_CHANGE")
     if rf_rising_after_fall:
@@ -1711,44 +1727,55 @@ def evaluate_accuracy_controlled_stepping(cfg: Dict[str, Any], history_rows: Lis
         reasons.append("NEW_DISCONNECTED_HOTSPOT")
     nodes_latest = int(latest.get("nodes_d_ge_0p5") or latest.get("n_nodes_ge_0.5") or 0); nodes_prev = int((prev or {}).get("nodes_d_ge_0p5") or prev.get("n_nodes_ge_0.5") or 0)
     damage_growth = max(0, nodes_latest - nodes_prev)
-    if damage_growth > int(trig.get("rapid_damage_growth_nodes", 50)):
+    rapid_dN = max(1, int(trig.get("rapid_damage_growth_nodes", 50)))
+    if damage_growth > rapid_dN:
         reasons.append("RAPID_DAMAGE_GROWTH")
-    tip_growth = math.hypot(tip[0] - float((prev or {}).get("primary_tip_x_mm") or tip[0]), tip[1] - float((prev or {}).get("primary_tip_y_mm") or tip[1]))
-    if tip_growth > float(trig.get("rapid_tip_growth_l0_mult", 1.0)) * l0 + 1e-12:
+    prev_tip = row_tip(prev)
+    tip_growth = math.hypot(tip[0] - prev_tip[0], tip[1] - prev_tip[1]) if (tip is not None and prev_tip is not None) else 0.0
+    rapid_tip = float(trig.get("rapid_tip_growth_l0_mult", 1.0)) * l0
+    if tip_growth > rapid_tip + 1e-12:
         reasons.append("RAPID_TIP_GROWTH")
     holes = _geometry_holes(cfg); pb = (cfg.get("geometry") or {}).get("plate_bounds") or [0, 1, 0, 1]; near_obst = False
-    if holes:
+    if tip is not None and holes:
         if min(max(0.0, math.hypot(tip[0] - h["x"], tip[1] - h["y"]) - h["r"]) for h in holes) <= float(trig.get("obstacle_distance_l0_mult", 6.0)) * l0 + 1e-12:
             near_obst = True; reasons.append("TIP_WITHIN_6L0_OF_OBSTACLE")
-    if min(abs(tip[0] - float(pb[0])), abs(tip[0] - float(pb[1])), abs(tip[1] - float(pb[2])), abs(tip[1] - float(pb[3]))) <= float(trig.get("boundary_distance_l0_mult", 6.0)) * l0 + 1e-12:
+    if tip is not None and min(abs(tip[0] - float(pb[0])), abs(tip[0] - float(pb[1])), abs(tip[1] - float(pb[2])), abs(tip[1] - float(pb[3]))) <= float(trig.get("boundary_distance_l0_mult", 6.0)) * l0 + 1e-12:
         near_obst = True; reasons.append("TIP_WITHIN_6L0_OF_BOUNDARY")
-    if not tip_beyond_disc and disc_dist <= disc_r + 1e-12:
+    if tip is not None and not tip_beyond_disc and disc_dist <= disc_r + 1e-12:
         reasons.append("TIP_WITHIN_INITIAL_DISC")
-    coarse_stable = bool(peak_passed and not reasons and damage_growth <= int(trig.get("stable_damage_growth_nodes", 10)) and tip_growth <= float(trig.get("stable_tip_growth_l0_mult", 0.25)) * l0 + 1e-12 and not new_hotspot and not near_obst and not rf_rising_after_fall and not slope_sign_change)
+    growth_ratio = max(0.0, damage_growth / float(rapid_dN), tip_growth / max(rapid_tip, 1e-12))
+    growth_ratio = min(1.0, growth_ratio)
+    coarse_stable = bool(peak_passed and not reasons)
     phase = "coarse" if coarse_stable else "fine"
-    if not coarse_stable and not reasons:
-        reasons.append("STABLE_PROPAGATION_GATE_NOT_SATISFIED")
-    adv_factor = float(fine_cfg.get("advance_factor", 0.5)) if phase == "fine" else float(coarse_cfg.get("advance_factor", 1.25))
-    step2_n = int(fine_cfg.get("step2_num_increments", 80) if phase == "fine" else coarse_cfg.get("step2_num_increments", 40))
-    step2_max = float(fine_cfg.get("step2_max_u2_increment_mm", 1.0e-5) if phase == "fine" else coarse_cfg.get("step2_max_u2_increment_mm", 2.0e-5))
+    adaptive_weight = max(0.0, min(1.0, 1.0 - growth_ratio)) if phase == "coarse" else 0.0
+    fine_adv = float(fine_cfg.get("advance_factor", 0.5)); coarse_adv = float(coarse_cfg.get("advance_factor", 1.25))
+    fine_n = int(fine_cfg.get("step2_num_increments", 80)); coarse_n = int(coarse_cfg.get("step2_num_increments", 40))
+    fine_max = float(fine_cfg.get("step2_max_u2_increment_mm", 1.0e-5)); coarse_max = float(coarse_cfg.get("step2_max_u2_increment_mm", 2.0e-5))
+    adv_factor = fine_adv + adaptive_weight * (coarse_adv - fine_adv)
+    step2_n = int(round(fine_n + adaptive_weight * (coarse_n - fine_n)))
+    step2_max = fine_max + adaptive_weight * (coarse_max - fine_max)
     out.update({"phase": phase, "advance_factor": adv_factor, "advance_mm": float(nominal * adv_factor) if nominal > 0 else 0.0,
                 "step2_num_increments": step2_n, "step2_max_u2_increment_mm": step2_max, "reasons": reasons,
                 "peak_passed": peak_passed, "recorded_peak_kN": float(peak), "rf_latest_kN": float(rf_latest),
                 "peak_passed_rf": peak_passed_rf, "tip_beyond_initial_disc": tip_beyond_disc,
-                "tip_distance_from_disc_center_mm": float(disc_dist), "initial_disc_radius_mm": float(disc_r),
+                "tip_distance_from_disc_center_mm": (float(disc_dist) if math.isfinite(disc_dist) else None), "initial_disc_radius_mm": float(disc_r),
                 "tip_growth_mm": float(tip_growth), "damage_node_growth": int(damage_growth),
+                "growth_ratio": float(growth_ratio), "adaptive_weight": float(adaptive_weight),
+                "solver_increment_policy": "damage_growth_adaptive_linear_hold_ramp",
                 "secondary_components_latest": sec_latest, "new_hotspot": new_hotspot,
                 "rf_slopes": [float(d0), float(d1)], "slope_sign_change": slope_sign_change,
+                "rf_slope_deadband_kN": float(slope_tol),
                 "rf_rising_after_fall": rf_rising_after_fall, "near_obstacle_or_boundary": near_obst,
                 "thresholds": {"peak_passed_rf_fraction_of_peak": float(trig.get("peak_passed_rf_fraction_of_peak", 0.95)),
                                "approach_local_peak_fraction": float(trig.get("approach_local_peak_fraction", 0.98)),
-                               "rapid_damage_growth_nodes": int(trig.get("rapid_damage_growth_nodes", 50)),
+                               "rapid_damage_growth_nodes": rapid_dN,
                                "rapid_tip_growth_l0_mult": float(trig.get("rapid_tip_growth_l0_mult", 1.0)),
                                "obstacle_distance_l0_mult": float(trig.get("obstacle_distance_l0_mult", 6.0)),
                                "boundary_distance_l0_mult": float(trig.get("boundary_distance_l0_mult", 6.0)),
+                               "rf_slope_deadband_fraction_of_peak": float(trig.get("rf_slope_deadband_fraction_of_peak", 0.005)),
                                "stable_damage_growth_nodes": int(trig.get("stable_damage_growth_nodes", 10)),
                                "stable_tip_growth_l0_mult": float(trig.get("stable_tip_growth_l0_mult", 0.25))},
-                "policy": "v4_generalised_accuracy_controlled_stepping"})
+                "policy": "v4_generalised_accuracy_controlled_stepping_adaptive_cost"})
     return out
 
 

@@ -244,14 +244,16 @@ def _parse_mesh_for_cfg(inp_path: Path, cfg: Optional[Dict[str, Any]] = None) ->
 def step2_amplitude_table(cyc_cfg: Dict[str, Any], u2_hold: float, u2_target: float) -> List[Tuple[float, float]]:
     """Return the Step-2 tabular amplitude (time, amplitude) rows used by write_cycle_deck."""
     ramp = str((cyc_cfg or {}).get("step2_ramp", "linear"))
-    if ramp != "cosine":
+    if ramp not in ("cosine", "linear_hold"):
         return [(0.0, 0.0), (1.0, 1.0)]
+    hold_frac = (float(u2_hold) / float(u2_target)) if float(u2_target) != 0.0 else 0.0
+    hold_frac = max(0.0, min(1.0, hold_frac))
+    if ramp == "linear_hold":
+        return [(0.0, hold_frac), (1.0, 1.0)]
     n_ramp_pts = max(5, int((cyc_cfg or {}).get("cosine_ramp_points", 25)))
     settle_frac = float((cyc_cfg or {}).get("step2_settle_frac", 0.0) or 0.0)
     if not (0.0 <= settle_frac < 0.5):
         raise ValueError(f"step2_settle_frac must be in [0.0, 0.5), got {settle_frac}")
-    hold_frac = (float(u2_hold) / float(u2_target)) if float(u2_target) != 0.0 else 0.0
-    hold_frac = max(0.0, min(1.0, hold_frac))
     ramp_end_t = 1.0 - settle_frac
     table: List[Tuple[float, float]] = []
     for i in range(n_ramp_pts):
@@ -409,7 +411,7 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
     collar_nodes = sorted(set(int(n) for n in (bc_collar_nodes or [])))
     pinned_nodes = sorted(set(int(n) for n in (damage_pinned_nodes or [])) - set(collar_nodes))
     amp_extra: List[str] = []
-    if ramp == "cosine":
+    if ramp in ("cosine", "linear_hold"):
         amp_extra.append("*AMPLITUDE, NAME=AMP_ADVANCE_COSINE, DEFINITION=TABULAR")
         # *BOUNDARY multiplies the total prescribed value by the amplitude; start
         # the table at u2_hold/u2_target so Step-2 continues from the hold value
@@ -427,7 +429,7 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
             "*BOUNDARY, OP=MOD, AMPLITUDE=CONST_HOLD",
             "N_DAMAGE_PINNED, 3, 3, 1.0",
         ])
-    if ramp == "cosine":
+    if ramp in ("cosine", "linear_hold"):
         step2_bc.extend([
             "*BOUNDARY, OP=MOD, AMPLITUDE=AMP_ADVANCE_COSINE",
             f"N_RP, 2, 2, {float(u2_target):.12f}",

@@ -1,0 +1,2109 @@
+{
+  "schema": "GENERALISED_V4_2_STEPPING_COST_REPLAY_20270101_V1",
+  "date": "2027-01-01",
+  "config_sha256": {
+    "case2": "55883C709538F1D299EDD1F42698F9DCD6793BD7F871F1B2543CA1BD88F4E6D5",
+    "case3": "21AAFA9531C2C0ADFAE374D0E27A48AEF7296C41E1881D0ABA9043560CBC7063"
+  },
+  "cycle1_3847_audit": {
+    "job": "1432640 V4.1 Case3 cycle1 h0",
+    "u2_hold_mm": 0.042878874,
+    "u2_target_mm": 0.055378873999999995,
+    "advance_mm": 0.0125,
+    "max_du2_mm": 1e-05,
+    "phase": "fine",
+    "reasons_observed": [
+      "PEAK_INITIATION_NOT_PASSED",
+      "RF_NEAR_LOCAL_PEAK",
+      "TIP_WITHIN_6L0_OF_BOUNDARY (missing donor tip fallback bug)"
+    ],
+    "cutbacks": "0; uniform dt required; no cutbacks needed",
+    "cosine_settle_frac": 0.49,
+    "cosine_ramp_points": 41,
+    "normalized_cosine_max_slope": 0.6944948184,
+    "linear_hold_normalized_slope": 0.2257,
+    "slope_inflation_factor": 3.076,
+    "old_required_increments": 3847,
+    "old_bound_max_du2": 9.997489e-06,
+    "old_inc_limit": 4909,
+    "new_linear_hold_fine_advance_0.00625_retry_increments": 625,
+    "new_linear_hold_fine_advance_0.0125_increments": 1250,
+    "new_inc_limits": [
+      882,
+      1663
+    ]
+  },
+  "replay": [
+    {
+      "key": "case2_v1_1432534",
+      "history": "three_job_status_images_20261231/1432534/full_history.json",
+      "accepted_cycles": 9,
+      "fine_activation_count": 9,
+      "coarse_activation_count": 0,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "decisions": [
+        {
+          "cycle": 1,
+          "recorded_attempt": "cycle01_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 2,
+          "recorded_attempt": "cycle02_att02_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 3,
+          "recorded_attempt": "cycle03_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 4,
+          "recorded_attempt": "cycle04_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 5,
+          "recorded_attempt": "cycle05_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RF_RISING_AFTER_FALL",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.04,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 6,
+          "recorded_attempt": "cycle06_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 7,
+          "recorded_attempt": "cycle07_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 8,
+          "recorded_attempt": "cycle08_att02_h0",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 9,
+          "recorded_attempt": "cycle09_att03_h1",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        }
+      ],
+      "predicted": {
+        "cycles_same_final_u2": 12,
+        "total_increments": 960,
+        "increments_per_cycle": [
+          {
+            "pred_cycle": 1,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 2,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 3,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 4,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 5,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 6,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 7,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 8,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 9,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 10,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 11,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 12,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          }
+        ],
+        "donor_u2": 0.00426514,
+        "final_u2": 0.00781734,
+        "relative_cost_proxy_vs_v41_cosine_baseline": 0.8602,
+        "baseline_v41_cosine_all_fine": {
+          "cycles": 12,
+          "total_increments": 1116
+        }
+      },
+      "cost_proxy": {
+        "note": "Relative increment work proxy; actual walltime depends on solver increment cost and cutbacks; no live time guarantee."
+      }
+    },
+    {
+      "key": "case2_v2_1432575",
+      "history": "harvest_1432575_20261231/full_history.json",
+      "accepted_cycles": 9,
+      "fine_activation_count": 9,
+      "coarse_activation_count": 0,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "decisions": [
+        {
+          "cycle": 1,
+          "recorded_attempt": "cycle01_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 2,
+          "recorded_attempt": "cycle02_att02_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 3,
+          "recorded_attempt": "cycle03_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 4,
+          "recorded_attempt": "cycle04_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 5,
+          "recorded_attempt": "cycle05_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RF_RISING_AFTER_FALL",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.04,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 6,
+          "recorded_attempt": "cycle06_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 7,
+          "recorded_attempt": "cycle07_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 8,
+          "recorded_attempt": "cycle08_att03_h0",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 9,
+          "recorded_attempt": "cycle09_att02_h0",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        }
+      ],
+      "predicted": {
+        "cycles_same_final_u2": 13,
+        "total_increments": 1040,
+        "increments_per_cycle": [
+          {
+            "pred_cycle": 1,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 2,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 3,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 4,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 5,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 6,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 7,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 8,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 9,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 10,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 11,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 12,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 13,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          }
+        ],
+        "donor_u2": 0.00426514,
+        "final_u2": 0.00806981,
+        "relative_cost_proxy_vs_v41_cosine_baseline": 0.8602,
+        "baseline_v41_cosine_all_fine": {
+          "cycles": 13,
+          "total_increments": 1209
+        }
+      },
+      "cost_proxy": {
+        "note": "Relative increment work proxy; actual walltime depends on solver increment cost and cutbacks; no live time guarantee."
+      }
+    },
+    {
+      "key": "case2_v3_1432622",
+      "history": "harvest_1432622_final_20261231/full_history.json",
+      "accepted_cycles": 7,
+      "fine_activation_count": 7,
+      "coarse_activation_count": 0,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "decisions": [
+        {
+          "cycle": 1,
+          "recorded_attempt": "cycle01_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 2,
+          "recorded_attempt": "cycle02_att02_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 3,
+          "recorded_attempt": "cycle03_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "RF_NEAR_LOCAL_PEAK",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 4,
+          "recorded_attempt": "cycle04_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 5,
+          "recorded_attempt": "cycle05_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RF_RISING_AFTER_FALL",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.14,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 6,
+          "recorded_attempt": "cycle06_att03_h0",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.02,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 7,
+          "recorded_attempt": "cycle07_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        }
+      ],
+      "predicted": {
+        "cycles_same_final_u2": 16,
+        "total_increments": 1280,
+        "increments_per_cycle": [
+          {
+            "pred_cycle": 1,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 2,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 3,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 4,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 5,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 6,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 7,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 8,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 9,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 10,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 11,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 12,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 13,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 14,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 15,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 16,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          }
+        ],
+        "donor_u2": 0.00426514,
+        "final_u2": 0.00891514,
+        "relative_cost_proxy_vs_v41_cosine_baseline": 0.8602,
+        "baseline_v41_cosine_all_fine": {
+          "cycles": 16,
+          "total_increments": 1488
+        }
+      },
+      "cost_proxy": {
+        "note": "Relative increment work proxy; actual walltime depends on solver increment cost and cutbacks; no live time guarantee."
+      }
+    },
+    {
+      "key": "case2_v4_1432636",
+      "history": "fail_1432636_20261231/full_history.json",
+      "accepted_cycles": 4,
+      "fine_activation_count": 4,
+      "coarse_activation_count": 0,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "decisions": [
+        {
+          "cycle": 1,
+          "recorded_attempt": "cycle01_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 2,
+          "recorded_attempt": "cycle02_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 3,
+          "recorded_attempt": "cycle03_att02_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "RAPID_TIP_GROWTH",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 4,
+          "recorded_attempt": "cycle04_att02_h0",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.0003,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        }
+      ],
+      "predicted": {
+        "cycles_same_final_u2": 5,
+        "total_increments": 400,
+        "increments_per_cycle": [
+          {
+            "pred_cycle": 1,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 2,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 3,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 4,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 5,
+            "phase": "fine",
+            "advance_mm": 0.0003,
+            "n_eff": 80,
+            "maxdu2": 1e-05
+          }
+        ],
+        "donor_u2": 0.00426514,
+        "final_u2": 0.00576514,
+        "relative_cost_proxy_vs_v41_cosine_baseline": 0.8602,
+        "baseline_v41_cosine_all_fine": {
+          "cycles": 5,
+          "total_increments": 465
+        }
+      },
+      "cost_proxy": {
+        "note": "Relative increment work proxy; actual walltime depends on solver increment cost and cutbacks; no live time guarantee."
+      }
+    },
+    {
+      "key": "case3_reduced_c10_1432524",
+      "history": "harvest_1432524_20261231/full_history.json",
+      "accepted_cycles": 9,
+      "fine_activation_count": 9,
+      "coarse_activation_count": 0,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "decisions": [
+        {
+          "cycle": 1,
+          "recorded_attempt": "cycle01_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 2,
+          "recorded_attempt": "cycle02_att03_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 3,
+          "recorded_attempt": "cycle03_att03_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 4,
+          "recorded_attempt": "cycle04_att05_h1",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 5,
+          "recorded_attempt": "cycle05_att06_h1",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 6,
+          "recorded_attempt": "cycle06_att05_h1",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 7,
+          "recorded_attempt": "cycle07_att06_h1",
+          "phase": "fine",
+          "reasons": [
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 8,
+          "recorded_attempt": "cycle08_att06_h2",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 9,
+          "recorded_attempt": "cycle09_att02_h0",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        }
+      ],
+      "predicted": {
+        "cycles_same_final_u2": 13,
+        "total_increments": 8125,
+        "increments_per_cycle": [
+          {
+            "pred_cycle": 1,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 2,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 3,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 4,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 5,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 6,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 7,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 8,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 9,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 10,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 11,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 12,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 13,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          }
+        ],
+        "donor_u2": 0.04287887,
+        "final_u2": 0.12100387,
+        "relative_cost_proxy_vs_v41_cosine_baseline": 0.3248,
+        "baseline_v41_cosine_all_fine": {
+          "cycles": 13,
+          "total_increments": 25012
+        }
+      },
+      "cost_proxy": {
+        "note": "Relative increment work proxy; actual walltime depends on solver increment cost and cutbacks; no live time guarantee.",
+        "estimated_case3_solver_sec_proxy_using_1432640_3p571s_per_inc": 29014.38
+      }
+    },
+    {
+      "key": "case3_reduced_final_v41_1432613",
+      "history": "harvest_1432613_final_20261231/full_history.json",
+      "accepted_cycles": 21,
+      "fine_activation_count": 21,
+      "coarse_activation_count": 0,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "decisions": [
+        {
+          "cycle": 1,
+          "recorded_attempt": "cycle01_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 2,
+          "recorded_attempt": "cycle02_att03_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 3,
+          "recorded_attempt": "cycle03_att03_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 4,
+          "recorded_attempt": "cycle04_att05_h1",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 5,
+          "recorded_attempt": "cycle05_att06_h1",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 6,
+          "recorded_attempt": "cycle06_att05_h1",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 7,
+          "recorded_attempt": "cycle07_att06_h1",
+          "phase": "fine",
+          "reasons": [
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 8,
+          "recorded_attempt": "cycle08_att06_h2",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 9,
+          "recorded_attempt": "cycle09_att02_h0",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 10,
+          "recorded_attempt": "cycle10_att02_h1_r1",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 11,
+          "recorded_attempt": "cycle11_att01_h0_r1",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 12,
+          "recorded_attempt": "cycle12_att01_h0_r1",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RF_RISING_AFTER_FALL",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 13,
+          "recorded_attempt": "cycle13_att01_h0_r1",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 14,
+          "recorded_attempt": "cycle14_att01_h0_r1",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 15,
+          "recorded_attempt": "cycle15_att01_h0_r1",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 16,
+          "recorded_attempt": "cycle16_att01_h0_r1",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 17,
+          "recorded_attempt": "cycle17_att01_h0_r1",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 18,
+          "recorded_attempt": "cycle18_att04_h0_r1",
+          "phase": "fine",
+          "reasons": [
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 19,
+          "recorded_attempt": "cycle19_att05_h0_r1",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 20,
+          "recorded_attempt": "cycle20_att03_h0_r1",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 21,
+          "recorded_attempt": "cycle21_att04_h0_r1",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_6L0_OF_OBSTACLE"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        }
+      ],
+      "predicted": {
+        "cycles_same_final_u2": 36,
+        "total_increments": 22505,
+        "increments_per_cycle": [
+          {
+            "pred_cycle": 1,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 2,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 3,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 4,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 5,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 6,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 7,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 8,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 9,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 10,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 11,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 12,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 13,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 14,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 15,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 16,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 17,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 18,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 19,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 20,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 626,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 21,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 22,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 23,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 626,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 24,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 25,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 26,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 626,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 27,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 626,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 28,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 29,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 626,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 30,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 31,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 32,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 33,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 34,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 35,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 36,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          }
+        ],
+        "donor_u2": 0.04287887,
+        "final_u2": 0.26475387,
+        "relative_cost_proxy_vs_v41_cosine_baseline": 0.3249,
+        "baseline_v41_cosine_all_fine": {
+          "cycles": 36,
+          "total_increments": 69264
+        }
+      },
+      "cost_proxy": {
+        "note": "Relative increment work proxy; actual walltime depends on solver increment cost and cutbacks; no live time guarantee.",
+        "estimated_case3_solver_sec_proxy_using_1432640_3p571s_per_inc": 80365.36
+      }
+    },
+    {
+      "key": "case3_lpc_1432180",
+      "history": "harvest_1432180_20261231/full_history.json",
+      "accepted_cycles": 9,
+      "fine_activation_count": 9,
+      "coarse_activation_count": 0,
+      "phase_sequence": [
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine",
+        "fine"
+      ],
+      "decisions": [
+        {
+          "cycle": 1,
+          "recorded_attempt": "cycle01_att01_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK"
+          ],
+          "growth_ratio": 0.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 2,
+          "recorded_attempt": "cycle02_att03_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "RAPID_DAMAGE_GROWTH",
+            "TIP_WITHIN_INITIAL_DISC"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 3,
+          "recorded_attempt": "cycle03_att05_h0",
+          "phase": "fine",
+          "reasons": [
+            "PEAK_INITIATION_NOT_PASSED",
+            "RF_NEAR_LOCAL_PEAK",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 4,
+          "recorded_attempt": "cycle04_att07_h1",
+          "phase": "fine",
+          "reasons": [
+            "RF_SLOPE_SIGN_CHANGE",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 5,
+          "recorded_attempt": "cycle05_att03_h1_r4",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 6,
+          "recorded_attempt": "cycle06_att03_h1_r4",
+          "phase": "fine",
+          "reasons": [
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 7,
+          "recorded_attempt": "cycle07_att04_h1_r4",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 8,
+          "recorded_attempt": "cycle08_att03_h1_r4",
+          "phase": "fine",
+          "reasons": [
+            "NEW_DISCONNECTED_HOTSPOT",
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        },
+        {
+          "cycle": 9,
+          "recorded_attempt": "cycle09_att02_h0_r4",
+          "phase": "fine",
+          "reasons": [
+            "RAPID_DAMAGE_GROWTH",
+            "RAPID_TIP_GROWTH"
+          ],
+          "growth_ratio": 1.0,
+          "adaptive_weight": 0.0,
+          "advance_factor": 0.5,
+          "advance_mm": 0.00625,
+          "step2_num_increments": 80,
+          "step2_max_u2_increment_mm": 1e-05
+        }
+      ],
+      "predicted": {
+        "cycles_same_final_u2": 13,
+        "total_increments": 8125,
+        "increments_per_cycle": [
+          {
+            "pred_cycle": 1,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 2,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 3,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 4,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 5,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 6,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 7,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 8,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 9,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 10,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 11,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 12,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          },
+          {
+            "pred_cycle": 13,
+            "phase": "fine",
+            "advance_mm": 0.00625,
+            "n_eff": 625,
+            "maxdu2": 1e-05
+          }
+        ],
+        "donor_u2": 0.04287887,
+        "final_u2": 0.12412887,
+        "relative_cost_proxy_vs_v41_cosine_baseline": 0.3248,
+        "baseline_v41_cosine_all_fine": {
+          "cycles": 13,
+          "total_increments": 25012
+        }
+      },
+      "cost_proxy": {
+        "note": "Relative increment work proxy; actual walltime depends on solver increment cost and cutbacks; no live time guarantee.",
+        "estimated_case3_solver_sec_proxy_using_1432640_3p571s_per_inc": 29014.38
+      }
+    }
+  ],
+  "policy": "Fine only near initiation/peak, rapid growth, new hotspot, obstacle/boundary<=6*l0, RF second rise/meaningful sign change, or initial disc; coarse when triggers clear with growth-rate adaptive weight; linear_hold amplitude preserves max_du2 bound and eliminates cosine+settle 3.076x peak-slope inflation."
+}

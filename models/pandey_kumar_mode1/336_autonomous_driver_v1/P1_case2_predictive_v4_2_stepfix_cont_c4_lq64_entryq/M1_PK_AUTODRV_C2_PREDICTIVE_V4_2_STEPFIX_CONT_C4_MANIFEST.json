@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+  "campaign_id": "AUTODRV_V1_CASE2_D030_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_stepfix_cont_c4.json",
+  "config_u2_advance_mm": 0.0006,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v4_2_stepfix_cont_c4_lq64_entryq/M1_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "cd80a4d123350cc13405c4db2de175c21a1b2ea41931fa6701b3ba78fcb087aa",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_stepfix_cont_c4.json": "f03f3a5e566e4c1e618595cde18bc9636e7b3b5186dc0125392cf61bdcc522b7",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "3718b27f33d57a10a494b019225aa06ef4fa1900bac3dde5c3a33e3a35b0c864"
+  },
+  "files": {
+    "AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_BUNDLE.tar.gz": "31d5fdb7a379d6eb9dbcf828edf8678c3cc88bafc7eaef972d1ff7cfa1e82ff6",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4.pbs": "016d72da0a108913d3ed4456844bbd636253f8ba72d7ca554e484c8c8433bf29"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq/submit_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4.pbs\"",
+      "command_sha256": "e9c3bdddf2a2411a9b71805c8980b5514aa61c2164c36a8a1d3cc0f3dcfdd062",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+      "input": "AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+  "purpose": "Priority-2 Case2 V4.2 STEPFIX continuation from 1432641 accepted c4 via preserved 1432649 pre-stepfix c5 coverage stop backup in same run_dir; narrow wedge/budget narrowing/linear_hold adaptive stepping/Repository producer; mixed lineage disclosed.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

@@ -1,0 +1,233 @@
+{
+  "schema": "GENERALISED_V4_2_STEPFIX_OFFLINE_VALIDATION_20270101_V1",
+  "date": "2027-01-01",
+  "framework": "V4.2 + stepping-cost fix",
+  "config_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_stepfix_cont_c4.json": "F03F3A5E566E4C1E618595CDE18BC9636E7B3B5186DC0125392CF61BDCC522B7",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_stepfix_cont_c1.json": "1307B830F718210004277CE74F3A4282E5DC049023146954337D8100EF37F6F4",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_generalised_r1.json": "55883C709538F1D299EDD1F42698F9DCD6793BD7F871F1B2543CA1BD88F4E6D5",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_generalised_r1.json": "21AAFA9531C2C0ADFAE374D0E27A48AEF7296C41E1881D0ABA9043560CBC7063"
+  },
+  "wedge_and_budget": {
+    "unchanged_from_verified_v42": true,
+    "configs_sha256": {
+      "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_generalised_r1.json": "09842728F7A72DEE2A8E36049C7A259D96FF0B34AEE687BCBE70295BB911593D",
+      "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_generalised_r1.json": "260E4C8A227A82363CCC8068C3F87B91176A87EC9A62CEEAC516ADA1002290B8",
+      "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_generalised_cont_c4.json": "BBFA3F41D82AF9A37F52D738F3DB02DB1C4A7D3B88894E6C6A5BCD3BE1076303",
+      "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_cont_c1.json": "B58051297EC3059BDD29167AA0AB5E2BC2796E6B6D9D0D2DD7334A67B0B9C786"
+    },
+    "v3_cycle6_jump_coverage": "3/3 att1 and 56/56 att2 across all levels (ring2)",
+    "case2_cycle5_replay": {
+      "chosen_level": 5,
+      "chosen_elems": 13389,
+      "target_max": 14000,
+      "review_max": 16000,
+      "within_target": true
+    },
+    "case3_central_hole_estimate": {
+      "level6_elems": 38483,
+      "target_max": 40000,
+      "review_max": 50000,
+      "within_target_40000": true,
+      "synthetic_only": true
+    }
+  },
+  "stepping_cost_fix": {
+    "cycle1_3847_audit": {
+      "job": "1432640 V4.1 Case3 cycle1 h0",
+      "u2_hold_mm": 0.042878874,
+      "u2_target_mm": 0.055378873999999995,
+      "advance_mm": 0.0125,
+      "max_du2_mm": 1e-05,
+      "phase": "fine",
+      "reasons_observed": [
+        "PEAK_INITIATION_NOT_PASSED",
+        "RF_NEAR_LOCAL_PEAK",
+        "TIP_WITHIN_6L0_OF_BOUNDARY (missing donor tip fallback bug)"
+      ],
+      "cutbacks": "0; uniform dt required; no cutbacks needed",
+      "cosine_settle_frac": 0.49,
+      "cosine_ramp_points": 41,
+      "normalized_cosine_max_slope": 0.6944948184,
+      "linear_hold_normalized_slope": 0.2257,
+      "slope_inflation_factor": 3.076,
+      "old_required_increments": 3847,
+      "old_bound_max_du2": 9.997489e-06,
+      "old_inc_limit": 4909,
+      "new_linear_hold_fine_advance_0.00625_retry_increments": 625,
+      "new_linear_hold_fine_advance_0.0125_increments": 1250,
+      "new_inc_limits": [
+        882,
+        1663
+      ]
+    },
+    "policy": "linear_hold Step-2 amplitude preserves max_du2 with uniform increments (eliminates cosine+settle 3.076x peak-slope inflation); fine only near initiation/peak/rapid growth/new hotspot/obstacle<=6l0/boundary/second-rise/meaningful slope sign change; coarse activates whenever triggers clear with growth-rate adaptive weight 1-growth_ratio; automatic fine re-entry; tip fallback fixed; slope noise deadband 0.005*peak",
+    "replay_report_path": "results/validation/adaptive_increment_controller_v1/GENERALISED_V4_2_STEPPING_COST_REPLAY_20270101.json",
+    "replay_report_sha256": "6BC49FB28613DEEC8AC6F1F5083336EA54538E7B1B16CFDB28637CA375951D92",
+    "replay_summary": {
+      "case2_v1_1432534": {
+        "fine": 9,
+        "coarse": 0,
+        "predicted_cycles": 12,
+        "predicted_increments": 960,
+        "relative_cost_proxy_vs_v41": 0.8602,
+        "baseline_v41_increments": 1116
+      },
+      "case2_v2_1432575": {
+        "fine": 9,
+        "coarse": 0,
+        "predicted_cycles": 13,
+        "predicted_increments": 1040,
+        "relative_cost_proxy_vs_v41": 0.8602,
+        "baseline_v41_increments": 1209
+      },
+      "case2_v3_1432622": {
+        "fine": 7,
+        "coarse": 0,
+        "predicted_cycles": 16,
+        "predicted_increments": 1280,
+        "relative_cost_proxy_vs_v41": 0.8602,
+        "baseline_v41_increments": 1488
+      },
+      "case2_v4_1432636": {
+        "fine": 4,
+        "coarse": 0,
+        "predicted_cycles": 5,
+        "predicted_increments": 400,
+        "relative_cost_proxy_vs_v41": 0.8602,
+        "baseline_v41_increments": 465
+      },
+      "case3_reduced_c10_1432524": {
+        "fine": 9,
+        "coarse": 0,
+        "predicted_cycles": 13,
+        "predicted_increments": 8125,
+        "relative_cost_proxy_vs_v41": 0.3248,
+        "baseline_v41_increments": 25012
+      },
+      "case3_reduced_final_v41_1432613": {
+        "fine": 21,
+        "coarse": 0,
+        "predicted_cycles": 36,
+        "predicted_increments": 22505,
+        "relative_cost_proxy_vs_v41": 0.3249,
+        "baseline_v41_increments": 69264
+      },
+      "case3_lpc_1432180": {
+        "fine": 9,
+        "coarse": 0,
+        "predicted_cycles": 13,
+        "predicted_increments": 8125,
+        "relative_cost_proxy_vs_v41": 0.3248,
+        "baseline_v41_increments": 25012
+      }
+    },
+    "honest_replay_finding": "All recorded requested history cycles still had genuine hard triggers (rapid growth, tip near obstacle/boundary, or peak onset), so recorded history coarse count is 0; coarse activation/re-entry is proven by unit tests on trigger-clear stable propagation, and cost reduction comes from linear_hold bound (~3.08x Case3, ~1.16x Case2 predicted increment work).",
+    "predicted_cost_note": "Relative increment-work proxy only; actual seconds depend on per-increment cost/cutbacks; no live peak/cost guarantee."
+  },
+  "producer": {
+    "repository_hotfix_sha256": "3AFDBD79BF8D6C99D7293AF204FB2ED2C187E6215750FEDF734E2E4B5AFB671A",
+    "recorded_odb_abqpy_observation": "inc93 Step-2 683 damaged no probe error",
+    "live_v42_1432649_feed": "34 observations, no probe error; inc27 flagged 3 outside-refined nodes maxD1.0 +1 coarse-H; backend early_abort true, solver stopped at inc28 before completion; early abort credited live"
+  },
+  "regression": {
+    "tests": [
+      "test_generalised_v4_2_stepping_cost_20270101.py",
+      "test_generalised_v4_2_wedge_budget_20270101.py",
+      "test_generalised_v4_2_regression_bridge_20270101.py",
+      "test_generalised_v4_1_fixes_20261231.py",
+      "test_generalised_v4_stepping_20261231.py",
+      "test_predictive_v4_20261231.py",
+      "test_documented_snap_case3_stop_chains_v1.py",
+      "test_documented_snap_accept.py"
+    ],
+    "result": "48 passed",
+    "l0_trigger": true,
+    "inc_limit": true,
+    "snap_12_of_12": true,
+    "complete_peak": true,
+    "wedge_budget": true,
+    "stepping_reentry_coarse_activation": true,
+    "static": {
+      "pyflakes_undefined_names": 0,
+      "compileall": "clean"
+    }
+  },
+  "packages": {
+    "build_json": "results/validation/adaptive_increment_controller_v1/GENERALISED_V4_2_STEPFIX_PACKAGE_BUILD_20270101.json",
+    "build_sha256": "B87797F1FEC15342E4073A3CE2D70BDB71AE1FAE041A1A6387B84EE7CD5A616A",
+    "jobs": [
+      {
+        "case": "case3",
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_2_stepfix_cont_c1.json",
+        "config_sha256": "1307B830F718210004277CE74F3A4282E5DC049023146954337D8100EF37F6F4",
+        "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1",
+        "out_dir": "P1_case3_singlejob_v2d030_reduced_fresh_v4_2_stepfix_cont_c1_lq64_entryq",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_v4_1_generalised_r1_lq64_entryq",
+        "contract_id": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1",
+        "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case3_singlejob_v2d030_reduced_fresh_v4_2_stepfix_cont_c1_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1_MANIFEST.json",
+        "manifest_name": "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1_MANIFEST.json",
+        "manifest_sha256": "FE9B07CE38771B7E95ABA761FCD946E2A0DD2C3D61E46904814987169B8FDC82",
+        "pbs_name": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1.pbs",
+        "pbs_sha256": "751F0B8132996479987EDFE25EE45DA90A04E1822129573148C548D7B4B62AF1",
+        "bundle_name": "AUTODRV_C3_REDUCED_V4_2_STEPFIX_CONT_C1_BUNDLE.tar.gz",
+        "bundle_sha256": "178A86D80BC048F09284CBA7234ED895F298E1C7087296D5D629A397A8FB9289",
+        "command_sha256": "2869BA5FC7E4F30294556727B9C3FF26A23CFBB517EC8C30E5412BD27A672914",
+        "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+        "budget": [
+          40000,
+          50000
+        ],
+        "resume_from_accepted_cycle": 1
+      },
+      {
+        "case": "case2",
+        "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_stepfix_cont_c4.json",
+        "config_sha256": "F03F3A5E566E4C1E618595CDE18BC9636E7B3B5186DC0125392CF61BDCC522B7",
+        "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+        "out_dir": "P1_case2_predictive_v4_2_stepfix_cont_c4_lq64_entryq",
+        "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq",
+        "contract_id": "AUTODRV_V1_CASE2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+        "manifest_path": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v4_2_stepfix_cont_c4_lq64_entryq/M1_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_MANIFEST.json",
+        "manifest_name": "M1_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_MANIFEST.json",
+        "manifest_sha256": "D5CCFFE195466CF3FB761D90B9BB1BD078EF5986836B86DF556079D21E0F9636",
+        "pbs_name": "submit_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4.pbs",
+        "pbs_sha256": "016D72DA0A108913D3ED4456844BBD636253F8BA72D7CA554E484C8C8433BF29",
+        "bundle_name": "AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_BUNDLE.tar.gz",
+        "bundle_sha256": "31D5FDB7A379D6EB9DBCF828EDF8678C3CC88BAFC7EAEF972D1FF7CFA1E82FF6",
+        "command_sha256": "E9C3BDDDF2A2411A9B71805C8980B5514AA61C2164C36A8A1D3CC0F3DCFDD062",
+        "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+        "budget": [
+          14000,
+          16000
+        ],
+        "resume_from_accepted_cycle": 4
+      }
+    ]
+  },
+  "continuations": {
+    "case2": {
+      "source_job": "1432641",
+      "accepted_cycle": 4,
+      "accepted_attempt": "cycle04_att02_h0",
+      "same_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq",
+      "intermediate": "1432649 pre-stepfix V4.2 c5 coverage stop preserved in pre_resume backup",
+      "mixed_lineage": true
+    },
+    "case3": {
+      "source_job": "1432640",
+      "accepted_cycle": 1,
+      "accepted_attempt": "cycle01_att02_h1",
+      "same_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_v4_1_generalised_r1_lq64_entryq",
+      "mixed_lineage": true,
+      "note": "requires verified accepted cycle1 checkpoint; do not submit until 1432640 qdel after checkpoint verified"
+    }
+  },
+  "known_gaps": [
+    "Linear_hold ramp changes Step-2 time profile from cosine+settle to uniform max_du2-bound ramp; max_du2/fine peak gates unchanged but live peak accuracy under new ramp must be verified in continuation runs.",
+    "All recorded replay cycles still had genuine fine triggers so coarse count 0 there; coarse activation/reentry proven only in synthetic unit tests; live coarse activation pending stable cycles.",
+    "Wedge same as V4.2 live 1432649 which still missed 3 outside-refined nodes at c5 even after level5 narrowing; wedge coverage of arbitrary future far-side jumps remains unproven.",
+    "1432640 cycle1 not yet accepted at report time; Case3 continuation waits for checkpoint verification.",
+    "Preexisting case config differences and driver metadata version mismatch remain."
+  ]
+}
