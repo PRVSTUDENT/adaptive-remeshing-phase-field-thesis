@@ -75,6 +75,23 @@ def test_interior_uncovered_center_fails_closed_with_no_remedy():
     assert any(d["status"] == "UNCOVERED_NO_REMEDY" for d in res["center_details"])
 
 
+def test_accepted_history_row_donor_uses_actual_stop_endpoint_not_target():
+    row = {
+        "kind": "CYCLE_ATTEMPT", "accepted": True, "attempt_id": "cycle09_att01_h0",
+        "attempt_dir_rel": "attempts/cycle09_att01_h0",
+        "source_inp": "attempts/cycle09_att01_h0/INP.inp", "label": "C9",
+        "u2_end_mm": 0.00599014, "target_u2_mm": 0.0061963929,
+        "rf2_end_kN": 0.42610492, "e_el_end_kNmm": 0.001, "e_fr_end_kNmm": 0.0002,
+        "max_d_end": 1.0, "tip_x_mm": 0.5908, "tip_y_mm": 0.5694,
+        "primary_tip_x_mm": 0.6082, "primary_tip_y_mm": 0.5591,
+        "elems": 7367, "n_nodes": 6520, "q4": 5127, "t3": 2240,
+        "terminal_step": 2, "terminal_inc": 25, "cutoff_step": 2, "cutoff_inc": 25,
+    }
+    st = core.donor_state_from_accepted_history_row(row, run_dir=None)
+    assert st["u2_mm"] == 0.00599014
+    assert st["u2_mm"] <= row["target_u2_mm"]
+
+
 def test_cost_accounting_counts_stop_and_accept_as_accepted():
     history = [
         {"kind": "COARSE_DONOR", "status": "ACCEPTED", "accepted": True,
