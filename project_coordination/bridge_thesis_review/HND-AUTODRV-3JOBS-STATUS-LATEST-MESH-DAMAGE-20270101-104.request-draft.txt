@@ -1,0 +1,175 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-3JOBS-STATUS-LATEST-MESH-DAMAGE-20270101-104]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-3JOBS-STATUS-LATEST-MESH-DAMAGE-20270101-104",
+  "task_id": "AUTODRV_3JOBS_STATUS_LATEST_MESH_DAMAGE_20270101_104",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "3-JOB LIVE STATUS (1432656 Case3 V4.2 R 06:56 mem 53/64GB wedge=0..3 identical 19,127 el loop; 1432671 Case1 R 02:25 c17 accepted 8,980 el; 1432672 Case4 R 02:25 coarse_donor inc1696) + LATEST MESH & DAMAGE CONTOURS",
+  "timestamp_local": "2027-01-01T15:36:35+01:00",
+  "commit_sha": "30d7f0d2c2cc7e876e907772ee087ba01efc96ba",
+  "branch": "exp/autonomous-driver-v1",
+  "jobs": {
+    "1432656_case3_v4_2": {
+      "job_id": "1432656.mmaster02",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1",
+      "pbs_state": "R",
+      "queue_host": "longq / mnode003/4*0",
+      "walltime": "06:56:06",
+      "cput": "07:20:30",
+      "mem_used_vs_req": "53008028kb (53.01 GB) / 64 GB (rising: 41.36 -> 42.71 -> 47.82 -> 53.01 GB)",
+      "vmem": "38084240kb",
+      "accepted_cycles": 1,
+      "latest_accepted_attempt": "cycle01_att02_h1",
+      "latest_accepted_state": {
+        "u2_mm": 0.049128874,
+        "rf2_kN": 3.8581535,
+        "rf2_pct_of_complete_peak": 99.9995,
+        "rf2_pct_of_fixed_4_820729": 80.0329,
+        "complete_peak_kN": 3.8581715,
+        "complete_peak_loc": "cycle01_att02_h1 s2 inc982 u2=0.04912887",
+        "endpoint_peak_kN": 3.8581535,
+        "elems": "18,453 (9,280 Q4 / 9,173 T3, 14,848 nodes)",
+        "max_d_elem": 0.5024,
+        "max_d_node": 0.514232,
+        "d_elem_ge_0_3": 37,
+        "tip_xy_mm": [10.0, 70.0]
+      },
+      "active_attempt": {
+        "attempt_id": "cycle02_att08_h0_r1",
+        "attempt_index": 8,
+        "patch_level": 4,
+        "patch_centers": "9/9 (r=0.285 mm)",
+        "wedge_remedy_level": 3,
+        "halving_level": 0,
+        "resume_epoch": 1,
+        "target_u2_mm": 0.061628874,
+        "advance_actual_vs_logged": "0.0125 vs 0.00625 mm (phase=fine, factor=0.5, mismatch)",
+        "elems": "19,127 (9,752 Q4 / 9,375 T3, 15,421 nodes) vs 40k/50k budget — IDENTICAL ACROSS c2_a5..c2_a8 (wedge=0,1,2,3)",
+        "live_sta_and_feed": "WORKING (err=None, 155 obs); last feed Step-2 inc338 damaged_elems=766 outside=0 coarse_inc=0 ahead=0; sta inc330 t=0.264 at 15:32 CET"
+      },
+      "healing_and_snaps": "d_healing=0, h_healing=0 (min_dd=-7.45e-09, min_dh=0.0); snaps=0",
+      "rejected_attempts": "8 (c1_a1, c2_a1..a7; c2_a5/a6/a7 all hit REJECTED_COVERAGE_GUARD at inc392/391/394, ~59 min each)",
+      "cost_incl_rejected": "active drv 47,512.62 s (13.20 h) / sol 42,869.42 s (11.91 h); rej sol 33,656.17 s (78.51%), rej drv 36,564.82 s (76.96%); +~253.08 s discarded 1432640 partial c2 (~47,765.70 s drv)",
+      "visual_qa_critical_finding": "Prepared c2_a8 tip zoom ([9,17]x[66,74] mm) confirms a coarse gap at x=11.8..12.3 between the notch-tip cluster and the 9 local-patch centers (x=12.4..14.3, r=0.285 mm). The 5 recurring red-X outside nodes (c2_a5/a6 inc391-392, max_d=1.0) sit at x=14.69..14.97, y=69.38..69.84 — 0.2..0.5 mm ahead of the rightmost patch rim inside coarse transition elements. wedge_remedy_level=0..3 produced identical 19,127-el meshes."
+    },
+    "1432671_case1_reduced_fresh_r1": {
+      "job_id": "1432671.mmaster02",
+      "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+      "pbs_state": "R",
+      "queue_host": "longq / mnode005/0",
+      "walltime": "02:24:53",
+      "cput": "02:18:33",
+      "mem_used_vs_req": "8589760kb (8.59 GB) / 64 GB",
+      "vmem": "1609236kb",
+      "accepted_cycles": 17,
+      "latest_accepted_attempt": "cycle17_att05_h2",
+      "latest_accepted_state": {
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "rf2_hold_end_jump_pct": -5.0062,
+        "u2_mm": 0.0073125,
+        "rf2_kN": 0.42807471,
+        "rf2_pct_of_complete_peak": 55.0859,
+        "complete_peak_kN": 0.7771037,
+        "complete_peak_loc": "cycle08_att01_h0 s2 inc11 u2=0.0060690843",
+        "endpoint_peak_kN": 0.76680464,
+        "elems": "8,980 (5,688 Q4 / 3,292 T3, 7,478 nodes)",
+        "max_d_elem": 1.0,
+        "d_elem_ge_0_3": 2075,
+        "d_elem_ge_0_9": 352,
+        "tip_xy_mm": [0.7961824264, 0.5005465445]
+      },
+      "active_attempt": "cycle18_att01_h0 (target u2=0.0074625 mm, advance=0.00015 mm, sta inc9 t=0.429)",
+      "healing_and_snaps": "d_healing=0, h_healing=0 (min_dd=-1.49e-08, min_dh=0.0); 1 documented snap (c17_a5_h2 -5.0062%)",
+      "attempts_and_cost": "17 ACCEPTED (16 cycles + donor: 4,574.24 s sol / 4,960.04 s drv), 1 ACCEPTED_DOCUMENTED_SNAP (214.97 s sol / 246.00 s drv), 13 strictly REJECTED (11 coverage + 2 gate breach: 3,042.83 s sol = 38.85% / 3,352.40 s drv = 39.17%). Note cost_totals.rejected_solver_wall_sec=3,257.80 s (41.60%) includes c17_a5_h2 (214.97 s). Total: drv 8,558.44 s (2.38 h) / sol 7,832.04 s (2.18 h).",
+      "visual_qa": "Full plate [0,1]x[0,1] mm shows clean horizontal Mode-I crack x=0.50->0.7962 mm at d=1.0 tracked by conforming red-green band (8,980 el)."
+    },
+    "1432672_case4_reduced_fresh_r1": {
+      "job_id": "1432672.mmaster02",
+      "job_name": "PK_AUTODRV_C4_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+      "pbs_state": "R",
+      "queue_host": "longq / mnode012/0",
+      "walltime": "02:24:56",
+      "cput": "02:15:01",
+      "mem_used_vs_req": "9840204kb (9.84 GB) / 64 GB",
+      "vmem": "487912kb",
+      "phase": "coarse_donor (AUTOC4_REDUCED_FRESH_V2D030_STEP0)",
+      "accepted_cycles": 0,
+      "step0_mesh": "10,228 el (6,092 Q4 / 4,136 T3, 8,883 nodes; annuli-only policy around 7 holes, h<=0.004 mm = l0/2, no notch disc)",
+      "live_sta": "Step 1 inc1696, t=0.824, dt=0.0005",
+      "adaptive_remesh_snapshot": "NONE YET (still solving coarse_donor; no attempts/ directory created yet)"
+    }
+  },
+  "evidence_manifest": {
+    "commit_sha": "30d7f0d2c2cc7e876e907772ee087ba01efc96ba",
+    "status_report_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/STATUS_3JOBS_REPORT_20270101.json",
+      "sha256": "E0D1149DA21E70001A3550066C46DDB92C867F975C918CB03BDC76447D8FEF17",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/30d7f0d2c2cc7e876e907772ee087ba01efc96ba/results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/STATUS_3JOBS_REPORT_20270101.json"
+    },
+    "images": [
+      {
+        "case": "Case 1 (1432671) latest accepted c17_a5_h2",
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C1_1432671_CYCLE17_ATT05_H2_ACCEPTED_mesh_only.png",
+        "sha256": "4D455F3EA5E7B9009086D23ACF450B1FE289326566790F5B66D9609000D5D8B4",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/30d7f0d2c2cc7e876e907772ee087ba01efc96ba/results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C1_1432671_CYCLE17_ATT05_H2_ACCEPTED_mesh_only.png"
+      },
+      {
+        "case": "Case 1 (1432671) latest accepted c17_a5_h2",
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C1_1432671_CYCLE17_ATT05_H2_ACCEPTED_damage_only.png",
+        "sha256": "29C7D3657FC4EDA7563DFBA03FB7F436080C11C83C1C400DDE377032CF83B77E",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/30d7f0d2c2cc7e876e907772ee087ba01efc96ba/results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C1_1432671_CYCLE17_ATT05_H2_ACCEPTED_damage_only.png"
+      },
+      {
+        "case": "Case 3 (1432656) latest accepted c1_a2_h1",
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C3_1432656_CYCLE01_ATT02_H1_ACCEPTED_mesh_only.png",
+        "sha256": "7CBA34B04C0E9CFBE234D0567289B9AB4B4F28014456527DE2F2ECD1C15DB58E",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/30d7f0d2c2cc7e876e907772ee087ba01efc96ba/results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C3_1432656_CYCLE01_ATT02_H1_ACCEPTED_mesh_only.png"
+      },
+      {
+        "case": "Case 3 (1432656) latest accepted c1_a2_h1",
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C3_1432656_CYCLE01_ATT02_H1_ACCEPTED_damage_only.png",
+        "sha256": "E06FA06AC272919104783518053189E78A6F7A0ED9E2F2B799762B3474175174",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/30d7f0d2c2cc7e876e907772ee087ba01efc96ba/results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C3_1432656_CYCLE01_ATT02_H1_ACCEPTED_damage_only.png"
+      },
+      {
+        "case": "Case 3 (1432656) prepared c2_a8_h0_r1 tip zoom",
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C3_1432656_CYCLE02_ATT08_H0_R1_PREPARED_TIP_ZOOM_mesh_only.png",
+        "sha256": "5463A571F05A5417CF7BE855A83C6DA6766CD14E9A231A6E2C9EB1C1FAB16FB9",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/30d7f0d2c2cc7e876e907772ee087ba01efc96ba/results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C3_1432656_CYCLE02_ATT08_H0_R1_PREPARED_TIP_ZOOM_mesh_only.png"
+      },
+      {
+        "case": "Case 3 (1432656) prepared c2_a8_h0_r1 tip zoom",
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C3_1432656_CYCLE02_ATT08_H0_R1_PREPARED_TIP_ZOOM_damage_only.png",
+        "sha256": "62F2BCB77DCFE60E10EFF797E51FB9960BE63A74AA75CE5FA80535F5B1E54DBF",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/30d7f0d2c2cc7e876e907772ee087ba01efc96ba/results/validation/adaptive_increment_controller_v1/status_3jobs_20270101/C3_1432656_CYCLE02_ATT08_H0_R1_PREPARED_TIP_ZOOM_damage_only.png"
+      }
+    ],
+    "all_links_http_200": true
+  },
+  "model_used": {
+    "coordinator": "Gemini Helium (High)",
+    "subagents": []
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "In 1432656 (Case3 V4.2), wedge=0..3 all built identical 19,127-el meshes and c2_a5..a7 aborted on identical outside nodes (x=14.69..14.97, max_d=1.0) just past the 9-patch island while PBS mem climbed to 53.01/64 GB and rejected solver share reached 78.51%. Meanwhile 1432671 (Case1) is progressing cleanly at c17 (8,980 el, 1 documented snap -5.0062%) and 1432672 (Case4) is still in coarse_donor (inc1696).",
+    "expected_numerical_result": "Independent review of the 3 live runs and latest mesh/damage contours, explicit decision on whether to cancel or let 1432656 finish c2_a8 (risk: OOM at 64 GB / repeated 59-min aborts), and priority order while keeping 1432671 and 1432672 running undisturbed.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. 1) Inspect the 6 committed PNGs (Case 1 c17_a5_h2 accepted mesh/damage, Case 3 c1_a2_h1 accepted mesh/damage, Case 3 c2_a8_h0_r1 tip zoom showing 9 patch centers and 5 recurring red-X outside nodes). 2) Decide whether 1432656 should be left running or cancelled/re-engineered given identical 19,127-el meshes across wedge=0..3, 78.51% rejected solver share, and 53.01/64 GB memory climb. 3) Confirm keeping 1432671 (c18 live, healthy) and 1432672 (coarse_donor inc1696) undisturbed, and specify next actions."
+  },
+  "next_check_local": "2027-01-01T15:46:00+01:00"
+}
