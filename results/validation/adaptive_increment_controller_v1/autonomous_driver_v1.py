@@ -1998,6 +1998,30 @@ def adaptive_advance_selection(cfg: Dict[str, Any], history_rows: List[Dict[str,
     }
 
 
+def resolve_attempt_adaptive_advance(cfg: Dict[str, Any], history_rows: List[Dict[str, Any]],
+                                     current_advance_mm: float, *,
+                                     halving_level: int = 0,
+                                     late_active: bool = False,
+                                     tail_active: bool = False) -> float:
+    """Resolve the actual advance for the next attempt before request construction.
+
+    Accepted-cycle transition already stores adaptive advance in current_advance_mm.
+    Explicit-resume/init starts may hold nominal advance, so phase-adaptive selection
+    must be applied here. If a real gate-breach halving is active (halving_level>0),
+    preserve the reduced/current advance instead of re-expanding it.
+    """
+    cur = float(current_advance_mm)
+    predictive_cfg = (cfg.get("cycle") or {}).get("predictive_refinement") or {}
+    if not bool(predictive_cfg.get("enabled", False)) or late_active or tail_active:
+        return cur
+    if int(halving_level) > 0:
+        sel = adaptive_advance_selection(cfg, history_rows, proposed_advance_mm=cur)
+    else:
+        sel = adaptive_advance_selection(cfg, history_rows)
+    adv = _clean_float((sel or {}).get("advance_mm"))
+    return float(adv) if (adv is not None and adv > 0.0) else cur
+
+
 def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, Any]],
                              donor_summary: Optional[Dict[str, Any]], proposed_advance_mm: float) -> Dict[str, Any]:
     pc = _predictive_cfg(cfg)
@@ -2915,6 +2939,11 @@ class AutonomousDriver:
         if tail_active and tail_cfg.get("u2_advance_mm") is not None:
             new_adv = float(tail_cfg["u2_advance_mm"])
             new_hl = 0
+        pred_cfg_resume = (self.cfg.get("cycle") or {}).get("predictive_refinement") or {}
+        if bool(pred_cfg_resume.get("enabled", False)) and not tail_active and not late_active:
+            new_adv = resolve_attempt_adaptive_advance(
+                self.cfg, self.history, new_adv, halving_level=0,
+                late_active=bool(late_active), tail_active=bool(tail_active))
         old_status = self.status
         old_resume_epoch = int(self.resume_epoch)
         self.donor = donor
@@ -3535,11 +3564,17 @@ class AutonomousDriver:
                               attempts_used=used, accepted_cycles=self.accepted_cycles)
             return "stopped"
         adv = float(self.current_advance_mm)
-        target = float(self.donor["u2_mm"]) + adv
         suffix = "" if self.resume_epoch == 0 else f"_r{self.resume_epoch}"
         attempt_id = f"cycle{c:02d}_att{a:02d}_h{h}{suffix}"
         late_cfg = (self.cfg.get("cycle") or {}).get("late_stage") or {}
         predictive_cfg = (self.cfg.get("cycle") or {}).get("predictive_refinement") or {}
+        adv_resolved = resolve_attempt_adaptive_advance(
+            self.cfg, self.history, adv, halving_level=int(self.halving_level),
+            late_active=bool(self.late_stage_active), tail_active=bool(self.tail_extension_active))
+        if abs(float(adv_resolved) - adv) > 1e-15:
+            adv = float(adv_resolved)
+            self.current_advance_mm = adv
+        target = float(self.donor["u2_mm"]) + adv
         predictive_context = (build_predictive_context(self.cfg, self.history, self.donor, adv)
                               if bool(predictive_cfg.get("enabled", False)) else {"enabled": False})
         request = {

@@ -1,0 +1,38 @@
+{
+  "schema": "GENERALISED_V4_2_RESUME_ADVANCE_FIX_VALIDATION_20270101_V1",
+  "date": "2027-01-01",
+  "source_sha256": {
+    "autonomous_driver_v1.py": "6E336EABA3FB8938651C1DF2AA3DB3B7B9B2B81492CD64FEE28D5EF622B8D51F",
+    "test": "DDFF69AB32437D33203F7527F87E848F61DF044BE5CF618503CC0034FAC7072D"
+  },
+  "fix": "resolve_attempt_adaptive_advance applies predictive_context adaptive advance before _run_cycle_attempt constructs request and in explicit checkpoint resume; halving_level>0 preserves gate rollback; accepted-cycle transition unchanged",
+  "reproduced": {
+    "case3_nominal": 0.0125,
+    "case3_resolved_fine": 0.00625,
+    "case2_nominal": 0.0006,
+    "case2_resolved_fine": 0.0003
+  },
+  "regression": {
+    "all_tests": [
+      "tests/test_generalised_v4_2_resume_advance_20270101.py",
+      "tests/test_generalised_v4_2_coverage_remedy_20270101.py",
+      "tests/test_generalised_v4_2_stepping_cost_20270101.py",
+      "tests/test_generalised_v4_2_wedge_budget_20270101.py",
+      "tests/test_generalised_v4_2_regression_bridge_20270101.py",
+      "tests/test_generalised_v4_1_fixes_20261231.py",
+      "tests/test_generalised_v4_stepping_20261231.py",
+      "tests/test_predictive_v4_20261231.py",
+      "tests/test_documented_snap_case3_stop_chains_v1.py",
+      "tests/test_documented_snap_accept.py"
+    ],
+    "result": "57 passed",
+    "static": {
+      "pyflakes_output_lines": 0,
+      "compileall": "clean"
+    },
+    "accepted_cycle_transition_unchanged": true,
+    "gate_rollback_preserved": true
+  },
+  "live_jobs_note": "Fix committed offline only; no packages rebuilt/changed, no live 1432656/1432659 intervention, no new submission. Review required before using fix in any future submission.",
+  "hnd094_transport": "BRIDGE_RESPONSE_INVALID_TRANSPORT_JSON; bridge_response.ready preserved as request-echo UTF-16 file; user-delivered review content APPROVE/CONTINUE not treated as signed transport approval; safe monitoring+offline fix followed."
+}

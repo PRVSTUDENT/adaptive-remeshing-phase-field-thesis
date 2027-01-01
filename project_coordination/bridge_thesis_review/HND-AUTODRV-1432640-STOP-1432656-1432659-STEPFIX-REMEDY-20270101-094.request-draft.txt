@@ -1,0 +1,231 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432640-STOP-1432656-1432659-STEPFIX-REMEDY-20270101-094]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432640-STOP-1432656-1432659-STEPFIX-REMEDY-20270101-094",
+  "task_id": "AUTODRV_1432640_STOP_1432656_1432659_STEPFIX_REMEDY_20270101_094",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "1432640 qdel after verified cycle1 accepted + V4.2 exact-coordinate coverage remedy + Case3 1432656 / Case2 1432659 submitted live (priority order) + honest first-resumed-cycle advance gap",
+  "timestamp_local": "2027-01-01T08:40:00+01:00",
+  "commit_sha": "a135f5f0a478fd214b54f02a759031066f0cac95",
+  "branch": "exp/autonomous-driver-v1",
+  "hnd093_followup": "HND093 valid APPROVE/CONTINUE required coverage remedy before Case2 resubmission and bounded 1432640 wait to 09:02. 1432640 accepted cycle1 checkpoint verified at 08:28:19 and was qdelled only 1432640 at 08:32; PBS F Exit271 wall07:08:31. Coverage remedy implemented/replayed, 53 tests pass, and both continuations submitted in priority order Case3 first then Case2.",
+  "1432640_preserved_c1": {
+    "job_id": "1432640.mmaster02",
+    "pbs": "F Exit_status=271 wall07:08:31 obittime08:32:35",
+    "qdel": "only 1432640, rc0; cycle2 partial stopped; checkpoint/cost/logs/config preserved",
+    "checkpoint_saved_at_utc": "2027-01-01T07:28:19Z",
+    "accepted_cycles": 1,
+    "accepted_attempt": "cycle01_att02_h1",
+    "u2_end_mm": 0.049128874,
+    "rf2_end_kN": 3.8581535,
+    "complete_peak_rf2_kN": 3.8581715,
+    "endpoint_peak_rf2_kN": 3.8581535,
+    "elems": 18453,
+    "healing": "d0/h0",
+    "accepted_solver_wall_sec": 6253.099,
+    "rejected_solver_wall_sec_cycle1_h0": 13740.657,
+    "total_driver_wall_sec": 25457.923,
+    "total_solver_wall_incl_rejected_sec": 22953.901,
+    "note": "cycle1 h0 3847 cosine increments rejected extraction/coverage metrics missing; h1 1924 cosine increments accepted 3.8581535; cycle2 partial attempt discarded by explicit resume; root files show status RUNNING because mid-cycle qdel, explicit resume from accepted c1 backs up and truncates CYCLE_ATTEMPT rows"
+  },
+  "coverage_remedy": {
+    "implemented": "producer records exact outside-node ids/xy and coarse-H incident xy; backend early-abort coverage_guard preserves coordinates; build_coverage_local_patch_spec accepts exact outside/coarse nodes as centres when patch disc hole-clear (never drops guard offending exact nodes); width clamp lowered 0.05->0.0005; persisted coverage_wedge_remedy_level adds wedge-widen levels (widen one budget level while narrowing graded ring widths) after local patches exhausted or local patch unavailable; terminal only after 4 local patches and 3 wedge remedy levels exhausted; strict d>=0.30 and core h<=l0/2 unchanged",
+    "exact_1432649_c5_nodes_from_partial_ODB_inc28": [
+      {
+        "id": 3190,
+        "xy_mm": [
+          0.5936076045036316,
+          0.5479309558868408
+        ],
+        "d": 0.31227973103523254
+      },
+      {
+        "id": 3192,
+        "xy_mm": [
+          0.5951970815658569,
+          0.5558510422706604
+        ],
+        "d": 0.31227973103523254
+      },
+      {
+        "id": 3689,
+        "xy_mm": [
+          0.5985247492790222,
+          0.5509226322174072
+        ],
+        "d": 0.31227973103523254
+      }
+    ],
+    "coarse_element": {
+      "id": 39061,
+      "h_mm": 0.004134550185800331,
+      "h_over_l0": 0.5513
+    },
+    "local_patch_replay": {
+      "radius_mm": 0.0075,
+      "centers_mm": [
+        [
+          0.5936076045036316,
+          0.5479309558868408
+        ],
+        [
+          0.5951970815658569,
+          0.5558510422706604
+        ]
+      ],
+      "covered": "3/3",
+      "skipped_hole_clearance": 0,
+      "conservative_budget": {
+        "base_elems": 13413,
+        "touched_elems": 61,
+        "added_upper_bound_4_per_touched": 244,
+        "total_upper_bound": 13657,
+        "target_max": 14000,
+        "review_max": 16000,
+        "within_target": true,
+        "headroom": 343
+      }
+    },
+    "wedge_widen_alone": {
+      "covered": "0/3",
+      "finding": "nodes are behind hole centre along incoming ligament, outside far-side wedge even at budget level4 ring2=75deg; local patch is mandatory; wedge-widen levels remain recorded fallback for ahead-hole misses"
+    },
+    "tests": "53 passed; V3 c6 3/3+56/56 retained; sn12/12; producer; complete peak; budget/stepfix retained"
+  },
+  "submissions": {
+    "priority_order": [
+      "case3",
+      "case2"
+    ],
+    "case3": {
+      "job_id": "1432656.mmaster02",
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1",
+      "state_at_0840": "R wall00:03:17 mem8,701,300kb",
+      "verifyonly": "TECHNICAL_PREFLIGHT_PASS datachecks PASS_BOTH active0",
+      "submit": "QUALIFIED_EXECUTION_READY -> 1432656.mmaster02",
+      "resume": {
+        "source_job": "1432640",
+        "accepted_cycle": 1,
+        "attempt_id": "cycle02_att01_h0_r1",
+        "resume_epoch": 1,
+        "backup_rel": "pre_resume_backups/cycle01_20270101T073546Z",
+        "accepted_cycles": 1,
+        "current_cycle": 2,
+        "complete_peak_kN": 3.8581715,
+        "config_sha256": "E3CD9E2B2BB171CB8EE519BE50DEABF6C6A8CE8E34D41B89E16022E6506126E9",
+        "manifest_sha256": "135CB2BC3D02E0450EDE1A62293D09C5FADF7626830369000E9ABBF07836C81C",
+        "bundle_sha256": "90825BBF63CE461615BA042A1C8BED7B97A28F3EDA424DA7F20157162D646972",
+        "manifest": "see evidence_urls"
+      },
+      "live_log_gap": "logged fine adaptive advance 0.00625 mm but cycle_attempt_start used nominal advance 0.0125 mm target 0.061628874; explicit-resume path set base nominal and did not apply adaptive selection"
+    },
+    "case2": {
+      "job_id": "1432659.mmaster02",
+      "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+      "state_at_0840": "R wall00:01:16 mem1,301,248kb",
+      "verifyonly": "TECHNICAL_PREFLIGHT_PASS datachecks PASS_BOTH active1",
+      "submit": "QUALIFIED_EXECUTION_READY -> 1432659.mmaster02",
+      "resume": {
+        "source_job": "1432641 accepted c4 via preserved 1432649 c5 backup",
+        "resume_epoch": 2,
+        "accepted_cycles": 4,
+        "current_cycle": 5,
+        "complete_peak_kN": 0.54724945,
+        "cyc5_start_attempt": "cycle05_att01_h0_r2",
+        "config_sha256": "090974B608AD1CDB19BB1231A9E02D2BE14AF107E81D4569AEEA2F342D53F488",
+        "manifest_sha256": "AAF8D98004A43C0FC6E419E2823314BAA5DB2BAEA1448E8FB2C3A7FD0130EF62",
+        "bundle_sha256": "AFBCC40DE894BE8E0C06D2B08CE89E4C16E7944B1D1FFEACA3BB6069B6036CF5"
+      },
+      "live_log_gap": "logged fine adaptive advance 0.0003 mm but cycle_attempt_start used nominal 0.0006 mm target 0.0063651429; explicit-resume path set base nominal and did not apply adaptive selection"
+    }
+  },
+  "honest_advance_gap": {
+    "affected": "both first resumed cycle only (1432656 c2 and 1432659 c5); subsequent accepted cycles recompute adaptive at accepted-cycle transition",
+    "not_masked": "max_du2 linear_hold still applied in both requests (c3 c2 n_eff1250 vs V4.1 cosine3847; c2 c5 base80), coverage_guard/force/complete-peak gates unchanged; no gate weakened",
+    "root_cause": "explicit checkpoint resume sets current_advance_mm=base/nominal and _run_cycle_attempt constructs request advance before applying predictive_context adaptive advance; accepted-cycle transition already applies adaptive correctly",
+    "action_taken": "did NOT stop/cancel live stepfix jobs (already one submission each, priority order honored); disclose gap and monitor; corrective code/test for resumed-start advance is a next-candidate task under review before any future submission",
+    "coarse_status": "still unproven live; recorded histories coarse0; synthetic trigger-clear tests pass"
+  },
+  "early_abort_and_wedge": {
+    "1432649_harvest": "STOPPED_COVERAGE_GUARD_LIMIT unsevered accepted4 terminal86.5764% complete peak; early-abort feed live credited at inc27 3 outside nodes+1 coarse-H, solver stopped inc28 before completion; wedge level5 13,413 <=14,000",
+    "producer": "Repository hotfix verified under real Abaqus Python; future feeds now include exact coordinates",
+    "c5_failure": "V4.2 wedge level5 still missed 3 outside nodes; remedy now exact-coordinate local patch (3/3) plus wedge-widen fallback"
+  },
+  "live_jobs": [
+    "1432656.mmaster02",
+    "1432659.mmaster02"
+  ],
+  "next_check_local": "2027-01-01T08:50:00+01:00",
+  "monitor_policy": "numbers-only every 10 minutes; confirm 1432656 c2 acceptance/remedy/advance behavior and 1432659 c5 coverage-remedy local patch actual elements/acceptance; harvest immediately on exit; publish PAD on exit/material milestone; do not stop after publishing",
+  "evidence_urls": {
+    "coverage_remedy_report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a135f5f0a478fd214b54f02a759031066f0cac95/results/validation/adaptive_increment_controller_v1/GENERALISED_V4_2_COVERAGE_REMEDY_OFFLINE_20270101/GENERALISED_V4_2_COVERAGE_REMEDY_OFFLINE_VALIDATION_20270101.json",
+    "stepfix_report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a135f5f0a478fd214b54f02a759031066f0cac95/results/validation/adaptive_increment_controller_v1/GENERALISED_V4_2_STEPFIX_OFFLINE_20270101/GENERALISED_V4_2_STEPFIX_OFFLINE_VALIDATION_20270101.json",
+    "stepfix_replay": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a135f5f0a478fd214b54f02a759031066f0cac95/results/validation/adaptive_increment_controller_v1/GENERALISED_V4_2_STEPPING_COST_REPLAY_20270101.json",
+    "exact_c5_nodes_odb": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a135f5f0a478fd214b54f02a759031066f0cac95/results/validation/adaptive_increment_controller_v1/exact_1432649_c5_outside_nodes_from_ODB_inc28.json",
+    "preserve_1432640_checkpoint": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a135f5f0a478fd214b54f02a759031066f0cac95/results/validation/adaptive_increment_controller_v1/preserve_1432640_c1_20270101/checkpoint.json",
+    "preserve_1432640_cost": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a135f5f0a478fd214b54f02a759031066f0cac95/results/validation/adaptive_increment_controller_v1/preserve_1432640_c1_20270101/cost_accounting.json",
+    "case3_manifest": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a135f5f0a478fd214b54f02a759031066f0cac95/models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case3_singlejob_v2d030_reduced_fresh_v4_2_stepfix_cont_c1_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1_MANIFEST.json",
+    "case2_manifest": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a135f5f0a478fd214b54f02a759031066f0cac95/models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v4_2_stepfix_cont_c4_lq64_entryq/M1_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_MANIFEST.json",
+    "case3_receipt": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a135f5f0a478fd214b54f02a759031066f0cac95/models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case3_singlejob_v2d030_reduced_fresh_v4_2_stepfix_cont_c1_lq64_entryq/V42_CASE3_CONT_C1_STEPFIX_REMEDY_SUBMIT_20270101.json",
+    "case2_receipt": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a135f5f0a478fd214b54f02a759031066f0cac95/models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v4_2_stepfix_cont_c4_lq64_entryq/V42_CASE2_CONT_C4_STEPFIX_REMEDY_SUBMIT_20270101.json",
+    "harvest_1432649": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a07272b3f1c48fa7932051df4fc8b9b5cc1b8d7d/results/validation/adaptive_increment_controller_v1/harvest_1432649_final_20270101/HARVEST_1432649_REPORT_20270101.json"
+  },
+  "all_links_checked_http_200": true,
+  "known_gaps": [
+    "First resumed cycle in both live jobs used nominal advance instead of logged fine advance; disclosed not masked.",
+    "Actual local-patch added element count live pending; conservative 13,657<=14,000 bound offline.",
+    "Wedge widening alone 0/3 behind-hole; local patch required.",
+    "Linear_hold live peak accuracy unproven; coarse count0 recorded histories synthetic only.",
+    "1432640 root checkpoint status RUNNING from mid-cycle qdel; accepted c1 saved and preserved; explicit resume handles."
+  ],
+  "model_used": {
+    "coordinator": "DeepSeek coordinator current Command Code session: decisions/gates/verification/submission/harvest/commit/handoff",
+    "subagents": [
+      "stealth/crux-alpha:free (live 1432640/1432649 audit)",
+      "stealth/glyph-cluster:free (stepping-cost audit/code map)",
+      "reflection/beam-contributor:free (package/HND state audit)"
+    ],
+    "note": "Exact models actually used as free read-only subagents in this session"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "1432640 accepted c1 3.8581535 endpoint / 3.8581715 complete peak; qdel cycle2 partial; 1432649 unsevered c5 early-abort stop; 1432656 and 1432659 live R; first resumed cycle nominal advance gap; coverage local patch live element count and accepted outcome pending; stepfix live peak unproven.",
+    "expected_numerical_result": "Monitor 1432656/1432659 every 10 minutes; verify c2/c5 coverage remedy actual mesh/coverage/acceptance and cycle advance after next accepted cycle; harvest immediately on exit; publish exit/material PAD.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Accept 1432640 qdel/preserve + coverage remedy proof and priority-order submissions 1432656/1432659; confirm disclosure/handling of first-resumed-cycle nominal-advance gap; advise whether to fix resume-start adaptive advance only for future submissions or intervene on live jobs."
+  },
+  "packages_live": {
+    "case3": {
+      "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1",
+      "config_sha256": "E3CD9E2B2BB171CB8EE519BE50DEABF6C6A8CE8E34D41B89E16022E6506126E9",
+      "manifest_sha256": "135CB2BC3D02E0450EDE1A62293D09C5FADF7626830369000E9ABBF07836C81C",
+      "bundle_sha256": "90825BBF63CE461615BA042A1C8BED7B97A28F3EDA424DA7F20157162D646972",
+      "pbs_sha256": "751F0B8132996479987EDFE25EE45DA90A04E1822129573148C548D7B4B62AF1",
+      "pbs_name": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1.pbs",
+      "manifest_name": "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CONT_C1_MANIFEST.json",
+      "bundle_name": "AUTODRV_C3_REDUCED_V4_2_STEPFIX_CONT_C1_BUNDLE.tar.gz",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_v4_1_generalised_r1_lq64_entryq",
+      "resume_from_accepted_cycle": 1
+    },
+    "case2": {
+      "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+      "config_sha256": "090974B608AD1CDB19BB1231A9E02D2BE14AF107E81D4569AEEA2F342D53F488",
+      "manifest_sha256": "AAF8D98004A43C0FC6E419E2823314BAA5DB2BAEA1448E8FB2C3A7FD0130EF62",
+      "bundle_sha256": "AFBCC40DE894BE8E0C06D2B08CE89E4C16E7944B1D1FFEACA3BB6069B6036CF5",
+      "pbs_sha256": "016D72DA0A108913D3ED4456844BBD636253F8BA72D7CA554E484C8C8433BF29",
+      "pbs_name": "submit_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4.pbs",
+      "manifest_name": "M1_PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_MANIFEST.json",
+      "bundle_name": "AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4_BUNDLE.tar.gz",
+      "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq",
+      "resume_from_accepted_cycle": 4
+    }
+  }
+}
