@@ -1,0 +1,297 @@
+{
+  "schema": "HARVEST_1432641_CASE2_GENV4_1_FAILED_PREP_20270101_V1",
+  "date": "2027-01-01",
+  "job_id": "1432641.mmaster02",
+  "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_1_GENERALISED_R1",
+  "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq",
+  "pbs": {
+    "state": "F",
+    "exit_status": "0",
+    "walltime": "01:30:35",
+    "cput": "01:28:23",
+    "mem": "8825372kb",
+    "vmem": "2509404kb",
+    "exec_host": "mnode005/0",
+    "session_id": "909477",
+    "stime": "Fri Jan  1 01:24:12 2027",
+    "obittime": "Fri Jan  1 02:54:55 2027",
+    "checkpoint_saved_at_utc": "2027-01-01T01:54:47Z"
+  },
+  "severance_and_termination": {
+    "severance_achieved": false,
+    "status": "FAILED_PREPROCESSING",
+    "termination_reason": "PREPROCESSING_FAILED_PRESERVE_FOR_REVIEW:PREPROCESSING_FAILED:RuntimeError:ELEMENT_BUDGET_EXCEEDED_REVIEW_REQUIRED: final_elems=49928 > review_max=16000; target_max=14000; solver not run",
+    "exit_0_note": "PBS Exit_status=0 reflects clean driver exit after catching preprocessing budget failure; NOT severance.",
+    "root_cause": "After V4.1 fixed the NameError 'l0' bug from 1432636, build_hole_secondary_protection_sectors executed at cycle05_att01_h0 with sector_radius_policy='hole_rim_to_nearest_far_side_boundary', producing a far-side half-disc (hole_sector_0) of radius 0.39344667 mm to top boundary y=1.0 mm at core_h=0.00375 mm. Element count jumped 8,001 -> 50,464 (49,928 even at width_scale=0.1), exceeding review_max=16,000; solver not run.",
+    "c5_element_budget_failure": {
+      "schema": "V2_ELEMENT_BUDGET_FAILURE_V1",
+      "attempt_id": "cycle05_att01_h0",
+      "cycle": 5,
+      "target_max": 14000,
+      "review_max": 16000,
+      "final_elems": 49928,
+      "attempts": [
+        {
+          "width_scale": 1.0,
+          "elems": 50464
+        },
+        {
+          "width_scale": 0.75,
+          "elems": 50332
+        },
+        {
+          "width_scale": 0.5,
+          "elems": 50141
+        },
+        {
+          "width_scale": 0.25,
+          "elems": 50049
+        },
+        {
+          "width_scale": 0.1,
+          "elems": 49928
+        }
+      ],
+      "reason": "V2_ELEMENT_BUDGET_REVIEW_REQUIRED: target shrink did not reach <=16000; do not solve"
+    },
+    "c5_hole_sector_0": {
+      "active": true,
+      "ahead_length_mm": 0.39344666973638925,
+      "behind_length_mm": 0.39344666973638925,
+      "component_id": "hole_secondary",
+      "core_h_mm": 0.00375,
+      "direction_uncertain": true,
+      "direction_xy": [
+        0.456790731043051,
+        0.889574183546912
+      ],
+      "far_side_cosine_min": 0.0,
+      "far_side_only": true,
+      "hole_center_xy_mm": [
+        0.65,
+        0.65
+      ],
+      "hole_radius_mm": 0.1,
+      "id": "hole_sector_0",
+      "kind": "disc",
+      "lateral_half_width_mm": 0.39344666973638925,
+      "origin_xy_mm": [
+        0.65,
+        0.65
+      ],
+      "predicted_extension_mm": 0.0,
+      "ring1_h_mm": 0.0075,
+      "ring1_width_mm": 0.0075,
+      "ring2_h_mm": 0.015,
+      "ring2_width_mm": 0.015,
+      "role": "secondary_hole_sector"
+    }
+  },
+  "attempts": {
+    "total_rows": 8,
+    "coarse_donor_count": 1,
+    "accepted_cycle_attempts_count": 4,
+    "rejected_attempts_count": 3,
+    "rejected_details": [
+      {
+        "attempt_id": "cycle03_att01_h0",
+        "cycle": 3,
+        "status": "REJECTED_COVERAGE_GUARD",
+        "elems": 6371,
+        "solver_wall_sec": 646.062537,
+        "driver_wall_sec": 698.54486,
+        "preprocessing_wall_sec": 5.760149,
+        "reasons": [
+          "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_25_ELEMS_MAXH_0.007186MM"
+        ]
+      },
+      {
+        "attempt_id": "cycle04_att01_h0",
+        "cycle": 4,
+        "status": "REJECTED_COVERAGE_GUARD",
+        "elems": 7058,
+        "solver_wall_sec": 712.369529,
+        "driver_wall_sec": 778.30386,
+        "preprocessing_wall_sec": 19.291652,
+        "reasons": [
+          "COVERAGE_DAMAGE_OUTSIDE_REFINED_2_NODES_MAXD_0.3234",
+          "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.014454MM_1.927L0"
+        ]
+      },
+      {
+        "attempt_id": "cycle05_att01_h0",
+        "cycle": 5,
+        "status": "REJECTED_COVERAGE_GUARD",
+        "elems": null,
+        "solver_wall_sec": 0.0,
+        "driver_wall_sec": 692.618008,
+        "preprocessing_wall_sec": 692.601567,
+        "reasons": [
+          "COVERAGE_GUARD_METRICS_MISSING"
+        ]
+      }
+    ]
+  },
+  "peaks": {
+    "fixed_ref_1431472_kN": 0.54471624,
+    "complete_accepted_solver_peak_kN": 0.54724945,
+    "peak_cycle": 2,
+    "peak_attempt_id": "cycle02_att01_h0",
+    "peak_step": 2,
+    "peak_increment": 46,
+    "peak_u2_mm": 0.0051643953,
+    "peak_error_abs_kN": 0.0025332100000000635,
+    "peak_error_pct": 0.4650513081820479,
+    "endpoint_retained_peak_kN": 0.54169385,
+    "endpoint_retained_peak_attempt_id": "cycle02_att01_h0",
+    "endpoint_retained_peak_error_pct": -0.5548558640366461,
+    "report_case2_peak_comparison_note": "Report Case 2 ~-0.5% peak vs fixed; 1432641 complete peak is +0.4651% (endpoint peak -0.5549%) before stopping unsevered at C5.",
+    "terminal_u2_mm": 0.00576514,
+    "terminal_rf2_kN": 0.47378868,
+    "terminal_pct_of_complete_peak": 86.57636476382024,
+    "terminal_pct_of_retained_peak": 87.4642900228607,
+    "terminal_pct_of_fixed_ref": 86.97898928073084
+  },
+  "crack_path_and_elements": {
+    "final_accepted_elems": 8001,
+    "final_accepted_q4": 5531,
+    "final_accepted_t3": 2470,
+    "final_accepted_nodes": 7039,
+    "max_attempted_prep_elems_c5_width_1p0": 50464,
+    "final_failed_prep_elems_c5_width_0p1": 49928,
+    "c5_failed_snapshot_q4_t3_nodes": [
+      45064,
+      4864,
+      47979
+    ],
+    "tip_xy_mm_accepted_c4": [
+      0.585283,
+      0.523967
+    ],
+    "tip_to_hole_rim_mm": 0.040426458712079866,
+    "hole_arrival": false,
+    "hole_re_nucleation": false,
+    "hole_untouched": true,
+    "right_edge_exit": false,
+    "right_edge_exit_coords": null,
+    "zone_elem_counts_c4": {
+      "annulus": 414,
+      "core": 2148,
+      "local_patch": 155,
+      "outside_target_coarse": 3415,
+      "ring1": 1036,
+      "ring2": 988,
+      "strict_core_incident": 218,
+      "total": 8001,
+      "transition": 2024,
+      "wake": 577
+    },
+    "element_budget_c4": {
+      "attempts": [
+        {
+          "elems": 8001,
+          "width_scale": 1.0
+        }
+      ],
+      "elems": 8001,
+      "review_cap_exceeded": false,
+      "review_max": 16000,
+      "status": "within_target",
+      "target_exceeded": false,
+      "target_max": 14000,
+      "width_scale": 1.0
+    }
+  },
+  "healing_and_snaps": {
+    "d_healing_count_all_8_rows": 0,
+    "h_healing_count_all_8_rows": 0,
+    "min_dd_observed": -9.313225746154785e-10,
+    "min_dh_observed": 0.0,
+    "accepted_documented_snap_count": 0,
+    "accepted_snap_exception_count": 0,
+    "snap_pct_of_attempts": 0.0,
+    "hold_rf2_jump_range_pct": [
+      -0.9799,
+      0.0
+    ]
+  },
+  "cost": {
+    "driver_wall_sec": 5428.593388,
+    "driver_wall_h": 1.5079426077777778,
+    "solver_wall_sec_incl_rejected": 4288.085,
+    "solver_wall_h_incl_rejected": 1.1911347222222222,
+    "accepted_solver_wall_sec": 2228.531,
+    "coarse_donor_solver_wall_sec": 701.123,
+    "rejected_solver_wall_sec": 1358.432,
+    "rejected_solver_share_pct": 31.679222776600746,
+    "rejected_driver_wall_sec": 2169.466728,
+    "rejected_driver_share_pct": 39.96369911947437,
+    "c5_failed_preprocessing_sec": 692.601567,
+    "cycle_cost_breakdown_totals": {
+      "accepted_cycle_attempts_count": 4,
+      "accepted_preprocessing_sec": 59.093,
+      "accepted_solve_sec": 2228.531,
+      "attempt_rows": 8,
+      "coarse_donor_preprocessing_sec": 16.527,
+      "coarse_donor_solve_sec": 701.123,
+      "interrupted_preprocessing_sec": 0.0,
+      "interrupted_solve_sec": 0.0,
+      "preprocessing_share_pct": 14.61,
+      "rejected_attempts_count": 3,
+      "rejected_preprocessing_sec": 717.653,
+      "rejected_share_pct": 39.96,
+      "rejected_solve_sec": 1358.432,
+      "solve_share_pct": 78.99,
+      "total_cutbacks": 0,
+      "total_cycle_sec": 5428.593,
+      "total_increments": 1210,
+      "total_iterations": 5207,
+      "total_postprocess_sec": 347.172,
+      "total_preprocessing_sec": 793.273,
+      "total_rejected_cycle_sec": 2169.467,
+      "total_solve_sec": 4288.085
+    },
+    "report_case2_ref_h": 2.52,
+    "driver_vs_report_case2_pct": -40.161007627865956,
+    "solver_vs_report_case2_pct": -52.732749118165785,
+    "comparison_note": "1432641 stopped unsevered at C5 (u2=0.00576514 mm); runtime is NOT comparable as a full-severance speedup against report Case 2 (2.52 h).",
+    "fixed_ref_1431472_wall_sec": 204263.0
+  },
+  "early_abort_feed": {
+    "credited": false,
+    "status": "PRESENT_BROKEN_NOT_CREDITED",
+    "donor_feed": {
+      "last_probe_error": "AttributeError:'Repository' object has no attribute 'get'",
+      "observations": [],
+      "producer": "automatic_odb_live_metrics_v4",
+      "schema": "V4_LIVE_METRICS_FEED_V1"
+    },
+    "c4_feed": {
+      "last_probe_error": "AttributeError:'Repository' object has no attribute 'get'",
+      "observations": [],
+      "producer": "automatic_odb_live_metrics_v4",
+      "schema": "V4_LIVE_METRICS_FEED_V1"
+    },
+    "note": "All 7 run attempts wrote empty observations=[] with AttributeError:'Repository' object has no attribute 'get'."
+  },
+  "artifacts": {
+    "combined_raw_csv": "results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_RF_u_VS_FIXED_FROM_ZERO_20270101.csv",
+    "combined_raw_csv_sha256": "C97A0AE41BAC09AF7A66226D2362E75274A009916D571C89E26B99E263FD0E29",
+    "overlay_png": "results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_RF_u_VS_FIXED_OVERLAY_20270101.png",
+    "overlay_png_sha256": "0D6EBD5FAFA9B7325BDDD15D8255490C145620F4C4C1C568520ACB9DFB426AED",
+    "images": [
+      {
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_CYCLE04_ATT02_ACCEPTED_mesh_only.png",
+        "sha256": "818AA2820ECDB6075BF681E7F701025013CFB9C5021BC2133D531FDC7A540B28",
+        "bytes": 206717
+      },
+      {
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_1432641_final_20270101/C2_GENV4_1_1432641_FINAL_CYCLE04_ATT02_ACCEPTED_damage_only.png",
+        "sha256": "3C085C92A8EFEC8FF9C0BA29389FF78B439970EFD3A9140CC9C8B7F703D0A53C",
+        "bytes": 135121
+      }
+    ]
+  }
+}
