@@ -1275,8 +1275,11 @@ def _geometry_holes(cfg: Dict[str, Any]) -> List[Dict[str, float]]:
     return holes
 
 
-def build_hole_secondary_protection_sectors(cfg: Dict[str, Any], tips: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """V4.2 generic narrow directional hole-ligament wedge toward far boundary/next obstacle."""
+def build_hole_secondary_protection_sectors(cfg: Dict[str, Any], tips: List[Dict[str, Any]], *,
+                                             incoming_primary_tip_xy_mm: Optional[List[float]] = None,
+                                             persisted_sector_directions: Optional[Dict[str, List[float]]] = None
+                                             ) -> List[Dict[str, Any]]:
+    """V4.2/V4.3 generic narrow directional hole-ligament wedge toward far boundary/next obstacle."""
     if not _predictive_v4_enabled(cfg):
         return []
     v4 = _predictive_v4_cfg(cfg); hs = v4.get("secondary_hole_protection") or {}
@@ -1293,13 +1296,37 @@ def build_hole_secondary_protection_sectors(cfg: Dict[str, Any], tips: List[Dict
     if not primary or not primary.get("tip_xy_mm"):
         return []
     tx, ty = float(primary["tip_xy_mm"][0]), float(primary["tip_xy_mm"][1])
+    persisted = persisted_sector_directions or {}
     sectors = []
     holes = _geometry_holes(cfg)
     for i, h in enumerate(holes):
+        sid = f"hole_sector_{i}"
         dx, dy = h["x"] - tx, h["y"] - ty; dist_center = math.hypot(dx, dy); rim = max(0.0, dist_center - h["r"])
         if dist_center <= 1e-12 or rim > trigger + 1e-12:
             continue
-        ux, uy = dx / dist_center, dy / dist_center
+        raw_ux, raw_uy = dx / dist_center, dy / dist_center
+        anchor = None; anchor_source = None
+        if incoming_primary_tip_xy_mm is not None:
+            px, py = float(incoming_primary_tip_xy_mm[0]), float(incoming_primary_tip_xy_mm[1])
+            ax, ay = h["x"] - px, h["y"] - py; ad = math.hypot(ax, ay)
+            if ad > 1e-12:
+                anchor = (ax / ad, ay / ad); anchor_source = "previous_accepted_tip_to_hole_center"
+        ps = persisted.get(sid)
+        if isinstance(ps, (list, tuple)) and len(ps) == 2:
+            pd = math.hypot(float(ps[0]), float(ps[1]))
+            if pd > 1e-12:
+                pdir = (float(ps[0]) / pd, float(ps[1]) / pd)
+                if anchor is None or (anchor[0] * pdir[0] + anchor[1] * pdir[1]) >= 0.95:
+                    anchor = pdir; anchor_source = "persisted_prior_attempt_sector_direction"
+        backward = bool(anchor is not None and (raw_ux * anchor[0] + raw_uy * anchor[1]) < 0.0)
+        far_side = bool(anchor is not None and ((tx - h["x"]) * anchor[0] + (ty - h["y"]) * anchor[1]) > 0.0)
+        flip_prevented = bool(anchor is not None and (backward or far_side))
+        if flip_prevented:
+            ux, uy = anchor
+            axis_policy = "persisted_incoming_tip_to_hole_anchor_no_backward_ray"
+        else:
+            ux, uy = raw_ux, raw_uy
+            axis_policy = "tip_through_obstacle_center_to_nearest_far_side_boundary_or_next_obstacle"
         radius = float(h["r"] + grow); extent = radius - float(h["r"]); side = "fixed_r_plus_6l0"
         policy = str(hs.get("sector_radius_policy", "hole_rim_to_nearest_far_side_boundary"))
         if policy == "hole_rim_to_nearest_far_side_boundary":
@@ -1309,7 +1336,6 @@ def build_hole_secondary_protection_sectors(cfg: Dict[str, Any], tips: List[Dict
             elif ux < -1e-12: cands.append(((x0 - h["x"]) / ux, "left"))
             if uy > 1e-12: cands.append(((y1 - h["y"]) / uy, "top"))
             elif uy < -1e-12: cands.append(((y0 - h["y"]) / uy, "bottom"))
-            # Nearest other obstacle along the same ray (axis through hole center).
             for j, h2 in enumerate(holes):
                 if j == i:
                     continue
@@ -1322,17 +1348,27 @@ def build_hole_secondary_protection_sectors(cfg: Dict[str, Any], tips: List[Dict
             cands = [(float(t), s) for t, s in cands if t > 0.0]
             if cands:
                 hit, side = min(cands, key=lambda z: z[0]); radius = max(radius, hit); extent = radius - float(h["r"])
+        cap_sector = bool(flip_prevented and far_side)
+        capped = False
+        if cap_sector:
+            cap_radius = float(h["r"] + grow)
+            if radius > cap_radius + 1e-12:
+                radius = cap_radius; extent = max(0.0, radius - float(h["r"])); capped = True
         if extent <= 1e-12:
             continue
         sectors.append({
-            "id": f"hole_sector_{i}", "hole_center_xy_mm": [float(h["x"]), float(h["y"])],
+            "id": sid, "hole_center_xy_mm": [float(h["x"]), float(h["y"])],
             "hole_radius_mm": float(h["r"]), "primary_tip_xy_mm": [tx, ty],
             "primary_tip_to_hole_rim_mm": float(rim), "trigger_distance_mm": float(trigger),
             "far_side_direction_xy": [float(ux), float(uy)],
             "sector_radius_mm": float(radius), "sector_radius_policy": policy,
             "ligament_extent_from_hole_rim_mm": float(extent), "nearest_boundary_side": side,
             "growth_margin_mm": float(grow),
-            "wedge_enabled": True, "wedge_axis_policy": "tip_through_obstacle_center_to_nearest_far_side_boundary_or_next_obstacle",
+            "wedge_enabled": True, "wedge_axis_policy": axis_policy,
+            "sector_anchor_policy": axis_policy, "sector_anchor_source": anchor_source,
+            "sector_flip_prevented": flip_prevented, "backward_ray_forbidden": backward,
+            "far_side_renucleation_detected": far_side,
+            "sector_radius_capped": capped,
             "wedge_core_half_angle_deg": core_deg, "wedge_ring1_half_angle_deg": ring1_deg,
             "wedge_ring2_half_angle_deg": ring2_deg,
             "wedge_core_cosine_min": float(math.cos(math.radians(core_deg))),
@@ -2050,7 +2086,30 @@ def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, A
     for t in tips:
         t["active"] = True
     caps = build_predictive_capsules(tips, cfg)
-    hole_sectors = build_hole_secondary_protection_sectors(cfg, tips)
+    prev_acc_tip = None
+    for r in history_rows or []:
+        if not isinstance(r, dict) or not bool(r.get("accepted")):
+            continue
+        if r.get("primary_tip_x_mm") is not None and r.get("primary_tip_y_mm") is not None:
+            prev_acc_tip = [float(r["primary_tip_x_mm"]), float(r["primary_tip_y_mm"])]
+    persisted_sector_dirs = {}
+    for r in reversed(history_rows or []):
+        if not isinstance(r, dict):
+            continue
+        pcrow = r.get("predictive_context")
+        if not isinstance(pcrow, dict):
+            continue
+        for sec in pcrow.get("hole_secondary_sectors") or []:
+            if not isinstance(sec, dict) or not sec.get("id"):
+                continue
+            d = sec.get("far_side_direction_xy")
+            if isinstance(d, (list, tuple)) and len(d) == 2:
+                persisted_sector_dirs[str(sec["id"])] = [float(d[0]), float(d[1])]
+        if persisted_sector_dirs:
+            break
+    hole_sectors = build_hole_secondary_protection_sectors(cfg, tips,
+        incoming_primary_tip_xy_mm=prev_acc_tip,
+        persisted_sector_directions=persisted_sector_dirs)
     caps = caps + [{
         "id": s["id"], "component_id": "hole_secondary", "role": "secondary_hole_sector",
         "kind": "disc", "origin_xy_mm": s["hole_center_xy_mm"],
@@ -2064,6 +2123,12 @@ def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, A
         "predicted_extension_mm": 0.0, "direction_uncertain": True,
         "wedge_enabled": bool(s.get("wedge_enabled", False)),
         "wedge_axis_policy": s.get("wedge_axis_policy"),
+        "sector_anchor_policy": s.get("sector_anchor_policy"),
+        "sector_anchor_source": s.get("sector_anchor_source"),
+        "sector_flip_prevented": bool(s.get("sector_flip_prevented", False)),
+        "backward_ray_forbidden": bool(s.get("backward_ray_forbidden", False)),
+        "far_side_renucleation_detected": bool(s.get("far_side_renucleation_detected", False)),
+        "sector_radius_capped": bool(s.get("sector_radius_capped", False)),
         "wedge_core_half_angle_deg": s.get("wedge_core_half_angle_deg"),
         "wedge_ring1_half_angle_deg": s.get("wedge_ring1_half_angle_deg"),
         "wedge_ring2_half_angle_deg": s.get("wedge_ring2_half_angle_deg"),

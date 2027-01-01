@@ -1,0 +1,143 @@
+{
+  "schema": "GENERALISED_V4_3_SECTOR_FLIP_OFFLINE_VALIDATION_20270101_V1",
+  "date": "2027-01-01",
+  "config_sha256": "5C8741348714742A3B2449C018420A3B9AD15A6AC14D40D65AFB101C5E594B15",
+  "driver_sha256": "62061FBC20BA932280C1DA2EEFF67510897D38D0B88220B041D0666D1DF66B24",
+  "backend_sha256": "449C2293093476DE02490CD2C62E88880C434980FAC44C8FB3F018A5E82B5D3D",
+  "sector_flip_fix": {
+    "policy": "anchor_sector_to_persisted_incoming_tip_to_hole_direction_forbid_backward_ray_cap_radius_to_hole_r_plus_6l0_after_far_side_renucleation",
+    "c9_context_sector": {
+      "id": "hole_sector_0",
+      "direction": [
+        0.3943557129532396,
+        0.9189578726259121
+      ],
+      "sector_radius_mm": 0.14500000000000002,
+      "flip_prevented": true,
+      "backward_ray_forbidden": true,
+      "far_side_renucleation_detected": true,
+      "radius_capped": true,
+      "anchor_source": "persisted_prior_attempt_sector_direction"
+    },
+    "raw_backward_ray_forbidden": true,
+    "far_side_cap_radius_mm": 0.14500000000000002
+  },
+  "c9_baseline_before_fix": {
+    "level0_elems": 70289,
+    "level6_elems": 21592,
+    "failure": "ELEMENT_BUDGET_EXCEEDED_REVIEW_REQUIRED"
+  },
+  "c9_after_fix": {
+    "attempts": [
+      {
+        "level": 0,
+        "core_half_angle_deg": 30.0,
+        "ring1_half_angle_deg": 60.0,
+        "ring2_half_angle_deg": 75.0,
+        "width_scale": 1.0,
+        "prepared_elems": 14597,
+        "q4": 10573,
+        "t3": 4024,
+        "within_target_14000": false,
+        "within_review_16000": true,
+        "right_rim_tip_zone": "predictive_capsule_core",
+        "right_rim_tip_target_h_mm": 0.00375,
+        "right_rim_coverage": [
+          {
+            "xy_mm": [
+              0.75783168897,
+              0.64479612934
+            ],
+            "refined_h_le_l0_half": true,
+            "element_h_mm": 0.002083
+          },
+          {
+            "xy_mm": [
+              0.74919872067,
+              0.6373661492
+            ],
+            "refined_h_le_l0_half": true,
+            "element_h_mm": 0.002171
+          },
+          {
+            "xy_mm": [
+              0.74919872067,
+              0.65033474569
+            ],
+            "excluded_inside_hole": true
+          },
+          {
+            "xy_mm": [
+              0.75783168897,
+              0.6373661492
+            ],
+            "refined_h_le_l0_half": true,
+            "element_h_mm": 0.002234
+          }
+        ],
+        "sec": 34.31
+      },
+      {
+        "level": 1,
+        "core_half_angle_deg": 20.0,
+        "ring1_half_angle_deg": 40.0,
+        "ring2_half_angle_deg": 45.0,
+        "width_scale": 0.5,
+        "prepared_elems": 11652,
+        "q4": 8214,
+        "t3": 3438,
+        "within_target_14000": true,
+        "within_review_16000": true,
+        "right_rim_tip_zone": "predictive_capsule_core",
+        "right_rim_tip_target_h_mm": 0.00375,
+        "right_rim_coverage": [
+          {
+            "xy_mm": [
+              0.75783168897,
+              0.64479612934
+            ],
+            "refined_h_le_l0_half": true,
+            "element_h_mm": 0.002083
+          },
+          {
+            "xy_mm": [
+              0.74919872067,
+              0.6373661492
+            ],
+            "refined_h_le_l0_half": true,
+            "element_h_mm": 0.002171
+          },
+          {
+            "xy_mm": [
+              0.74919872067,
+              0.65033474569
+            ],
+            "excluded_inside_hole": true
+          },
+          {
+            "xy_mm": [
+              0.75783168897,
+              0.6373661492
+            ],
+            "refined_h_le_l0_half": true,
+            "element_h_mm": 0.002234
+          }
+        ],
+        "sec": 34.66
+      }
+    ],
+    "chosen_level": 1,
+    "chosen_elems": 11652,
+    "within_target_14000": true,
+    "within_review_16000": true,
+    "right_rim_tip_covered_zone": "predictive_capsule_core",
+    "right_rim_tip_target_h_mm": 0.00375,
+    "right_rim_valid_outside_hole_points_refined": 3,
+    "right_rim_valid_outside_hole_points": 3
+  },
+  "strict_safeguards": {
+    "strict_incident_d030_core_h_le_l0_half_unchanged": true,
+    "core_h_mm": "0.5",
+    "no_submission": "NO Case2 V4.3 submission without later owner/Muse instruction"
+  }
+}
