@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C2_PREDICTIVE_V4_3_GENERALISED_C8",
+  "campaign_id": "AUTODRV_V1_CASE2_D030_PREDICTIVE_V4_3_GENERALISED_C8",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_3_generalised_cont_c8.json",
+  "config_u2_advance_mm": 0.0006,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v4_3_generalised_c8_lq64_entryq/M1_PK_AUTODRV_C2_PREDICTIVE_V4_3_GENERALISED_C8_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "449c2293093476de02490cd2c62e88880c434980fac44c8fb3f018a5e82b5d3d",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_3_generalised_cont_c8.json": "5c8741348714742a3b2449c018420a3b9ad15a6ac14d40d65afb101c5e594b15",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "62061fbc20ba932280c1da2eeff67510897d38d0b88220b041d0666d1df66b24"
+  },
+  "files": {
+    "AUTODRV_C2_PREDICTIVE_V4_3_GENERALISED_C8_BUNDLE.tar.gz": "a911fe77a3209110b6ede419759faec728d37aa050bce17d6b7d3fdc2939324d",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_PREDICTIVE_V4_3_GENERALISED_C8.pbs": "066a270c233228f3e50ec681fe85143441d5d9abb9026809e50cf50b5a2489fa"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_PREDICTIVE_V4_3_GENERALISED_C8",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq/submit_PK_AUTODRV_C2_PREDICTIVE_V4_3_GENERALISED_C8.pbs\"",
+      "command_sha256": "98af30e781bf06acb87da444be0f2362d9c67bdc89add15fb5d796e1e65e728a",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_PREDICTIVE_V4_3_GENERALISED_C8",
+      "input": "AUTODRV_C2_PREDICTIVE_V4_3_GENERALISED_C8_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_PREDICTIVE_V4_3_GENERALISED_C8.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_PREDICTIVE_V4_3_GENERALISED_C8",
+  "purpose": "OFFLINE PREPARED ONLY (DO NOT SUBMIT without later explicit owner/Muse instruction) Case2 V4.3 continuation from 1432659 accepted cycle8 only in same run_dir; sector-flip anchor/cap + steep ring2 budget narrowing; validated c9 offline replay target 11,652<=14,000; exact c8 provenance/checkpoint prerequisite must be verified before any future submission.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_3_GENERALISED_C8",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}
