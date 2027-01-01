@@ -2387,6 +2387,177 @@ def _stop_and_accept_enabled(cfg: Dict[str, Any]) -> bool:
     return bool(_stop_and_accept_cfg(cfg).get("enabled", False))
 
 
+def _large_advance_v1_2_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    return (cfg.get("cycle") or {}).get("large_advance_v1_2") or {}
+
+
+def _large_advance_v1_2_enabled(cfg: Dict[str, Any]) -> bool:
+    return bool(_large_advance_v1_2_cfg(cfg).get("enabled", False))
+
+
+def v1_2_halved_advance_mm(planned_advance_mm: float) -> float:
+    """V1.2 rollback: halve planned advance from previous accepted state (divisor 2)."""
+    return float(planned_advance_mm) / float(ROLLBACK_ADVANCE_DIVISOR)
+
+
+def _read_last_accepted_feed_observations(cfg: Dict[str, Any], history: Sequence[Dict[str, Any]],
+                                          run_dir: Optional[Path]) -> List[Dict[str, Any]]:
+    if run_dir is None:
+        return []
+    feed_name = str(_stop_and_accept_cfg(cfg).get("feed_filename", "v1_1_stop_and_accept_live_metrics.json"))
+    try:
+        rd = Path(run_dir)
+    except Exception:
+        return []
+    for row in reversed(list(history or [])):
+        if row.get("kind") != "CYCLE_ATTEMPT" or row.get("accepted") is not True:
+            continue
+        ev_rel = row.get("attempt_dir_rel")
+        if not ev_rel:
+            continue
+        feed = rd / str(ev_rel) / feed_name
+        if feed.is_file():
+            try:
+                data = json.loads(feed.read_text(encoding="utf-8"))
+                obs = data.get("observations") if isinstance(data, dict) else data
+                if isinstance(obs, list) and obs:
+                    return [o for o in obs if isinstance(o, dict)]
+            except Exception:
+                return []
+    return []
+
+
+def evaluate_v1_2_large_advance(cfg: Dict[str, Any],
+                                history: Sequence[Dict[str, Any]],
+                                donor_state: Optional[Dict[str, Any]],
+                                *,
+                                run_dir: Optional[Path] = None,
+                                nominal_advance_mm: float,
+                                nominal_max_u2_increment_mm: Optional[float] = None) -> Dict[str, Any]:
+    """V1.2 trigger-governed larger advance selector.
+
+    Removes the tiny V1.1 total-advance cap as the normal stopping condition:
+      - large safety ceiling >= min_ceiling_over_old_cap * old_nominal_cap_mm
+      - adapted from latest front headroom and recent component tip velocity
+        (primary or secondary hotspot) from the last accepted live feed
+      - targets headroom_target_fraction (0.5-0.7) of available headroom
+      - if primary is arrested/no velocity, uses secondary hotspot velocity or
+        the large safety ceiling rather than producing tiny cycles.
+    Solver max increment is never increased here; live stop-and-accept trigger
+    remains the hard stop. If the safety ceiling is reached without trigger,
+    the cycle is accepted and reported as CAP_GOVERNED; next ceiling adapts
+    from the newly measured front velocity.
+    """
+    lc = _large_advance_v1_2_cfg(cfg)
+    sa = _stop_and_accept_cfg(cfg)
+    l0 = _clean_float(cfg.get("l0_mm")) or 0.0
+    nom_adv = float(nominal_advance_mm)
+    nom_inc = _clean_float(nominal_max_u2_increment_mm)
+    old_cap = _clean_float(lc.get("old_nominal_cap_mm"))
+    if old_cap is None or old_cap <= 0.0:
+        fine_factor = float((sa.get("fine_stepping") or {}).get("factor", 0.5))
+        old_cap = nom_adv * fine_factor
+    min_mult = float(lc.get("min_ceiling_over_old_cap", 3.0))
+    max_mult = float(lc.get("max_ceiling_over_old_cap", 20.0))
+    min_ceiling = max(float(old_cap) * min_mult, 0.0)
+    max_ceiling = max(min_ceiling, float(old_cap) * max(max_mult, min_mult))
+    target_fraction = min(0.70, max(0.50, float(lc.get("target_headroom_fraction", 0.60))))
+    probe_interval = float(lc.get("probe_interval_sec", sa.get("producer_interval_sec", 5.0)))
+    velocity_floor = float(lc.get("velocity_floor_mm_per_u2", 1.0e-4))
+    fallback_headroom = float(lc.get("fallback_headroom_l0_mult", 2.5)) * l0
+    if not bool(lc.get("enabled", False)):
+        return {"enabled": False, "advance_mm": min(nom_adv, old_cap),
+                "old_nominal_cap_mm": float(old_cap), "safety_ceiling_mm": float(old_cap),
+                "reason": "V1_2_DISABLED", "nominal_max_u2_increment_mm": nom_inc,
+                "probe_interval_sec": probe_interval}
+    observations = _read_last_accepted_feed_observations(cfg, history, run_dir)
+    # Latest hotspot headroom and per-component tip velocity from accepted feed observations.
+    comp_obs: Dict[int, List[Dict[str, Any]]] = {}
+    latest_hs: Dict[int, Dict[str, Any]] = {}
+    for o in observations:
+        u2 = _clean_float(o.get("u2_mm"))
+        for hs in (o.get("hotspots") or []):
+            if not isinstance(hs, dict):
+                continue
+            cid = int(hs.get("component_id", 0))
+            tip = hs.get("tip_xy_mm")
+            if isinstance(tip, (list, tuple)) and len(tip) >= 2 and u2 is not None:
+                comp_obs.setdefault(cid, []).append({"u2": float(u2), "x": float(tip[0]), "y": float(tip[1])})
+            latest_hs[cid] = dict(hs)
+    comp_velocity: Dict[int, Optional[float]] = {}
+    for cid, pts in comp_obs.items():
+        distinct = []
+        for p in pts:
+            if not distinct or abs(p["u2"] - distinct[-1]["u2"]) > 1e-12:
+                distinct.append(p)
+        v = None
+        if len(distinct) >= 2:
+            a, b = distinct[-2], distinct[-1]
+            du = abs(b["u2"] - a["u2"])
+            if du > 1e-12:
+                v = math.hypot(b["x"] - a["x"], b["y"] - a["y"]) / du
+        comp_velocity[cid] = v
+    headroom_candidates: List[float] = []
+    hotspot_rows: List[Dict[str, Any]] = []
+    for cid, hs in sorted(latest_hs.items()):
+        d50 = _clean_float(hs.get("d50_min_dist_to_gt_half_mm"))
+        d30 = _clean_float(hs.get("d30_min_dist_to_gt_half_mm"))
+        hd = d50 if d50 is not None else d30
+        if hd is not None and hd > 0.0:
+            headroom_candidates.append(float(hd))
+        hotspot_rows.append({
+            "component_id": int(cid), "headroom_mm": (float(hd) if hd is not None else None),
+            "headroom_l0": (float(hd) / l0 if (hd is not None and l0 > 0) else None),
+            "velocity_mm_per_u2": comp_velocity.get(cid),
+            "tip_xy_mm": hs.get("tip_xy_mm"),
+            "d50_min_dist_mm": d50, "d30_min_dist_mm": d30,
+        })
+    headroom_mm = min(headroom_candidates) if headroom_candidates else float(fallback_headroom)
+    primary_v = comp_velocity.get(0)
+    secondary_v = max((v for cid, v in comp_velocity.items() if cid != 0 and v is not None), default=None)
+    effective_v = None
+    reason = "NO_RECENT_FEED_LARGE_CEILING"
+    if primary_v is not None and primary_v > velocity_floor:
+        effective_v = primary_v
+        reason = "PRIMARY_VELOCITY_HEADROOM_TARGET"
+    elif secondary_v is not None and secondary_v > velocity_floor:
+        effective_v = secondary_v
+        reason = "ARRESTED_PRIMARY_SECONDARY_VELOCITY_HEADROOM_TARGET"
+    elif latest_hs:
+        reason = "ARRESTED_OR_ZERO_VELOCITY_LARGE_CEILING"
+    if effective_v is not None and effective_v > 0.0:
+        desired = (target_fraction * headroom_mm) / effective_v
+        ceiling = min(max(desired, min_ceiling), max_ceiling)
+        cap_governed = bool(desired > max_ceiling + 1e-15)
+    else:
+        ceiling = min_ceiling
+        cap_governed = True
+    ceiling = float(ceiling)
+    return {
+        "enabled": True,
+        "advance_mm": ceiling,
+        "safety_ceiling_mm": ceiling,
+        "min_safety_ceiling_mm": float(min_ceiling),
+        "max_safety_ceiling_mm": float(max_ceiling),
+        "old_nominal_cap_mm": float(old_cap),
+        "min_ceiling_over_old_cap": float(min_mult),
+        "target_headroom_fraction": float(target_fraction),
+        "headroom_mm": float(headroom_mm),
+        "headroom_l0": (float(headroom_mm) / l0 if l0 > 0 else None),
+        "primary_velocity_mm_per_u2": primary_v,
+        "secondary_velocity_mm_per_u2": secondary_v,
+        "effective_velocity_mm_per_u2": effective_v,
+        "secondary_hotspot_present": bool(any(cid != 0 for cid in latest_hs)),
+        "hotspots": hotspot_rows,
+        "reason": reason,
+        "cap_governed_next": bool(cap_governed),
+        "nominal_max_u2_increment_mm": nom_inc,
+        "probe_interval_sec": float(probe_interval),
+        "predictive_probe_movement_l0_mult": float(lc.get("predictive_probe_movement_l0_mult", 0.5)),
+        "note": "live stop-and-accept trigger is hard stop; old tiny cap is not a normal stop; CAP_GOVERNED reported if safety ceiling reached without trigger",
+    }
+
+
 def _graded_safety_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
     guard = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
     return guard.get("graded_safety") or {}
@@ -4053,17 +4224,28 @@ class AutonomousDriver:
             adv = float(adv_resolved)
             self.current_advance_mm = adv
         v1_1_step = None
+        v1_2_plan = None
         if _stop_and_accept_enabled(self.cfg):
             nom_adv = float(self.cfg["cycle"]["u2_advance_mm"])
             nom_inc = _clean_float((self.cfg.get("cycle") or {}).get("step2_max_u2_increment_mm"))
             v1_1_step = evaluate_v1_1_fine_stepping(
                 self.cfg, self.history, self.donor,
                 nominal_advance_mm=nom_adv, nominal_max_u2_inc_mm=nom_inc)
-            if int(h) == 0:
-                adv = float(v1_1_step["advance_mm"])
-                self.current_advance_mm = adv
+            if _large_advance_v1_2_enabled(self.cfg):
+                v1_2_plan = evaluate_v1_2_large_advance(
+                    self.cfg, self.history, self.donor, run_dir=self.run_dir,
+                    nominal_advance_mm=nom_adv, nominal_max_u2_increment_mm=nom_inc)
+                if int(h) == 0:
+                    adv = float(v1_2_plan["advance_mm"])
+                    self.current_advance_mm = adv
+                else:
+                    adv = min(adv, float(v1_2_plan["advance_mm"]))
             else:
-                adv = min(adv, float(v1_1_step["advance_mm"]))
+                if int(h) == 0:
+                    adv = float(v1_1_step["advance_mm"])
+                    self.current_advance_mm = adv
+                else:
+                    adv = min(adv, float(v1_1_step["advance_mm"]))
         target = float(self.donor["u2_mm"]) + adv
         predictive_context = (build_predictive_context(self.cfg, self.history, self.donor, adv)
                               if bool(predictive_cfg.get("enabled", False)) else {"enabled": False})
@@ -4090,6 +4272,8 @@ class AutonomousDriver:
             request["v1_1_fine_stepping"] = v1_1_step
             if v1_1_step.get("max_u2_increment_mm") is not None:
                 request["step2_max_u2_increment_mm"] = float(v1_1_step["max_u2_increment_mm"])
+        if v1_2_plan is not None:
+            request["v1_2_large_advance"] = v1_2_plan
         cg_req = self.cfg.get("coverage_guard") or (self.cfg.get("cycle") or {}).get("coverage_guard") or {}
         wr_req = cg_req.get("wedge_widen_remedy") or {}
         request["coverage_wedge_remedy"] = None
@@ -4133,6 +4317,13 @@ class AutonomousDriver:
             adaptive_advance=predictive_context.get("adaptive_advance"),
             proposed_advance_mm=adv,
         )
+        if v1_2_plan is not None:
+            self.logger.event(
+                "v1_2_large_advance_selection", attempt_id=attempt_id, cycle=c,
+                attempt_index=a, halving_level=h, advance_mm=adv, target_u2_mm=target,
+                plan=v1_2_plan,
+                fine_solver_max_u2_increment_mm=request.get("step2_max_u2_increment_mm"),
+                solver_max_increment_unchanged_nominal=True)
         self.in_progress = {
             "attempt_id": attempt_id, "kind": "CYCLE_ATTEMPT",
             "cycle": c, "attempt_index": a, "halving_level": h,
@@ -4300,6 +4491,19 @@ class AutonomousDriver:
         if v1_1_step is not None:
             row["fine_stepping_active"] = bool(v1_1_step.get("fine_active", False))
             row["fine_stepping_triggers"] = list(v1_1_step.get("triggers") or [])
+        if v1_2_plan is not None:
+            row["v1_2_large_advance_plan"] = v1_2_plan
+            row["old_nominal_cap_mm"] = float(v1_2_plan.get("old_nominal_cap_mm"))
+            row["safety_ceiling_mm"] = float(v1_2_plan.get("safety_ceiling_mm"))
+            if decision["accepted"]:
+                if stop_accept_applied:
+                    row["cycle_cap_reason"] = "TRIGGER_GOVERNED_STOP_AND_ACCEPT"
+                else:
+                    e_u2_cap = _clean_float(row.get("u2_end_mm"))
+                    cap_tol = max(1.0e-9, 0.001 * float(row.get("advance_mm") or 0.0))
+                    if e_u2_cap is not None and e_u2_cap >= target - cap_tol:
+                        row["cycle_cap_reason"] = "CAP_GOVERNED"
+                        row["cap_governed"] = True
         if snap_applied:
             row["status"] = "ACCEPTED_SNAP_EXCEPTION"
             row["snap_exception_applied"] = True
@@ -4656,7 +4860,7 @@ class AutonomousDriver:
                 and rr.get("coverage_rollback_policy", COVERAGE_ROLLBACK_HALVE) == COVERAGE_ROLLBACK_HALVE
             )
             if prior_cov < max_cov:
-                new_adv = adv / float(ROLLBACK_ADVANCE_DIVISOR)
+                new_adv = v1_2_halved_advance_mm(adv)
                 self.halving_level = h + 1
                 self.current_advance_mm = new_adv
                 self.attempt_index = a + 1
@@ -4740,7 +4944,7 @@ class AutonomousDriver:
             )
             return "stopped"
         if h < max_h:
-            new_adv = adv / float(ROLLBACK_ADVANCE_DIVISOR)
+            new_adv = v1_2_halved_advance_mm(adv)
             self.halving_level = h + 1
             self.current_advance_mm = new_adv
             self.attempt_index = a + 1

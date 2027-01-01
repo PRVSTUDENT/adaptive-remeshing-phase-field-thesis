@@ -1,0 +1,130 @@
+{
+  "schema": "V1_2_TRIGGER_GOVERNED_R1_CONFIG_DIFF_V1",
+  "date": "2027-01-01",
+  "base": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_reduced_v1_1_stop_accept_r5_resume_c17.json",
+  "base_sha256": "B14DC4949D7F57ABC7F7313B9AF208A14DFFD1A9A8953B88E273C7452E307E8C",
+  "diffs": [
+    {
+      "path": "cycle.large_advance_v1_2",
+      "first": "<absent>",
+      "second": {
+        "enabled": true,
+        "old_nominal_cap_mm": 0.0003,
+        "min_ceiling_over_old_cap": 3.0,
+        "max_ceiling_over_old_cap": 20.0,
+        "target_headroom_fraction": 0.6,
+        "min_target_headroom_fraction": 0.5,
+        "max_target_headroom_fraction": 0.7,
+        "headroom_trigger_l0_mult": 1.5,
+        "predictive_probe_movement_l0_mult": 0.5,
+        "probe_interval_sec": 5.0,
+        "fallback_headroom_l0_mult": 2.5,
+        "velocity_floor_mm_per_u2": 0.0001,
+        "large_ceiling_reached_policy": "CAP_GOVERNED",
+        "fine_stepping_keeps_large_total_advance": true,
+        "keep_solver_max_increment_unchanged": true,
+        "notes": "Generic V1.2 trigger-governed larger advance; no hard-coded Case2 path/coordinates/hole/exit. Displacement cap is safety ceiling only; live trigger hard stop. Old cap 0.0003 was V1.1 fine-stepping effective cap; nominal cfg u2_advance_mm remains 0.0006 and solver step2_max_u2_increment_mm remains 1e-5 (larger advance handled by step2 subdivisions, never larger solver increments)."
+      }
+    },
+    {
+      "path": "cycle.rollback.resume_from_accepted_cycle",
+      "first": 19,
+      "second": 17
+    },
+    {
+      "path": "cycle.stop_and_accept.notes",
+      "first": "REDUCED V1.1 stop-and-accept (HND-106): clean equilibrium stop-frame accept when d>=0.50 front within max(1.5*l0, expected+0.5*l0) of h>l0/2 boundary OR d>=0.30 front reaches boundary (every hotspot incl. hole re-nucleation). Linear hold, nominal advance cap, fine stepping 0.5x near initiation/peak/new hotspot/6*l0 hole-boundary/2nd RF rise, exact shifted pre-patch. | R2 fix (from 1432695 cycle07): Step-1-Hold never triggers stop-and-accept; INCOMPLETE_TWO_STEP_OUTPUT routes to graded safety local_patch_retry; pre_patch_shift_l0_mult=2.5. | R4 (HND-114): resume from R2 1432697 accepted cycle9 (cycle09_att01_h0); generic local-patch center coverage tolerance/geometry-exemption audit fixes c10 LOCAL_PATCH_H_GUARD_UNSATISFIED; cost accounting counts ACCEPTED_STOP_AND_ACCEPT as accepted and records monitoring overhead separately; physics/mesh/gates unchanged from R2. | R5 (HND-117): resume from R4 1432707 accepted cycle17 (cycle17_att01_h0_r2, u2=0.00605764, RF2=0.41642238=75.53% peak) after c10-c17 identical-7408 tiny stop-and-accept loop; generic pre-solve headroom audit and bounded +2*l0 ahead/lateral local-patch/core enlargement with changed-mesh-hash requirement prevents tiny loop; no blind trigger suppression; gates/healing/force-hold/document-snap unchanged. | V1.2 R1 (owner directive 2027-01-01): remove old 0.0003 mm effective cap as normal stopping condition; trigger governs normal cycle length and large safety ceiling (>=3x old cap=0.0009) is adapted from latest accepted hotspot headroom (d50/d30 to h>l0/2 boundary) and recent primary/secondary tip velocity; target ~50-70% available headroom; live stop-and-accept remains hard stop; predictive margin max(1.5l0, expected tip advance before next probe+0.5l0) with 5 s live probes; if ceiling reached without trigger accept and report CAP_GOVERNED then adapt next ceiling; solver max increment unchanged 1e-5; fine stepping retains fine solver increments/triggers but does not restore tiny total-advance cap; arrested primary uses secondary-hotspot/damage-front velocity or large ceiling; rejection/rollback safety net retained (return previous accepted state, exact patch and/or halve planned advance 1/2->1/4->1/8); headroom audit/enlargement, graded guard, healing0, force-hold, documented-snap unchanged; no hard-coded path/hole/coordinates.",
+      "second": "REDUCED V1.1 stop-and-accept (HND-106): clean equilibrium stop-frame accept when d>=0.50 front within max(1.5*l0, expected+0.5*l0) of h>l0/2 boundary OR d>=0.30 front reaches boundary (every hotspot incl. hole re-nucleation). Linear hold, nominal advance cap, fine stepping 0.5x near initiation/peak/new hotspot/6*l0 hole-boundary/2nd RF rise, exact shifted pre-patch. | R2 fix (from 1432695 cycle07): Step-1-Hold never triggers stop-and-accept; INCOMPLETE_TWO_STEP_OUTPUT routes to graded safety local_patch_retry; pre_patch_shift_l0_mult=2.5. | R4 (HND-114): resume from R2 1432697 accepted cycle9 (cycle09_att01_h0); generic local-patch center coverage tolerance/geometry-exemption audit fixes c10 LOCAL_PATCH_H_GUARD_UNSATISFIED; cost accounting counts ACCEPTED_STOP_AND_ACCEPT as accepted and records monitoring overhead separately; physics/mesh/gates unchanged from R2. | R5 (HND-117): resume from R4 1432707 accepted cycle17 (cycle17_att01_h0_r2, u2=0.00605764, RF2=0.41642238=75.53% peak) after c10-c17 identical-7408 tiny stop-and-accept loop; generic pre-solve headroom audit and bounded +2*l0 ahead/lateral local-patch/core enlargement with changed-mesh-hash requirement prevents tiny loop; no blind trigger suppression; gates/healing/force-hold/document-snap unchanged."
+    },
+    {
+      "path": "cycle.stop_and_accept.poll_interval_sec",
+      "first": 5.0,
+      "second": 15.0
+    },
+    {
+      "path": "cycle.stop_and_accept.producer_interval_sec",
+      "first": 5.0,
+      "second": 15.0
+    },
+    {
+      "path": "framework_version",
+      "first": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED_V1_1_STOP_ACCEPT_V1_2_TRIGGER_GOVERNED_LARGE_ADVANCE",
+      "second": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED_V1_1_STOP_ACCEPT"
+    },
+    {
+      "path": "lineage_provenance.accepted_attempt_id",
+      "first": "cycle19_att01_h0_r3",
+      "second": "cycle17_att01_h0_r2"
+    },
+    {
+      "path": "lineage_provenance.accepted_cycle",
+      "first": 19,
+      "second": 17
+    },
+    {
+      "path": "lineage_provenance.accepted_rf2_kN",
+      "first": "<absent>",
+      "second": 0.4504613
+    },
+    {
+      "path": "lineage_provenance.accepted_u2_mm",
+      "first": "<absent>",
+      "second": 0.00665764
+    },
+    {
+      "path": "lineage_provenance.continuation_framework",
+      "first": "REDUCED V1.2 TRIGGER-GOVERNED LARGER ADVANCE R1",
+      "second": "REDUCED V1.1 STOP-AND-ACCEPT R5 (generic local-patch center coverage/exemption + cost classification fix)"
+    },
+    {
+      "path": "lineage_provenance.large_safety_ceiling_min_mm",
+      "first": "<absent>",
+      "second": 0.0009
+    },
+    {
+      "path": "lineage_provenance.old_effective_cap_mm",
+      "first": "<absent>",
+      "second": 0.0003
+    },
+    {
+      "path": "lineage_provenance.schema",
+      "first": "V1_2_R5_TO_R1_RESUME_PROVENANCE_V1",
+      "second": "V1_1_R2_TO_R5_RESUME_PROVENANCE_V1"
+    },
+    {
+      "path": "lineage_provenance.source_checkpoint_status",
+      "first": "R5_PRESERVED_CANCELLED_ONLY_1432719_ACCEPTED19",
+      "second": "R4_CANCELLED_TINY_LOOP_PRESERVED_ACCEPTED17"
+    },
+    {
+      "path": "lineage_provenance.source_framework",
+      "first": "REDUCED V1.1 STOP-AND-ACCEPT R5 (1432719)",
+      "second": "REDUCED V1.1 STOP-AND-ACCEPT R2"
+    },
+    {
+      "path": "lineage_provenance.source_job_id",
+      "first": "1432719.mmaster02",
+      "second": "1432707.mmaster02"
+    },
+    {
+      "path": "lineage_provenance.source_termination_reason",
+      "first": "Owner V1.2 directive: preserve 1432719 exact state/checkpoint then cancel only 1432719; surrogate1432720 and Case4 1432672 undisturbed",
+      "second": "R4 1432707 qdel F Exit271 tiny-loop after accepted17/c10-c17 identical7408 d50=1.375l0"
+    },
+    {
+      "path": "status",
+      "first": "CONFIGURED_V1_2_TRIGGER_GOVERNED_ADVANCE_R1",
+      "second": "CONFIGURED_V1_1_STOP_ACCEPT_R5_RESUME_C9"
+    },
+    {
+      "path": "title",
+      "first": "Case 2 REDUCED V1.2 TRIGGER-GOVERNED LARGER ADVANCE R1 (resume from accepted cycle19; old 0.0003 cap removed as normal stop)",
+      "second": "Case 2 REDUCED V1.1 STOP-AND-ACCEPT R5 (resume from accepted cycle9; R2 c10 local-patch center-coverage fix + cost classification fix)"
+    },
+    {
+      "path": "variant",
+      "first": "CASE2_REDUCED_V1_2_TRIGGER_GOVERNED_R1_RESUME_C19",
+      "second": "CASE2_REDUCED_V1_1_STOP_ACCEPT_R5_RESUME_C9"
+    }
+  ]
+}
