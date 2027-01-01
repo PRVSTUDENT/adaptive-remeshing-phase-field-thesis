@@ -1844,6 +1844,228 @@ def audit_local_patch_center_coverage(
     }
 
 
+def v1_1_immediate_tiny_cycle_advance(planned_advance_mm: float, actual_advance_mm: float,
+                                      threshold_fraction: float = 0.25) -> bool:
+    """HND-117: actual advance <=25% planned flags immediate-trigger tiny cycle."""
+    try:
+        planned = float(planned_advance_mm)
+        actual = float(actual_advance_mm)
+    except (TypeError, ValueError):
+        return False
+    if planned <= 0.0 or actual < 0.0:
+        return False
+    return bool(actual <= float(threshold_fraction) * planned + 1e-15)
+
+
+def _mesh_dict_content_hash(mesh_dict: Dict[str, Any]) -> str:
+    import hashlib
+    payload = {
+        "nodes": [[int(k), round(float(v[0]), 10), round(float(v[1]), 10)]
+                  for k, v in sorted(mesh_dict.get("nodes", {}).items())],
+        "quads": [[int(k), *[int(x) for x in v]] for k, v in sorted(mesh_dict.get("quads", {}).items())],
+        "tris": [[int(k), *[int(x) for x in v]] for k, v in sorted(mesh_dict.get("tris", {}).items())],
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest().upper()
+
+
+def v1_1_enlarge_headroom_spec(cfg: Dict[str, Any], local_patch: Optional[Dict[str, Any]],
+                               hotspots: Sequence[Dict[str, Any]], *,
+                               repeat_index: int = 1,
+                               donor_tip_xy: Optional[Sequence[float]] = None) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
+    """Generic headroom enlargement: +2*l0 ahead/lateral per repeat around hotspot/hole-rim.
+
+    Returns (cfg_enlarged, local_patch_enlarged, enlargement_record).
+    """
+    l0 = float(cfg.get("l0_mm") or 0.0)
+    extra_l0 = 2.0 * float(max(1, int(repeat_index)))
+    cfg_en = copy.deepcopy(cfg)
+    rr = (((cfg_en.get("cycle") or {}).get("refinement") or {}).get("reduced_refinement") or {})
+    directional = rr.get("directional") if isinstance(rr.get("directional"), dict) else {}
+    base_ahead = float(directional.get("ahead_l0_mult", 4.0))
+    base_lat = float(directional.get("lateral_l0_mult", 2.0))
+    directional["ahead_l0_mult"] = base_ahead + extra_l0
+    directional["lateral_l0_mult"] = base_lat + extra_l0
+    directional["behind_l0_mult"] = float(directional.get("behind_l0_mult", 1.0))
+    rr["directional"] = directional
+    cg = cfg_en.get("coverage_guard") or (cfg_en.get("cycle") or {}).get("coverage_guard") or {}
+    lp_cfg = cg.get("local_patch") if isinstance(cg.get("local_patch"), dict) else {}
+    base_radius_l0 = float(lp_cfg.get("radius_l0_mult", 1.0))
+    lp_cfg["radius_l0_mult"] = base_radius_l0 + extra_l0
+    if cg:
+        cg["local_patch"] = lp_cfg
+    coords: List[List[float]] = []
+    for hs in hotspots or []:
+        if not isinstance(hs, dict):
+            continue
+        tip = hs.get("tip_xy_mm")
+        if isinstance(tip, (list, tuple)) and len(tip) >= 2:
+            tx, ty = float(tip[0]), float(tip[1])
+            coords.extend([[tx, ty], [tx + extra_l0 * l0, ty], [tx - extra_l0 * l0, ty],
+                           [tx, ty + extra_l0 * l0], [tx, ty - extra_l0 * l0],
+                           [tx + extra_l0 * l0, ty + extra_l0 * l0],
+                           [tx + extra_l0 * l0, ty - extra_l0 * l0]])
+    if not coords and donor_tip_xy is not None and len(donor_tip_xy) >= 2:
+        tx, ty = float(donor_tip_xy[0]), float(donor_tip_xy[1])
+        coords.extend([[tx, ty], [tx + extra_l0 * l0, ty], [tx, ty + extra_l0 * l0]])
+    old_level = int((local_patch or {}).get("patch_level") or 0) if isinstance(local_patch, dict) else 0
+    new_spec = None
+    if coords:
+        new_spec = core.build_v1_1_shifted_prepatch_spec(
+            cfg_en, coords, tip_xy_mm=donor_tip_xy, prev_tip_xy_mm=donor_tip_xy,
+            patch_level=old_level + int(repeat_index), shift_l0_mult=extra_l0)
+    lp_en = core.merge_coverage_local_patch_specs(local_patch, new_spec,
+                                                  patch_level=old_level + int(repeat_index))
+    if lp_en is not None:
+        lp_radius_l0 = float(lp_en.get("radius_l0_mult") or base_radius_l0)
+        lp_en = dict(lp_en)
+        lp_en["radius_l0_mult"] = lp_radius_l0 + extra_l0
+        lp_en["radius_mm"] = float(lp_en["radius_l0_mult"]) * l0
+        lp_en["patch_level"] = old_level + int(repeat_index)
+    rec = {
+        "repeat_index": int(repeat_index),
+        "extra_l0": float(extra_l0),
+        "ahead_l0_mult": float(directional["ahead_l0_mult"]),
+        "lateral_l0_mult": float(directional["lateral_l0_mult"]),
+        "local_patch_radius_l0_mult": float(lp_cfg["radius_l0_mult"]),
+        "patch_centers": int((lp_en or {}).get("centers_count") or 0),
+        "patch_level": int((lp_en or {}).get("patch_level") or 0),
+        "candidate_coords": len(coords),
+    }
+    return cfg_en, lp_en, rec
+
+
+def v1_1_audit_start_headroom(cfg: Dict[str, Any], ref_out: Dict[str, Any],
+                              donor_st: Any, l0: float, *,
+                              trigger_l0_mult: float = 1.5,
+                              target_headroom_l0_mult: float = 2.5) -> Dict[str, Any]:
+    """Pre-solve new-mesh hotspot trigger-distance audit with geometry/graded-safety facts."""
+    import live_odb_metrics_producer as live_prod
+    def _cf(v):
+        try:
+            f = float(v)
+            return f if math.isfinite(f) else None
+        except (TypeError, ValueError):
+            return None
+    nodes_xy = ref_out.get("nodes") or {}
+    elements: Dict[int, Sequence[int]] = {}
+    for eid, conn in (ref_out.get("quads") or {}).items():
+        elements[int(eid)] = list(conn)
+    for eid, conn in (ref_out.get("tris") or {}).items():
+        elements[int(eid)] = list(conn)
+    d_node_new: Dict[int, float] = {}
+    try:
+        donor_nodes = getattr(donor_st, "mesh").nodes
+        donor_d = getattr(donor_st, "d_node") or {}
+        dkeys = [int(n) for n in donor_d if int(n) in donor_nodes]
+        if dkeys:
+            dxy = np.asarray([[donor_nodes[n][0], donor_nodes[n][1]] for n in dkeys], float)
+            dvals = np.asarray([float(donor_d[n]) for n in dkeys], float)
+            tree = cKDTree(dxy)
+            for nid, xy in nodes_xy.items():
+                _dd, ii = tree.query([float(xy[0]), float(xy[1])], k=1)
+                d_node_new[int(nid)] = float(dvals[int(ii)])
+    except Exception:
+        d_node_new = {}
+    ed: Dict[int, float] = {}
+    for eid, conn in elements.items():
+        vals = [d_node_new.get(int(n), 0.0) for n in conn if int(n) in nodes_xy]
+        ed[int(eid)] = float(max(vals) if vals else 0.0)
+    obs = live_prod.compute_live_observation_v1_1(
+        nodes_xy, elements, ed, float(l0), increment=0, step="PRE_SOLVE_HEADROOM_CHECK",
+        frame_value=0.0)
+    hs_list = list(obs.get("hotspots") or [])
+    if not hs_list and (obs.get("d50_min_dist_to_gt_half_mm") is not None
+                        or obs.get("d30_min_dist_to_gt_half_mm") is not None):
+        hs_list = [{
+            "component_id": 0, "tip_xy_mm": obs.get("tip_xy_mm"),
+            "d50_min_dist_to_gt_half_mm": obs.get("d50_min_dist_to_gt_half_mm"),
+            "d30_min_dist_to_gt_half_mm": obs.get("d30_min_dist_to_gt_half_mm"),
+            "d30_reaches_gt_half_boundary": obs.get("d30_reaches_gt_half_boundary"),
+        }]
+    trigger_lim = float(trigger_l0_mult) * float(l0)
+    target_lim = float(target_headroom_l0_mult) * float(l0)
+    insufficient_reasons: List[str] = []
+    headroom_reasons: List[str] = []
+    near_hole = False
+    geom = cfg.get("geometry") or {}
+    circles = []
+    if geom.get("hole_center") is not None:
+        circles.append((float(geom["hole_center"][0]), float(geom["hole_center"][1]),
+                        float(geom.get("hole_radius", 0.0))))
+    for v in geom.get("voids") or []:
+        try:
+            circles.append((float(v["x"]), float(v["y"]), float(v["r"])))
+        except Exception:
+            pass
+    hole_clear = float(geom.get("hole_clearance_mm", 0.03))
+    hs_out = []
+    for k, hs in enumerate(hs_list):
+        d50 = _cf(hs.get("d50_min_dist_to_gt_half_mm"))
+        d30 = _cf(hs.get("d30_min_dist_to_gt_half_mm"))
+        d30_reach = bool(hs.get("d30_reaches_gt_half_boundary", False))
+        insuff = False
+        if d50 is not None and d50 <= trigger_lim + 1e-12:
+            insuff = True
+            insufficient_reasons.append(f"HS{k}_D50_{d50/l0:.3f}L0_LE_{trigger_l0_mult:.3f}L0")
+        if d30_reach or (d30 is not None and d30 <= 1e-12):
+            insuff = True
+            insufficient_reasons.append(f"HS{k}_D30_REACHES_BOUNDARY")
+        head_ok = bool((d50 is None or d50 > target_lim + 1e-12) and not d30_reach
+                       and (d30 is None or d30 > 1e-12))
+        if not head_ok:
+            headroom_reasons.append(f"HS{k}_HEADROOM_NOT_GT_{target_headroom_l0_mult:.2f}L0")
+        tip = hs.get("tip_xy_mm")
+        tip_near_hole = False
+        if isinstance(tip, (list, tuple)) and len(tip) >= 2:
+            for cx, cy, r in circles:
+                if math.hypot(float(tip[0]) - cx, float(tip[1]) - cy) <= r + hole_clear + 2.0 * float(l0) + 1e-12:
+                    tip_near_hole = True
+                    break
+        near_hole = bool(near_hole or tip_near_hole)
+        hs_out.append({
+            "component_id": int(hs.get("component_id", k)),
+            "tip_xy_mm": list(tip) if isinstance(tip, (list, tuple)) else None,
+            "d50_min_dist_mm": d50, "d50_l0": (d50 / l0 if d50 is not None else None),
+            "d30_min_dist_mm": d30, "d30_l0": (d30 / l0 if d30 is not None else None),
+            "d30_reaches": bool(d30_reach),
+            "insufficient": insuff, "headroom_ok": head_ok, "tip_near_hole": tip_near_hole,
+        })
+    graded_safe = False
+    try:
+        mesh_obj = aic.MeshModel(
+            nodes=ref_out["nodes"], quads=ref_out["quads"], tris=ref_out["tris"],
+            n_top=set(ref_out.get("top_nids") or ()), n_bottom=set(ref_out.get("bottom_nids") or ()),
+            n_pin=set(ref_out.get("pin_nids") or ()), elem_levels={}, parent_map={}, hanging_ties=[],
+            slit_y=float(geom.get("slit_y", 0.0)), slit_a0=float(geom.get("slit_a0", 0.0)))
+        elem_h = {int(e): element_char_size_mm(mesh_obj, int(e)) for e in elements}
+        gs = core._graded_safety_cfg(cfg) if hasattr(core, "_graded_safety_cfg") else {}
+        gm = compute_graded_safety_metrics(
+            mesh_obj, d_node_new, elem_h, float(l0),
+            fine_h_over_l0=float(gs.get("fine_h_over_l0", 0.5)),
+            ring1_h_over_l0=float(gs.get("ring1_h_over_l0", 1.0)),
+            early_threshold=float(gs.get("early_threshold", 0.30)),
+            mature_threshold=float(gs.get("mature_threshold", 0.50)))
+        graded_safe = bool(int(gm.get("d50_in_coarse_gt_half_count") or 0) == 0
+                           and int(gm.get("d30_in_coarse_gt_ring1_count") or 0) == 0)
+    except Exception:
+        graded_safe = False
+    return {
+        "schema": "V1_1_START_HEADROOM_AUDIT_V1",
+        "mesh_hash": _mesh_dict_content_hash(ref_out),
+        "elems": len(elements),
+        "trigger_l0_mult": float(trigger_l0_mult),
+        "target_headroom_l0_mult": float(target_headroom_l0_mult),
+        "hotspots": hs_out,
+        "insufficient": bool(insufficient_reasons),
+        "insufficient_reasons": insufficient_reasons,
+        "headroom_ok": bool(headroom_reasons == []),
+        "headroom_reasons": headroom_reasons,
+        "tip_near_hole": bool(near_hole),
+        "graded_safety_safe": bool(graded_safe),
+        "explicit_geometry_exemption": bool(insufficient_reasons and near_hole and graded_safe),
+    }
+
+
 def compute_graded_safety_metrics(mesh: aic.MeshModel, d_node: Dict[int, float],
                                   elem_h: Dict[int, float], l0: float,
                                   *,
@@ -4099,6 +4321,104 @@ class AbaqusBackend:
                     coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
                     local_patch=request.get("coverage_local_patch"),
                     predictive_context=request.get("predictive_context"))
+                if core._stop_and_accept_enabled(cfg):
+                    l0_hr = float(cfg.get("l0_mm") or 0.0)
+                    donor_tip_xy = None
+                    try:
+                        _tx, _ty, _md = _state_tip(donor_st)
+                        if _tx is not None and _ty is not None:
+                            donor_tip_xy = [float(_tx), float(_ty)]
+                    except Exception:
+                        donor_tip_xy = None
+                    donor_hash = None
+                    try:
+                        donor_hash = _mesh_dict_content_hash({
+                            "nodes": donor_st.mesh.nodes, "quads": donor_st.mesh.quads, "tris": donor_st.mesh.tris})
+                    except Exception:
+                        donor_hash = None
+                    lp_cur = copy.deepcopy(request.get("coverage_local_patch"))
+                    cfg_cur = copy.deepcopy(cfg)
+                    headroom_attempts = []
+                    prev_hash = None
+                    applied = False
+                    exemption_applied = False
+                    for repeat_i in range(0, 4):
+                        aud = v1_1_audit_start_headroom(cfg_cur, ref_out, donor_st, l0_hr)
+                        mh = aud.get("mesh_hash")
+                        changed = bool(prev_hash is None or mh != prev_hash)
+                        mesh_changed_vs_donor = bool(donor_hash is not None and mh != donor_hash)
+                        headroom_attempts.append({
+                            "repeat_index": int(repeat_i),
+                            "mesh_hash": mh, "mesh_changed_from_previous": changed,
+                            "mesh_changed_vs_donor": mesh_changed_vs_donor,
+                            "elems": aud.get("elems"),
+                            "insufficient": aud.get("insufficient"),
+                            "insufficient_reasons": aud.get("insufficient_reasons"),
+                            "headroom_ok": aud.get("headroom_ok"),
+                            "headroom_reasons": aud.get("headroom_reasons"),
+                            "tip_near_hole": aud.get("tip_near_hole"),
+                            "graded_safety_safe": aud.get("graded_safety_safe"),
+                            "explicit_geometry_exemption": aud.get("explicit_geometry_exemption"),
+                            "hotspots": aud.get("hotspots"),
+                        })
+                        if aud.get("headroom_ok"):
+                            applied = True
+                            break
+                        if (aud.get("explicit_geometry_exemption") and mesh_changed_vs_donor and repeat_i > 0):
+                            exemption_applied = True
+                            applied = True
+                            break
+                        if repeat_i >= 3:
+                            break
+                        # Only tolerate changed mesh on enlargement; never identical mesh loop.
+                        if prev_hash is not None and mh == prev_hash and repeat_i > 0:
+                            headroom_attempts[-1]["diagnostic"] = "IDENTICAL_MESH_AFTER_ENLARGEMENT"
+                        prev_hash = mh
+                        cfg_en, lp_en, en_rec = v1_1_enlarge_headroom_spec(
+                            cfg_cur, lp_cur, aud.get("hotspots") or [],
+                            repeat_index=repeat_i + 1, donor_tip_xy=donor_tip_xy)
+                        ref_try, info_try = build_red_green_receiver(
+                            donor_st, cfg_en, cycle,
+                            coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
+                            local_patch=lp_en,
+                            predictive_context=request.get("predictive_context"))
+                        new_hash = _mesh_dict_content_hash(ref_try)
+                        en_rec["mesh_hash_before"] = mh
+                        en_rec["mesh_hash_after"] = new_hash
+                        en_rec["mesh_hash_changed"] = bool(new_hash != mh)
+                        headroom_attempts[-1]["enlargement"] = en_rec
+                        if new_hash == mh:
+                            # identical rebuild is prohibited; preserve record and fail exact diagnostic
+                            headroom_attempts[-1]["diagnostic"] = "ENLARGEMENT_DID_NOT_CHANGE_MESH_HASH"
+                            ref_info["v1_1_start_headroom_audit"] = {
+                                "schema": "V1_1_START_HEADROOM_APPROVED_V1", "applied": False,
+                                "exemption_applied": False, "attempts": headroom_attempts,
+                            }
+                            raise RuntimeError(
+                                "V1_1_START_HEADROOM_UNSATISFIED: enlargement produced identical mesh hash; "
+                                f"attempts={headroom_attempts}")
+                        cfg_cur, lp_cur = cfg_en, lp_en
+                        ref_out, ref_info = ref_try, info_try
+                    if not applied:
+                        ref_info["v1_1_start_headroom_audit"] = {
+                            "schema": "V1_1_START_HEADROOM_APPROVED_V1", "applied": False,
+                            "exemption_applied": False, "attempts": headroom_attempts,
+                        }
+                        try:
+                            _write_lf(adir / "v1_1_start_headroom_failure.json",
+                                      json.dumps(_json_safe({"schema": "V1_1_START_HEADROOM_FAILURE_V1",
+                                                              "attempt_id": attempt_id, "cycle": cycle,
+                                                              "attempts": headroom_attempts}), indent=2) + "\n")
+                        except Exception:
+                            pass
+                        raise RuntimeError(
+                            "V1_1_START_HEADROOM_UNSATISFIED: d50/d30 trigger headroom not >2.5*l0 or explicit "
+                            f"geometry exemption after bounded enlargement attempts={headroom_attempts}")
+                    ref_info["v1_1_start_headroom_audit"] = {
+                        "schema": "V1_1_START_HEADROOM_APPROVED_V1",
+                        "applied": True, "exemption_applied": bool(exemption_applied),
+                        "attempts": headroom_attempts,
+                    }
         else:
             raise ValueError(f"Unknown refinement strategy {strategy!r}")
 
