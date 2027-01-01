@@ -1,0 +1,45 @@
+{
+  "schema": "V1_1_STOP_ACCEPT_C1_R2_BUILD_20270101_V1",
+  "supersedes_job": "1432696.mmaster02",
+  "config_diff_vs_r1": [
+    {
+      "path": "cycle.stop_and_accept.notes",
+      "first": "REDUCED V1.1 stop-and-accept (HND-106): clean equilibrium stop-frame accept when d>=0.50 front within max(1.5*l0, expected+0.5*l0) of h>l0/2 boundary OR d>=0.30 front reaches boundary (every hotspot incl. hole re-nucleation). Linear hold, nominal advance cap, fine stepping 0.5x near initiation/peak/new hotspot/6*l0 hole-boundary/2nd RF rise, exact shifted pre-patch. | R2 fix (from 1432695 cycle07): Step-1-Hold never triggers stop-and-accept; INCOMPLETE_TWO_STEP_OUTPUT routes to graded safety local_patch_retry; pre_patch_shift_l0_mult=2.5.",
+      "second": "REDUCED V1.1 stop-and-accept (HND-106): clean equilibrium stop-frame accept when d>=0.50 front within max(1.5*l0, expected+0.5*l0) of h>l0/2 boundary OR d>=0.30 front reaches boundary (every hotspot incl. hole re-nucleation). Linear hold, nominal advance cap, fine stepping 0.5x near initiation/peak/new hotspot/6*l0 hole-boundary/2nd RF rise, exact shifted pre-patch."
+    },
+    {
+      "path": "cycle.stop_and_accept.pre_patch_shift_l0_mult",
+      "first": 2.5,
+      "second": 1.5
+    },
+    {
+      "path": "status",
+      "first": "CONFIGURED_V1_1_STOP_ACCEPT_R2",
+      "second": "CONFIGURED_V1_1_STOP_ACCEPT_R1"
+    },
+    {
+      "path": "title",
+      "first": "Case 1 REDUCED V1.1 STOP-AND-ACCEPT R2 (Step-1-Hold guard fix + pre_patch_shift 2.5*l0)",
+      "second": "Case 1 REDUCED V1.1 STOP-AND-ACCEPT R1 (ahead6/lat2/beh1, linear_hold, graded safety)"
+    },
+    {
+      "path": "variant",
+      "first": "CASE1_REDUCED_V1_1_STOP_ACCEPT_R2",
+      "second": "CASE1_REDUCED_V1_1_STOP_ACCEPT_R1"
+    }
+  ],
+  "case1_r2": {
+    "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2",
+    "contract_id": "AUTODRV_V1_CASE1_SINGLEJOB_EXACT_BINDING_V1_1_STOP_ACCEPT_R2",
+    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c1_v1_1_stop_accept_r2_lq64_entryq",
+    "out_dir": "P0_case1_singlejob_v1_1_stop_accept_r2_lq64_entryq",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case1_reduced_v1_1_stop_accept_r2.json",
+    "config_sha256": "6C32B24EB1186F68F8CDD68CB3EB1440B27ED253D2939D6ED66547EA8817AB79",
+    "manifest_name": "M1_PK_AUTODRV_C1_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2_MANIFEST.json",
+    "manifest_sha256": "D0E114D3004713C143B7F81D679AC26EEC6257615E4A7608FA531AB9DA2AC1FD",
+    "pbs_name": "submit_PK_AUTODRV_C1_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2.pbs",
+    "pbs_sha256": "F5519617230FC91A36396723667E48221A90A47B19A9A0CE34A3C195F781F4C5",
+    "bundle_name": "AUTODRV_C1_V1_1_STOP_ACCEPT_R2_BUNDLE.tar.gz",
+    "bundle_sha256": "2E36C94BA9AB87665632CA4B16F2C596631D54B5469E666B32AA8B0ECEBA68A6"
+  }
+}

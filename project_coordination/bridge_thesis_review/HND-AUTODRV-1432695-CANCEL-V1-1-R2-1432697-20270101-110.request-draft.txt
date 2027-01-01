@@ -1,0 +1,63 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432695-CANCEL-V1-1-R2-1432697-20270101-110]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432695-CANCEL-V1-1-R2-1432697-20270101-110",
+  "task_id": "AUTODRV_1432695_CANCEL_V1_1_R2_1432697_20270101_110",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "60M HARD REVIEW ACTION: 1432695 Case2 V1.1 R1 CANCELLED & preserved (c1-c6 6/6 accepted 0% rej incl 2 clean stop-and-accepts; c7 hit Step-1-Hold bug rej=30.26%), generic fix (36/36), Case2 V1.1 R2 1432697 submitted ONCE + ask swap 1432696 C1 R1->R2",
+  "timestamp_local": "2027-01-01T18:23:30+01:00",
+  "commit_sha": "9291645eef1ae1107610740cd570735e291d4320",
+  "branch": "exp/autonomous-driver-v1",
+  "cancelled_1432695_case2_v1_1_r1": {
+    "pbs_final": "job_state=F, Exit_status=271, walltime=00:52:30, cput=00:50:44, mem=6.52 GB, obittime=Fri Jan 1 18:19:34 2027, mnode005/0",
+    "reason": "60m hard-review failure rule (rejected > 15% + identical-mesh loop): c7_a1 & c7_a2 hit 30.26% rejected share (842.85/2,785.52 s sol) on identical 7,158-el mesh due to Step-1-Hold premature trigger bug.",
+    "proven_success_before_c7": {
+      "c1_to_c6": "6/6 accepted 1st try (0.0% rejected, healing 0/0, snaps 0, peak 0.55132741 kN = +1.21% vs fixed 0.54471624 kN)",
+      "c5_stop_and_accept": "ACCEPTED_STOP_AND_ACCEPT stop_step=2 stop_inc=34 u2=0.00559264 adv_act=0.0001275 hold=-1.1251% el=6651 dh=0 hh=0 next_pre=4 mon=15.96s",
+      "c6_stop_and_accept": "ACCEPTED_STOP_AND_ACCEPT stop_step=2 stop_inc=51 u2=0.00578389 adv_act=0.00019125 hold=-1.2266% el=6865 dh=0 hh=0 next_pre=6 mon=20.44s",
+      "monitoring_overhead": "106 probes / 100.99 s (0.95 s/probe, 0 probe errors)"
+    },
+    "preserved_artifacts": "9 SHA-verified files + meta_1432695.tar.gz committed at results/validation/adaptive_increment_controller_v1/preserve_1432695_v1_1_step1_bug_20270101/"
+  },
+  "generic_fix_and_resubmission": {
+    "root_cause": "evaluate_stop_and_accept_monitor fired during Step-1-Hold (inc=7, d50_dist=1.469*l0 <= 1.5*l0), causing INCOMPLETE_TWO_STEP_OUTPUT -> COVERAGE_GUARD_METRICS_MISSING -> guard_half_advance (no mesh change).",
+    "fix": [
+      "autonomous_driver_v1.py: evaluate_stop_and_accept_monitor now ignores Step-1-Hold observations (step containing step-1/hold or ==1).",
+      "autonomous_driver_abaqus.py: INCOMPLETE_TWO_STEP_OUTPUT when sa_triggered routes cleanly to graded safety local_patch_retry instead of COVERAGE_GUARD_METRICS_MISSING.",
+      "case2_reduced_v1_1_stop_accept_r2.json: pre_patch_shift_l0_mult bumped 1.5 -> 2.5 for extra post-transfer headroom."
+    ],
+    "tests_passed": "36/36 (9/9 V1.1 incl new test_09_step1_hold_never_triggers_stop_and_accept + 27/27 existing regression)",
+    "case2_v1_1_r2": {
+      "pbs_job_id": "1432697.mmaster02",
+      "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R2",
+      "config_sha256": "1FEBF605B808FFE657E12CFDE9B7E4A3ADF2741045B77AEED3770F5D6F798709",
+      "manifest_sha256": "818BEE0AC620BD1C02BE9E98794A013D5261898C075F745D52021934616509AF",
+      "pbs_sha256": "858ECC0F1C2BA47023AB28FD64FCCA129AEE5E713A77B674F55420BB06EEF498",
+      "bundle_sha256": "C8BE3CC49CA9FC8959FD7F2A26E3AABC3B9375B61AE3AA097693DD0CDEB03B6D",
+      "verify_only": "PASS_BOTH (passed=True, active=3 at verify)",
+      "note": "Submitted once; queued behind 1432672/1432690/1432696."
+    }
+  },
+  "active_jobs_now": {
+    "1432672_case4_reduced": "R 05:15:36, mem 26.28 GB, acc 3 (dropped past peak!), peak=0.73384602, rf2=0.50704217 (69.09%), el=10,874, rej 2 (3,012.80/17,396.33 s = 17.32%), cost 18,731.00 s drv",
+    "1432690_case2_reduced_final": "R 02:36:16, mem 18.45 GB, acc 5, live c6_a3_h0, peak=0.56264332, rf2=0.48280848 (85.81%), el=7,186, rej 4 (3,872.88/7,764.09 s = 49.88%), cost 8,469.28 s drv",
+    "1432696_case1_v1_1_r1_old_bundle": "R 00:02:30 (auto-released when 1432695 exited!), mem 1.05 GB, live coarse_donor. WARNING: still carries OLD R1 bundle WITHOUT Step-1-Hold guard fix!"
+  },
+  "model_used": {"coordinator": "Gemini Helium (High)", "subagents": []},
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "Case2 V1.1 R2 1432697 must prove Step-1-Hold guard eliminates the c7 loop while keeping rejected share <15%; queued/running Case1 V1.1 R1 1432696 still has the unpatched R1 bundle and risks the exact same Step-1-Hold loop.",
+    "expected_numerical_result": "Confirm 1432695 cancellation + R2 fix + 1432697 submission, and authorize whether to cancel 1432696 (2.5m into donor) and replace it with fixed Case1 V1.1 R2 so Case2 V1.1 R2 (1432697) also runs sooner.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. 1) Confirm 1432695 cancel + generic Step-1-Hold fix (36/36) + Case2 V1.1 R2 1432697 submission. 2) Explicitly advise whether to cancel 1432696 (Case1 V1.1 R1, old unpatched bundle, only ~2.5m into coarse_donor) and replace with fixed Case1 V1.1 R2 (letting Case2 V1.1 R2 1432697 take the freed slot first!)."
+  },
+  "next_check_local": "2027-01-01T18:33:00+01:00"
+}
