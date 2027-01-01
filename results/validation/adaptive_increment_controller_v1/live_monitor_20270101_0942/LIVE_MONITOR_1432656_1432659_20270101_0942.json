@@ -1,0 +1,143 @@
+{
+  "schema": "LIVE_MONITOR_1432656_1432659_20270101_0942_V1",
+  "observed_local": "2027-01-01T09:42:13+01:00",
+  "jobs": {
+    "1432656": {
+      "pbs": "R wall01:04:35 mem41,361,112kb at09:42",
+      "accepted_cycles": 1,
+      "current_cycle": 2,
+      "attempt": "cycle02_att02_h0_r1 local_patch_level1 retry",
+      "att1_rejected": "cycle02_att01_h0_r1 REJECTED_COVERAGE_GUARD at08:19:34Z solver2080.508s outside3 maxd0.9999",
+      "att2_prepare": {
+        "elems": 18564,
+        "target": 40000,
+        "local_patch_level": 1,
+        "centers": 2,
+        "covered": 2,
+        "refined_h_ok": true,
+        "pending": 0,
+        "core_audit": true,
+        "advance_actual": 0.0125,
+        "advance_logged": 0.00625,
+        "step2_n": 1250
+      },
+      "latest_sta": "inc155 time0.124 ODB813,694,976B at09:37 growing",
+      "feed_0927": "11 obs att2 inc29 outside0; transient OdbError corrupt observed; recheck",
+      "cost_current": {
+        "driver_wall_sec": 28084.948506,
+        "solver_wall_incl_rejected_sec": 25034.409,
+        "accepted_solver_wall_sec": 6253.099,
+        "rejected_solver_wall_sec": 15821.165,
+        "accepted_cycles": 1,
+        "rejected_attempts": 2
+      }
+    },
+    "1432659": {
+      "pbs": "R wall01:02:28 mem3,352,992kb at09:42",
+      "accepted_cycles": 5,
+      "current_cycle": 6,
+      "attempt": "cycle06_att01_h0_r2",
+      "c5_attempts": [
+        {
+          "attempt": "cycle05_att01_h0_r2",
+          "elems": 13389,
+          "status": "REJECTED_COVERAGE_GUARD",
+          "reason": "3 outside maxd1.0",
+          "solver_wall_sec": 607.441127
+        },
+        {
+          "attempt": "cycle05_att02_h0_r2",
+          "elems": 13409,
+          "local_patch_level": 1,
+          "status": "REJECTED_COVERAGE_GUARD",
+          "reason": "5 outside maxd1.0",
+          "solver_wall_sec": 670.151619
+        },
+        {
+          "attempt": "cycle05_att03_h0_r2",
+          "elems": 13457,
+          "local_patch_level": 2,
+          "centers": 6,
+          "covered": 6,
+          "status": "ACCEPTED",
+          "u2_end_mm": 0.00636514,
+          "rf2_end_kN": 0.43473875,
+          "rf2_pct_of_complete_peak": 79.4407,
+          "complete_peak_kN": 0.54724945,
+          "endpoint_peak_kN": 0.54169385,
+          "d_healing": 0,
+          "h_healing": 0,
+          "snap": false,
+          "solver_wall_sec": 1456.149984,
+          "preprocessing_wall_sec": 328.54226,
+          "tip_xy_mm": [
+            0.61056442974,
+            0.55810421515
+          ],
+          "secondary_components": 0
+        }
+      ],
+      "c6": {
+        "started_utc": "2027-01-01T08:41:58Z",
+        "actual_advance_mm": 0.0003,
+        "logged_adaptive_advance_mm": 0.0003,
+        "match": true,
+        "u2_target_mm": 0.0066651429,
+        "accepted_cycle_transition_adaptive_ok": true
+      },
+      "cost_current": {
+        "accepted_cycle_attempts_count": 5,
+        "accepted_solver_wall_sec": 3684.681,
+        "rejected_attempts_count": 4,
+        "rejected_solver_wall_sec": 2636.025,
+        "total_driver_wall_sec": 8556.486128,
+        "total_driver_wall_min": 142.61,
+        "total_solver_wall_incl_rejected_sec": 7021.828
+      }
+    }
+  },
+  "material": "C5 exact-coordinate local-patch level2 retry accepted 13457<=14000 coverage reasons[]; c6 actual advance0.0003 matches logged fine adaptive; c5 accepted metrics saved",
+  "next_check_local": "2027-01-01T09:52:00+01:00",
+  "artifacts": {
+    "1432656_checkpoint.json": {
+      "path": "results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0942/1432656_checkpoint.json",
+      "sha256": "E466D425B43ABBC6FB7FB7C4F97286ED40C2DD50956B8C651E7FE1F4BBC62A4D"
+    },
+    "1432656_full_history.json": {
+      "path": "results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0942/1432656_full_history.json",
+      "sha256": "72AC8451E71CF5EC66EC4F1794D076AF05858BFC6F7099B50AF8BA76303F3CAC"
+    },
+    "1432656_cost_accounting.json": {
+      "path": "results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0942/1432656_cost_accounting.json",
+      "sha256": "D71A2FDA3AF5419D985FC3CA2758EF0686B142D348533298BD736CF5FF27101D"
+    },
+    "1432656_driver.log.jsonl": {
+      "path": "results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0942/1432656_driver.log.jsonl",
+      "sha256": "4261E75437D19C515AFD28376BF019768375FC2F7641D6E98E4F5848B39E9949"
+    },
+    "1432659_checkpoint.json": {
+      "path": "results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0942/1432659_checkpoint.json",
+      "sha256": "91597176CF2F1225396F2491F01BBC5B789C309F4B4C171010F462B2B218FCE8"
+    },
+    "1432659_full_history.json": {
+      "path": "results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0942/1432659_full_history.json",
+      "sha256": "B7B4E5605D29A9CCFEF7AA5E648A819D57ED2CAE41C0C5792FA29510BD70ED56"
+    },
+    "1432659_cost_accounting.json": {
+      "path": "results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0942/1432659_cost_accounting.json",
+      "sha256": "A1CD6444E4A46A644CCC7D1E8E06845B6397423D681A73C10B6E01E2D935C84E"
+    },
+    "1432659_driver.log.jsonl": {
+      "path": "results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0942/1432659_driver.log.jsonl",
+      "sha256": "53848BE3B09DB7C4AE4475C72CA86E030082C3E9A1A59417C766E2C760508230"
+    },
+    "1432659_qstat.txt": {
+      "path": "results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0942/1432659_qstat.txt",
+      "sha256": "DB9E28B0D3F47D75EC2BB182B263BB09A0823477A77AA328AD026CC390D1CE8C"
+    },
+    "1432656_qstat.txt": {
+      "path": "results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0942/1432656_qstat.txt",
+      "sha256": "730F13200F5A7A71CB11BB9D04193BB8E989DAA9A5C4CAB374A29F58FA81FF64"
+    }
+  }
+}
