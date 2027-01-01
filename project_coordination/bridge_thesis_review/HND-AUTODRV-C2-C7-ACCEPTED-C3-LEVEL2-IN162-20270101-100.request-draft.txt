@@ -1,0 +1,134 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-C2-C7-ACCEPTED-C3-LEVEL2-IN162-20270101-100]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-C2-C7-ACCEPTED-C3-LEVEL2-IN162-20270101-100",
+  "task_id": "AUTODRV_C2_C7_ACCEPTED_C3_LEVEL2_IN162_20270101_100",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "Material milestone: Case2 1432659 c7 ACCEPTED RF2 0.46721072=85.3744% complete peak, 13530 elems, healing0 snaps0 solver825.32s coverage[]; c8 actual/logged advance0.0003; Case3 1432656 level2 retry solving clean feed inc162 outside0 coarse0 no probe error",
+  "timestamp_local": "2027-01-01T10:26:00+01:00",
+  "commit_sha": "bef18fbb89cb096769a1559261daa0688780f5f6",
+  "branch": "exp/autonomous-driver-v1",
+  "hnd099_followup": "HND099 valid APPROVE/CONTINUE; continued monitoring, accepted c7 and level2 feed clean.",
+  "1432659_case2": {
+    "accepted_cycles": 7,
+    "current_cycle": 8,
+    "attempt": "cycle08_att01_h0_r2",
+    "c7_accepted": {
+      "u2_end_mm": 0.00696514,
+      "rf2_end_kN": 0.46721072,
+      "rf2_pct_complete_peak": 85.3744,
+      "complete_peak_kN": 0.54724945,
+      "endpoint_peak_kN": 0.54169385,
+      "elems": 13530,
+      "healing": "0/0",
+      "snaps": 0,
+      "solver_wall_sec": 825.316808,
+      "preprocessing_wall_sec": 267.188886,
+      "coverage_reasons": [],
+      "tip_xy_mm": [
+        0.61056442974,
+        0.55810421515
+      ],
+      "secondary_components": 0
+    },
+    "c8": {
+      "actual_advance_mm": 0.0003,
+      "logged_adaptive_mm": 0.0003,
+      "match": true,
+      "u2_target_mm": 0.0072651429,
+      "reasons": [
+        "TIP_WITHIN_6L0_OF_OBSTACLE"
+      ]
+    },
+    "cost": {
+      "accepted_cycle_attempts_count": 7,
+      "accepted_solver_wall_sec": 5384.757,
+      "rejected_attempts_count": 4,
+      "rejected_solver_wall_sec": 2636.025,
+      "total_driver_wall_sec": 10952.299981,
+      "total_driver_wall_min": 182.54,
+      "total_solver_wall_incl_rejected_sec": 8721.904
+    }
+  },
+  "1432656_case3": {
+    "accepted_cycles": 1,
+    "current_cycle": 2,
+    "attempt": "cycle02_att03_h0_r1 local_patch_level2",
+    "prepare": {
+      "elems": 18641,
+      "target": 40000,
+      "local_patch_level": 2,
+      "centers": 3,
+      "covered": 3,
+      "refined_h_ok": true,
+      "pending": 0,
+      "core_audit": true,
+      "zones_local_patch": 146,
+      "advance_actual_mm": 0.0125,
+      "advance_logged_mm": 0.00625,
+      "step2_n": 1250
+    },
+    "progress": {
+      "sta_inc": 161,
+      "sta_time": 0.129,
+      "odb_bytes": 847249408,
+      "feed": {
+        "obs": 53,
+        "last_inc": 162,
+        "last_damaged": 69,
+        "outside_nodes": 0,
+        "coarse_incident": 0,
+        "probe_error": null
+      },
+      "solving": true
+    },
+    "cost": {
+      "accepted_cycle_attempts_count": 1,
+      "accepted_solver_wall_sec": 6253.099,
+      "rejected_attempts_count": 3,
+      "rejected_solver_wall_sec": 18164.049,
+      "total_driver_wall_sec": 30703.708895,
+      "total_driver_wall_min": 511.73,
+      "total_solver_wall_incl_rejected_sec": 27377.293
+    }
+  },
+  "honest_gaps": [
+    "Case2 c8 solving; linear_hold live peak accuracy and coarse activation still unproven; severance not achieved; costs high.",
+    "Case3 local-patch level2 solve/acceptance pending; actual advance nominal0.0125 vs logged0.00625 old-bundle gap disclosed; long solve cost high.",
+    "No Case1/4; no gate weakening; no thesis replacement."
+  ],
+  "next_check_local": "2027-01-01T10:32:00+01:00",
+  "monitor_policy": "numbers-only every10min; verify 1432656 level2 solve/coverage/acceptance and 1432659 c8; harvest immediately on exit; PAD only exit/material milestone; continue",
+  "evidence_urls": {
+    "live_monitor_report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bef18fbb89cb096769a1559261daa0688780f5f6/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_1022/LIVE_MONITOR_1432656_1432659_20270101_1022.json",
+    "case2_history": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bef18fbb89cb096769a1559261daa0688780f5f6/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_1022/1432659_full_history.json",
+    "case2_cost": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bef18fbb89cb096769a1559261daa0688780f5f6/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_1022/1432659_cost_accounting.json",
+    "case3_prepare": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bef18fbb89cb096769a1559261daa0688780f5f6/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_1022/c3_att3_prepare.json",
+    "case3_feed": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/bef18fbb89cb096769a1559261daa0688780f5f6/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_1022/c3_att3_feed.json"
+  },
+  "all_links_checked_http_200": true,
+  "model_used": {
+    "coordinator": "DeepSeek coordinator current Command Code session: decisions/gates/verification/monitoring/commit/handoff",
+    "subagents": [
+      "stealth/crux-alpha:free live audit",
+      "stealth/glyph-cluster:free stepping-cost audit",
+      "reflection/beam-contributor:free state audit"
+    ],
+    "note": "Actual models used in this session"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "1432659 c7 accepted u2.00696514 RF2.46721072=85.3744% peak elems13530 healing0 snaps0 solver825.317s; c8 adv0.0003 match; 1432656 level2 prepared18641 covered3/3 feedinc162 outside0 acceptance pending.",
+    "expected_numerical_result": "Monitor both every10min; verify level2 retry and c8; harvest immediately on exit.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Confirm c7 accepted85.3744% peak and Case3 level2 feedinc162 outside0; continue monitoring without intervention; next check10:32."
+  }
+}
