@@ -1,0 +1,247 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-V42-SUBMIT-1432649-1432640-STATUS-20270101-092]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-V42-SUBMIT-1432649-1432640-STATUS-20270101-092",
+  "task_id": "AUTODRV_V42_SUBMIT_1432649_1432640_STATUS_20270101_092",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "V4.2 NARROW WEDGE + BUDGET NARROWING implemented/tested/offline-validated; REAL Abaqus Python recorded-ODB producer observation inc93; submitted Case2 continuation 1432649 from 1432641 c4 mixed V4.1/V4.2 lineage; Case3 V4.2 package prepared; 1432640 still c1 retry",
+  "timestamp_local": "2027-01-01T07:23:00+01:00",
+  "commit_sha": "697144c9e6a51295abbd591646c535eda336df23",
+  "branch": "exp/autonomous-driver-v1",
+  "main_implementation_commit": "9645fca3eca31b895e17932730e7d96c657f3ad1",
+  "hnd091_context": "validated APPROVE/CONTINUE for 1432641 harvest and 1432640 status; 1432641 complete peak 0.54724945 (+0.4651%) but unsevered C5 budget blow-up; required V4.2 narrow wedge, budget narrowing, producer ODB proof, validation, one Case2 continuation from c4, Case3 package prepared, 1432640 monitoring.",
+  "v42_implementation": {
+    "wedge": {
+      "axis": "tip -> obstacle center -> nearest far-side boundary/next obstacle (including next-hole ray intersection)",
+      "core": "h<=l0/2 only inside 30deg half-angle wedge",
+      "graded_ring1": "h<=l0 outside core wedge inside 60deg half-angle",
+      "graded_ring2": "h<=2l0 outside ring1 inside 72.5deg deepest/75deg initial half-angle",
+      "far_side_cosine_min": "0 removed from V4.2 sector/config; no half-disc core",
+      "annulus": "retained/never downgraded",
+      "strict_audit": "d>=0.30 incident audit unchanged"
+    },
+    "budget_narrowing": {
+      "levels": [
+        {
+          "level": 0,
+          "core": 30.0,
+          "ring1": 60.0,
+          "ring2": 75.0,
+          "width_scale": 1.0
+        },
+        {
+          "level": 1,
+          "core": 20.0,
+          "ring1": 50.0,
+          "ring2": 75.0,
+          "width_scale": 0.5
+        },
+        {
+          "level": 2,
+          "core": 10.0,
+          "ring1": 40.0,
+          "ring2": 75.0,
+          "width_scale": 0.25
+        },
+        {
+          "level": 3,
+          "core": 5.0,
+          "ring1": 35.0,
+          "ring2": 75.0,
+          "width_scale": 0.1
+        },
+        {
+          "level": 4,
+          "core": 2.5,
+          "ring1": 32.5,
+          "ring2": 75.0,
+          "width_scale": 0.05
+        },
+        {
+          "level": 5,
+          "core": 1.0,
+          "ring1": 30.0,
+          "ring2": 72.5,
+          "width_scale": 0.025
+        },
+        {
+          "level": 6,
+          "core": 0.5,
+          "ring1": 15.0,
+          "ring2": 72.5,
+          "width_scale": 0.0125
+        }
+      ],
+      "records_every_attempt": true,
+      "core_and_strict_unchanged": true,
+      "terminal_rule": "stop at <=target; terminal ELEMENT_BUDGET_EXCEEDED only after all levels exhausted"
+    },
+    "producer": {
+      "repository_hotfix": "_lookup_repository_item uses Repository keys/indexing; fake Repository without .get regression; Python2.7 syntax",
+      "real_abaqus_python": "2.7.15",
+      "recorded_odb_test": {
+        "odb": "1432641 cycle04_att02_h0 AUTOC2_CYCLE04_ATT02_H0.odb",
+        "run_rc": 0,
+        "feed_written": true,
+        "observations_count": 1,
+        "step": "Step-2-Advance",
+        "increment": 93,
+        "damaged_elems": 683,
+        "damage_outside_refined_new_nodes": 0,
+        "coarse_h_incident_elems": 0,
+        "probe_error": null
+      }
+    },
+    "complete_peak": "separate raw complete vs endpoint peak retained; 1432649 checkpoint preserves 0.54724945 complete and 0.54169385 endpoint"
+  },
+  "offline_validation": {
+    "tests": "44 passed; includes l0 trigger, INC limit, snap 12/12, complete peak, wedge coverage, budget narrowing helper, next-obstacle axis, Repository producer, recorded abort",
+    "static": "pyflakes undefined_name_errors=0; compileall clean",
+    "v3_cycle6_jump_coverage": {
+      "att1": "3/3 covered (ring2)",
+      "att2": "56/56 covered (ring2)",
+      "all_7_narrowing_levels_covered": true
+    },
+    "case2_cycle5_replay": {
+      "source": "1432641 V4.1 cycle5 50464->49928 fail baseline",
+      "attempts_levels_0_to_5_elems": [
+        26430,
+        22808,
+        17669,
+        15548,
+        14043,
+        13389
+      ],
+      "chosen_level": 5,
+      "chosen_elems": 13389,
+      "target_max": 14000,
+      "review_max": 16000,
+      "within_target_true": true,
+      "never_solved_above_cap": true,
+      "note": "levels0-3 above review cap were preprocessing attempts only and recorded; solver proceeds only at selected 13389 <=14000"
+    },
+    "case3_central_hole_estimate": {
+      "synthetic_only": true,
+      "step0_elems": 18453,
+      "level0_elems": 109572,
+      "level5_elems": 45700,
+      "level6_elems": 38483,
+      "target_max": 40000,
+      "review_max": 50000,
+      "within_target_40000": true,
+      "within_review_50000": true,
+      "note": "only levels0,5,6 receiver-built offline; live budget loop records every attempted level"
+    },
+    "step0": "config projection identical per case to V4.1/base; Case2 expected6371 sha2A311483...349D1; Case3 18453; no new Step0 regenerated offline"
+  },
+  "submission_case2": {
+    "job_id": "1432649.mmaster02",
+    "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_2_GENERALISED_CONT_C4",
+    "contract_id": "AUTODRV_V1_CASE2_PREDICTIVE_V4_2_GENERALISED_CONT_C4",
+    "config_sha256": "BBFA3F41D82AF9A37F52D738F3DB02DB1C4A7D3B88894E6C6A5BCD3BE1076303",
+    "manifest_sha256": "3BE32335811CD99B332D468E9E653BF7D931D0EAF7D985EC2B39B439AB0BF6D7",
+    "bundle_sha256": "549879F5AAD60950AAD72A441EB41F051D8F909E84CC8FF30DAAB366B46FFD8A",
+    "pbs_sha256": "002C02F729607F416F919FF10A9F12301895B9A6072C89ACA79778284202A09D",
+    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq",
+    "resume_from_accepted_cycle": 4,
+    "source_job": "1432641",
+    "source_accepted_attempt": "cycle04_att02_h0",
+    "mixed_lineage": "V4.1 checkpoint lineage + V4.2 continuation; disclosed",
+    "verifyonly": "TECHNICAL_PREFLIGHT_PASS datachecks PASS_BOTH active_jobs1; VERIFY_ONLY no state change (R2 report)",
+    "startup_lineage_verified": {
+      "pbs": "R",
+      "accepted_cycles": 4,
+      "current_cycle": 5,
+      "resume_epoch": 1,
+      "pre_resume_backup": "pre_resume_backups/cycle04_20270101T061825Z",
+      "kept_history_rows": 7,
+      "removed_history_rows": 1,
+      "removed": "V4.1 failed cycle05_att01_h0 49928 elems",
+      "complete_peak_rf2_kN": 0.54724945,
+      "endpoint_peak_rf2_kN": 0.54169385,
+      "active_attempt": "cycle05_att01_h0_r1",
+      "target_u2_mm": 0.0063651429,
+      "advance_mm": 0.0003,
+      "phase": "fine",
+      "wedge_in_predictive_context": "core30/ring1 60/ring2 75 enabled; cosine_min0 removed"
+    },
+    "live_state": "R, wall 00:03:18 at 07:22 local; cycle5 preprocessing active (attempt dir created, no early_abort feed yet at last check)"
+  },
+  "case3_prepared_ready": {
+    "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_CONT_C1",
+    "contract_id": "AUTODRV_V1_CASE3_SINGLEJOB_EXACT_BINDING_V2D030_REDUCED_FRESH_V4_2_CONT_C1",
+    "config_sha256": "B58051297EC3059BDD29167AA0AB5E2BC2796E6B6D9D0D2DD7334A67B0B9C786",
+    "manifest_sha256": "9D695756F921997164232F4B66E57289F61867188242AD77003A1B7B9A7E5EDE",
+    "bundle_sha256": "D54F26451583C1B99765E0EA13098683988C94531746DACBA5C4008B06105BC2",
+    "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_v2d030_reduced_fresh_v4_1_generalised_r1_lq64_entryq",
+    "resume_from_accepted_cycle": 1,
+    "source_job": "1432640",
+    "status": "prepared locally only; NOT uploaded/submitted; must not disturb running 1432640; requires actual accepted cycle1 checkpoint before use"
+  },
+  "live_1432640": {
+    "pbs": "R wall05:58:14 at last check",
+    "checkpoint": "accepted_cycles0 current_cycle1 attempt_index2 halving_level1 statusRUNNING",
+    "active_attempt": "cycle01_att02_h1 active since 05:19:36Z; h0 rejected ODB_EXTRACTION_FAILED rc-9 / COVERAGE_GUARD_METRICS_MISSING",
+    "cycle2": "NOT started; cycle1 not yet accepted",
+    "early_abort_feed": "pre-hotfix producer present but Repository.get probe error; not credited"
+  },
+  "early_abort_live_status": {
+    "1432649_feed": "pending/not yet created at last check (preprocessing active); do not credit until live observations validate",
+    "recorded_odb_proof": "verified real Abaqus Python observation inc93 step2 damaged683 no probe error",
+    "1432640_feed": "present broken Repository.get; not credited"
+  },
+  "evidence_urls": {
+    "offline_validation": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697144c9e6a51295abbd591646c535eda336df23/results/validation/adaptive_increment_controller_v1/GENERALISED_V4_2_OFFLINE_20270101/GENERALISED_V4_2_OFFLINE_VALIDATION_20270101.json",
+    "package_build": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697144c9e6a51295abbd591646c535eda336df23/results/validation/adaptive_increment_controller_v1/GENERALISED_V4_2_PACKAGE_BUILD_20270101.json",
+    "template": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697144c9e6a51295abbd591646c535eda336df23/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/GENERALISED_V4_2_FRAMEWORK_TEMPLATE_20270101.json",
+    "case2_config": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697144c9e6a51295abbd591646c535eda336df23/results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_2_generalised_cont_c4.json",
+    "case2_manifest": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697144c9e6a51295abbd591646c535eda336df23/models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v4_2_generalised_cont_c4_lq64_entryq/M1_PK_AUTODRV_C2_PREDICTIVE_V4_2_GENERALISED_CONT_C4_MANIFEST.json",
+    "case3_manifest": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697144c9e6a51295abbd591646c535eda336df23/models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case3_singlejob_v2d030_reduced_fresh_v4_2_cont_c1_lq64_entryq/M1_PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_CONT_C1_MANIFEST.json",
+    "submission_receipt": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697144c9e6a51295abbd591646c535eda336df23/results/validation/adaptive_increment_controller_v1/V42_CASE2_CONT_C4_SUBMISSION_RECEIPT_20270101.json",
+    "test": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/697144c9e6a51295abbd591646c535eda336df23/results/validation/adaptive_increment_controller_v1/tests/test_generalised_v4_2_wedge_budget_20270101.py"
+  },
+  "all_links_checked_http_200": true,
+  "known_gaps": [
+    "1432649 first live V4.2 feed observations not yet observed at publication; early abort not credited live.",
+    "1432640 still cycle1 retry; cycle2 start not yet confirmed.",
+    "Case3 estimate synthetic offline; only levels0,5,6 built; live budget levels will be recorded.",
+    "Case2 levels0-3 preprocessing attempts >review cap were recorded/narrowed before selection, never solved.",
+    "Pre-existing legacy case config differences remain disclosed beyond core V4.2 template.",
+    "Core DRIVER_VERSION metadata reports 2.3.0 while config/package label V4.2/2.3.2; metadata-only mismatch."
+  ],
+  "model_used": {
+    "coordinator": "DeepSeek coordinator (current Command Code session): decisions, gates, verification, submission, commit/push, handoff",
+    "subagents": [
+      "stealth/crux-alpha:free (live jobs/checkpoint/feed audit)",
+      "stealth/glyph-cluster:free (V4.2 wedge/budget code map)",
+      "reflection/beam-contributor:free (HND-091 and checkpoint asset audit)"
+    ],
+    "note": "Exact models actually used as free read-only subagents in this round; no other models used."
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "1432649 V4.2 continuation running cycle5 preprocessing with inherited c4 checkpoint (complete peak 0.54724945, endpoint 0.54169385); live wedge/budget selection and feed observations pending. 1432640 V4.1 still cycle1 retry accepted0; cycle2 not started. Recorded ODB producer observation inc93 verified but live early abort not credited.",
+    "expected_numerical_result": "1432649 selects wedge budget level <=14000, solves/accepts cycle5 with wedge active, and preserves history/cost lineage; 1432640 monitored undisturbed until c1 acceptance/c2 start or exit; early-abort live observations credited only if valid.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Confirm V4.2 wedge/budget implementation, 44/44 tests, offline replay (C2 c5 level5 13389 <=14000; C3 synthetic level6 38483 <=40k/50k), real Abaqus Python recorded-ODB producer observation inc93, VerifyOnly R2 PASS_BOTH and exactly one Case2 continuation 1432649 from accepted c4 mixed V4.1/V4.2 lineage; confirm Case3 package prepared only (not submitted) and continue monitoring 1432640 through c1 acceptance/c2 start; early abort not credited live yet."
+  },
+  "monitor": {
+    "jobs": [
+      "1432640.mmaster02",
+      "1432649.mmaster02"
+    ],
+    "interval_min": 10,
+    "cron_id": "de660536",
+    "next_check_local": "2027-01-01T07:27:00+01:00",
+    "actions": "numbers-only monitoring; verify 1432649 budget level/feed; confirm 1432640 c1 acceptance/c2 start; harvest immediately on exit"
+  },
+  "monitoring_continuation": "Continue 10-minute numbers-only monitoring of 1432640 and 1432649; harvest immediately on exit; do not stop after publishing."
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "V42_1432649_LIVE_START_VALIDATION_20270101_V1",
+  "date": "2027-01-01",
+  "job_id": "1432649.mmaster02",
+  "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_2_GENERALISED_CONT_C4",
+  "pbs_state_at_validation": "R",
+  "lineage": {
+    "resume_from_accepted_cycle": 4,
+    "source_job": "1432641",
+    "source_accepted_attempt": "cycle04_att02_h0",
+    "resume_epoch": 1,
+    "pre_resume_backup": "pre_resume_backups/cycle04_20270101T061825Z",
+    "kept_history_rows": 7,
+    "removed_history_rows": 1,
+    "complete_peak_rf2_kN": 0.54724945,
+    "endpoint_peak_rf2_kN": 0.54169385,
+    "active_attempt": "cycle05_att01_h0_r1",
+    "target_u2_mm": 0.0063651429,
+    "advance_mm": 0.0003,
+    "stepping_phase": "fine"
+  },
+  "live_budget_selection": {
+    "status": "within_target",
+    "selected_narrowing_level": 5,
+    "selected_elems": 13413,
+    "target_max": 14000,
+    "review_max": 16000,
+    "target_exceeded": false,
+    "review_cap_exceeded": false,
+    "attempts": [
+      {"narrowing_level": 0, "core_half_angle_deg": 30.0, "ring1_half_angle_deg": 60.0, "ring2_half_angle_deg": 75.0, "width_scale": 1.0, "elems": 26893},
+      {"narrowing_level": 1, "core_half_angle_deg": 20.0, "ring1_half_angle_deg": 50.0, "ring2_half_angle_deg": 75.0, "width_scale": 0.5, "elems": 22958},
+      {"narrowing_level": 2, "core_half_angle_deg": 10.0, "ring1_half_angle_deg": 40.0, "ring2_half_angle_deg": 75.0, "width_scale": 0.25, "elems": 17715},
+      {"narrowing_level": 3, "core_half_angle_deg": 5.0, "ring1_half_angle_deg": 35.0, "ring2_half_angle_deg": 75.0, "width_scale": 0.1, "elems": 15546},
+      {"narrowing_level": 4, "core_half_angle_deg": 2.5, "ring1_half_angle_deg": 32.5, "ring2_half_angle_deg": 75.0, "width_scale": 0.05, "elems": 14067},
+      {"narrowing_level": 5, "core_half_angle_deg": 1.0, "ring1_half_angle_deg": 30.0, "ring2_half_angle_deg": 72.5, "width_scale": 0.05, "elems": 13413}
+    ],
+    "note": "Live prepare_meta records every narrowing attempt; levels0-3 above review cap were never solved; selected level5 13413 within target/review."
+  },
+  "live_early_abort_feed": {
+    "path": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq/attempts/cycle05_att01_h0_r1/early_abort_live_metrics.json",
+    "present": true,
+    "updating": true,
+    "observations_count": 3,
+    "observations": [
+      {"step": "Step-1-Hold", "increment": 0, "damaged_elems": 0, "damage_outside_refined_new_nodes": 0},
+      {"step": "Step-1-Hold", "increment": 1, "damaged_elems": 683, "damage_outside_refined_new_nodes": 0},
+      {"step": "Step-1-Hold", "increment": 2, "damaged_elems": 683, "damage_outside_refined_new_nodes": 0}
+    ],
+    "probe_error": null,
+    "credit_status": "producer operational and live observations validated; no early-abort event triggered yet"
+  },
+  "live_1432640": {
+    "pbs_state": "R",
+    "accepted_cycles": 0,
+    "current_cycle": 1,
+    "attempt_index": 2,
+    "halving_level": 1,
+    "active_attempt": "cycle01_att02_h1",
+    "cycle1_accepted": false,
+    "cycle2_started": false,
+    "note": "First attempt h0 failed ODB extraction rc-9/COVERAGE_GUARD_METRICS_MISSING; cycle1 retry still running at last check."
+  },
+  "hnd092_review": {
+    "decision": "APPROVE",
+    "action": "CONTINUE",
+    "reviewer_next_instruction_conflict": "HND092 next_instruction says cancel 1432640 under owner decision, but current direct owner instruction says do not disturb 1432640 while running and monitor cycle1 acceptance/cycle2 start. Not executed; awaiting direct owner confirmation. No qdel performed."
+  }
+}
