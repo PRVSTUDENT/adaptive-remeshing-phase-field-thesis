@@ -1,0 +1,147 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432659-HARVEST-1432656-STATUS-20270101-102]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432659-HARVEST-1432656-STATUS-20270101-102",
+  "task_id": "AUTODRV_1432659_HARVEST_1432656_STATUS_20270101_102",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "HARVEST 1432659 Case2 V4.2 (Exit 0 FAILED_PREPROCESSING c9_a2 70,289->21,592 el > 16k cap; hole arrived c5, far-side re-nucleation seen c9_a1, sector flip backward to x=0!) + 1432656 Case3 V4.2 live status (R 02:47, c2_a4 inc 236, clean feed)",
+  "timestamp_local": "2027-01-01T11:26:00+01:00",
+  "commit_sha": "a87bc046fbbc09d5d3c405b090c89f63d091a87c",
+  "branch": "exp/autonomous-driver-v1",
+  "harvest_1432659_case2_v4_2": {
+    "pbs": {
+      "job_id": "1432659.mmaster02",
+      "job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_2_STEPFIX_CONT_C4",
+      "state": "F",
+      "exit_status": 0,
+      "walltime": "02:38:12",
+      "cput": "02:44:24",
+      "mem": "11628444kb",
+      "vmem": "3944904kb",
+      "exec_host": "mnode005/0",
+      "obittime": "Fri Jan 1 11:16:28 2027",
+      "checkpoint_saved_at_utc": "2027-01-01T10:16:20Z"
+    },
+    "severance_and_termination": {
+      "severance_achieved": false,
+      "driver_status": "FAILED_PREPROCESSING",
+      "termination_reason": "PREPROCESSING_FAILED_PRESERVE_FOR_REVIEW:PREPROCESSING_FAILED:RuntimeError:ELEMENT_BUDGET_EXCEEDED_REVIEW_REQUIRED: final_elems=21592 > review_max=16000; target_max=14000; solver not run",
+      "root_cause": "When cycle09_att01_h0_r2 detected far-side re-nucleation on the right rim of the hole (0.7578, 0.6448), primary tip hopped to the right rim, causing build_hole_secondary_protection_sectors to flip hole_sector_0 backward through the hole center (0.65, 0.65) along [-0.9988, +0.0482] to the LEFT edge x=0.0 (radius 0.650756 mm)! Also ring2_half_angle_deg barely narrowed (75.0 -> 72.5 deg) across levels 0..6, leaving elems 70,289 -> 52,105 -> 38,806 -> 34,835 -> 31,149 -> 27,321 -> 21,592 (> review_max=16,000); solver skipped."
+    },
+    "narrowing_trace_c9_a2": [
+      {"level": 0, "core_deg": 30.0, "ring1_deg": 60.0, "ring2_deg": 75.0, "width_scale": 1.0, "elems": 70289},
+      {"level": 1, "core_deg": 20.0, "ring1_deg": 50.0, "ring2_deg": 75.0, "width_scale": 0.5, "elems": 52105},
+      {"level": 2, "core_deg": 10.0, "ring1_deg": 40.0, "ring2_deg": 75.0, "width_scale": 0.25, "elems": 38806},
+      {"level": 3, "core_deg": 5.0, "ring1_deg": 35.0, "ring2_deg": 75.0, "width_scale": 0.1, "elems": 34835},
+      {"level": 4, "core_deg": 2.5, "ring1_deg": 32.5, "ring2_deg": 75.0, "width_scale": 0.05, "elems": 31149},
+      {"level": 5, "core_deg": 1.0, "ring1_deg": 30.0, "ring2_deg": 72.5, "width_scale": 0.025, "elems": 27321},
+      {"level": 6, "core_deg": 0.5, "ring1_deg": 15.0, "ring2_deg": 72.5, "width_scale": 0.0125, "elems": 21592}
+    ],
+    "peaks_and_terminal": {
+      "fixed_ref_1431472_kN": 0.54471624,
+      "complete_accepted_peak_kN": 0.54724945,
+      "complete_peak_location": "cycle02_att01_h0 step 2 inc 46 u2=0.0051644 mm",
+      "complete_peak_vs_fixed_pct": 0.4651,
+      "endpoint_retained_peak_kN": 0.54169385,
+      "endpoint_peak_vs_fixed_pct": -0.5549,
+      "final_accepted_attempt": "cycle08_att01_h0_r2",
+      "final_u2_mm": 0.00726514,
+      "final_rf2_kN": 0.48255676,
+      "terminal_pct_of_complete_peak": 88.1786,
+      "terminal_pct_of_retained_peak": 89.0829,
+      "terminal_pct_of_fixed_ref": 88.5886
+    },
+    "healing_snaps_crack_path_elements": {
+      "accepted_cycles": 8,
+      "d_healing_count_all_15": 0,
+      "h_healing_count_all_15": 0,
+      "snaps": "0 (0.00%); cutbacks 0",
+      "final_accepted_c8_elems": "13,621 (10,635 Q4 / 2,986 T3, 12,454 nodes) <= 14,000 target",
+      "tip_c8_xy_mm": [0.61056442974, 0.55810421515],
+      "hole_arrival": true,
+      "far_side_renucleation_observed_c9_a1": true,
+      "hole_untouched": true,
+      "right_edge_exit": false,
+      "note_on_c8_wedge_mesh": "Visual QA of c8 mesh shows hole_sector_0 fired upward toward y=1.0 ([0.394, 0.919]) while far-side re-nucleation occurred on the right rim (0.758, 0.645)."
+    },
+    "cost": {
+      "active_15_rows_drv_sec": 14218.75178,
+      "active_15_rows_sol_sec": 10419.451,
+      "active_15_rej_sol_sec": 3576.486,
+      "active_15_rej_count": 6,
+      "excluded_prior_1432641_c5_drv_sol": [692.618008, 0.0],
+      "excluded_prior_1432649_c5r1_drv_sol": [965.78, 637.191],
+      "full_lineage_drv_sec": 15877.149788,
+      "full_lineage_drv_h": 4.4103,
+      "full_lineage_sol_sec": 11056.642,
+      "full_lineage_sol_h": 3.0713,
+      "full_lineage_rej_sol_share_pct": 38.11,
+      "full_lineage_rej_drv_share_pct": 45.47,
+      "early_abort_feed": "WORKING (err=None, c8 inc78 damaged_elems=1,018, outside=0, coarse_inc=0, ahead=0)"
+    }
+  },
+  "status_1432656_case3_v4_2": {
+    "pbs_state": "R",
+    "elapsed": "02:47:27",
+    "cput_mem": "02:55:22 / 41.36 GB",
+    "accepted_cycle": 1,
+    "active_attempt": "cycle02_att04_h0_r1 (patch_level=3, 7/7 centers, wedge=0, h=0, resume_epoch=1)",
+    "u2_target": "0.04912887 -> 0.061628874",
+    "rf2_kN": 3.8581535,
+    "rf2_pct_complete_peak": 99.9995,
+    "peaks_kN": [3.8581715, 3.8581535],
+    "elems_budget": "acc 18,453, live 18,960 (9,619 Q4 / 9,341 T3) vs 40k/50k",
+    "advance": "actual 0.0125 vs logged 0.00625 (fine, mismatch)",
+    "healing_snaps": "0/0 healing, 0 snaps",
+    "rejected_cost": "4 rej (69.28% sol / 67.40% drv); active 33,578.07 s (9.33 h) drv / 29,991.91 s (8.33 h) sol (~33,831.15 s drv incl 1432640 qdel partial c2)",
+    "feed": "WORKING (err=None): Step-2 inc236, damaged_elems=348, outside=0, coarse_inc=0, ahead=0; sta inc236 t=0.189"
+  },
+  "evidence_manifest": {
+    "commit_sha": "a87bc046fbbc09d5d3c405b090c89f63d091a87c",
+    "overlay_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_RF_u_VS_FIXED_OVERLAY_20270101.png",
+      "sha256": "D09374F76D0839939029031D462F2A24C41CCCCF8DC7D22529114360595AAD37",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a87bc046fbbc09d5d3c405b090c89f63d091a87c/results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_RF_u_VS_FIXED_OVERLAY_20270101.png"
+    },
+    "raw_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_RF_u_VS_FIXED_FROM_ZERO_20270101.csv",
+      "sha256": "B068944D2248070748DC6325A4487D87412B1E0E20A15B6FD624BC42700BC52E",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a87bc046fbbc09d5d3c405b090c89f63d091a87c/results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_RF_u_VS_FIXED_FROM_ZERO_20270101.csv"
+    },
+    "mesh_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_CYCLE08_ATT01_ACCEPTED_mesh_only.png",
+      "sha256": "B325DFC4E8F46FA964AFBDB07FA93484DA4E15CD980FFECFB0B4AB9FF2C38233",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a87bc046fbbc09d5d3c405b090c89f63d091a87c/results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_CYCLE08_ATT01_ACCEPTED_mesh_only.png"
+    },
+    "damage_only_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_CYCLE08_ATT01_ACCEPTED_damage_only.png",
+      "sha256": "3341AA706175722EFF5A9CF58BA847477318758D4725E73EE169025F4DFF3FB7",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a87bc046fbbc09d5d3c405b090c89f63d091a87c/results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/C2_GENV4_2_1432659_FINAL_CYCLE08_ATT01_ACCEPTED_damage_only.png"
+    },
+    "harvest_report_json": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/HARVEST_1432659_REPORT_20270101.json",
+      "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/a87bc046fbbc09d5d3c405b090c89f63d091a87c/results/validation/adaptive_increment_controller_v1/harvest_1432659_final_20270101/HARVEST_1432659_REPORT_20270101.json"
+    },
+    "all_links_http_200": true
+  },
+  "model_used": {
+    "coordinator": "Gemini Helium (High)",
+    "subagents": ["flash (Job Lineage Lookup, read-only)"]
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "1432659 stopped unsevered at c9_a2 preprocessing (21,592 > 16k cap) because right-rim re-nucleation flipped hole_sector_0 backward to x=0 (r=0.6508 mm) and ring2_half_angle_deg barely narrowed (75->72.5 deg). Same flip risk exists in 1432656 when crossing holes.",
+    "expected_numerical_result": "Deactivate/cap hole_sector_0 once far-side re-nucleation exists (or forbid backward ray into already-cracked wake) and narrow ring2_half_angle_deg steeply; continue Case2 from accepted c8_a1_h0_r2 (13,621 el, 0.48256 kN) toward severance while monitoring 1432656 undisturbed.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. 1) Confirm 1432659 harvest (FAILED_PREPROCESSING c9_a2, NOT severed; c8 reloading matches fixed curve; +0.4651% complete peak; working early-abort feed). 2) Direct V4.3 fix for hole_sector_0 backward flip after far-side re-nucleation (disable sector once hole has already been breached/re-nucleated or drop already-cracked wake direction, AND narrow ring2_half_angle_deg properly, e.g. 75->45->30->15->5) and authorize single Case2 V4.3 continuation from c8_a1_h0_r2. 3) Confirm keeping 1432656 running undisturbed (next check 2027-01-01T11:36:00+01:00)."
+  },
+  "next_check_local": "2027-01-01T11:36:00+01:00"
+}

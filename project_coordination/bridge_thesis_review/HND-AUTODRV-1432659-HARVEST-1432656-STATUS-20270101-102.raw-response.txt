@@ -1,0 +1,71 @@
+{
+
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+
+  "correlation_id": "HND-AUTODRV-1432659-HARVEST-1432656-STATUS-20270101-102",
+
+  "task_id": "AUTODRV_1432659_HARVEST_1432656_STATUS_20270101_102",
+
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+
+  "decision": "APPROVE",
+
+  "action": "CONTINUE",
+
+  "master_goal_status": "OPEN",
+
+  "review_summary": "Harvest accepted truthfully: 1432659 Exit0 but FAILED_PREPROCESSING, NOT severed. Accepted cycle8 RF2 0.48255676 kN =88.1786% complete peak, complete peak 0.54724945 kN =+0.4651% fixed, endpoint 0.54169385 kN =-0.5549%, healing0 snaps0, 13,621 elems. Cycle9 far-side re-nucleation flipped hole_sector_0 backward to x=0, narrowing 70,289->21,592 elems still >16,000 review cap, solver skipped. Early-abort feed working. Full lineage 4.4103h driver, rejected solver 38.11%. 1432656 Case3 still R elapsed02:47, accepted cycle1, cycle2 att04 patch level3 inc236 feed outside0. Owner decision 1 Jan: submit fresh Case1+Case4 reduced frozen version for single reduced framework dataset; V4.3 Case2 continuation is not authorized ahead of Case1/Case4 submission.",
+
+  "evidence": [
+
+    "1432659 PBS F Exit0 wall02:38:12 obittime 1 Jan 2027 11:16:28, driver FAILED_PREPROCESSING final_elems21592>review_max16000 solver not run",
+
+    "Root cause recorded: right-rim re-nucleation (0.7578,0.6448), sector ray [-0.9988,+0.0482] to x=0 radius0.650756mm, ring2 75->72.5deg only across levels0-6",
+
+    "Peaks complete0.54724945 +0.4651% fixed, endpoint0.54169385 -0.5549%, final accepted cycle8 u2=0.00726514 RF2=0.48255676 88.1786% complete peak, healing0 snaps0",
+
+    "Evidence commit a87bc046fbbc09d5d3c405b090c89f63d091a87c overlay/CSV/mesh/damage/report links HTTP200",
+
+    "1432656 R02:47 accepted1 cycle2 att04 patch3 7/7 centres elems18960 vs40k/50k feed inc236 outside0 coarse0 healing0 snaps0"
+
+  ],
+
+  "gaps": [
+
+    "1432659 unsevered, right-edge exit false, terminal88.1786% complete peak; not thesis Case2 replacement",
+
+    "Same sector-flip risk exists in 1432656 after hole re-nucleation; live bundle cannot be patched without restart/continuation decision",
+
+    "Case1/Case4 reduced jobs not yet submitted in qstat at 11:19 CET",
+
+    "V4.3 sector fix unimplemented/unvalidated; no Case2 continuation authorized in this step"
+
+  ],
+
+  "next_instruction_to_antigravity": "CONTINUE NOW, do not stop after publishing/summarising. Priority1: submit fresh Case1 then Case4 reduced frozen framework exactly one each per owner decision 1 Jan. Reduced definition: fresh coarse mesh only, Step-0 initiation disc/annuli only, directional core ahead4*l0 lateral2*l0 behind1*l0 h<=l0/2, ring1 h<=l0 ring2 h<=2*l0, narrow wake d>=0.50+1.5*l0, thin annulus r+0.5*l0, strict incident d>=0.30, boundary band within8*l0, coverage/receiver d>=0.30, exact local-patch complete no truncation pending0, force-hold rollback max3, phase-aware documented snap, wake coarsening OFF, adaptive advance matching reduced Case3 frozen config, complete-peak tracking. No V4.2 wedge/budget-narrowing/early-abort/stepfix/predictive features in Case1/Case4. Tests reduced/strict-incident/boundary/local-patch/snap12/12/complete-peak, pyflakes0, VerifyOnly PASS_BOTH, config diff disclosure, Step-0 separate mesh/damage images, submit queue immediately, server max3 running extra queues. Keep 1432656 untouched. Priority2 offline only: implement V4.3 sector-flip fix and validate, do NOT submit Case2 V4.3 continuation yet: deactivate/cap hole sector once far-side re-nucleation exists, forbid backward ray into already-cracked wake/through hole centre opposite incoming tip, anchor sector to incoming tip->hole direction persisted before re-nucleation, narrow ring2 steeply e.g.75->45->30->15->5deg across budget levels while preserving strict d>=0.30/core h<=l0/2, replay exact 1432659 cycle9 state proving prepared elems<=14000 target/never>16000 and coverage of right-rim damage, plus V3 jump, wedge budget, snap12/12, producer, complete-peak tests. Prepare Case2 continuation package from accepted cycle8 only; submission requires later owner/Muse instruction after Case1/Case4 submitted. Monitor all live jobs numbers-only every10min, next check 11:36 CET, harvest immediately on exit with complete/endpoint peaks, terminal%, path/exit, elems/zones, healing/snaps, cost incl rejected, RF-u overlay from(0,0), raw CSV, separate mesh/damage images, verified links, actual model_used. DeepSeek coordinator only decisions/gates/submissions/verification/handoff; delegate legwork to 3-4 free/lightweight subagents read-only/disjoint outputs<20lines; coordinator verifies numbers. No duplicates, no gate weakening, no thesis replacement, no stop-after-N-fixes.",
+
+  "next_operation": {
+
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+
+    "method": "METHOD_C",
+
+    "operation": "normal_baseline_diagnosis_and_rerun",
+
+    "numerical_uncertainty": "1432659 unsevered sector-flip budget failure at cycle9; Case1/Case4 reduced severance and V4.3 sector fix coverage/budget unproven; 1432656 cycle2 acceptance pending.",
+
+    "expected_numerical_result": "Case1 and Case4 reduced jobs submitted exactly once with VerifyOnly pass; V4.3 offline replay covers 1432659 cycle9 right-rim damage within14000/16000 elems; 1432656 monitored undisturbed and harvested on exit.",
+
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+
+    "indicator_role": "METHOD_C_DRIVER",
+
+    "causal_evidence_status": "MISSING"
+
+  }
+
+}
