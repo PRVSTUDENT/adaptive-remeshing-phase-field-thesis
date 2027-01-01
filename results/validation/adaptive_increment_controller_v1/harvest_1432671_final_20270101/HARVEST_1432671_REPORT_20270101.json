@@ -1,0 +1,185 @@
+{
+  "schema": "HARVEST_1432671_REPORT_20270101_V1",
+  "job_id": "1432671.mmaster02",
+  "job_name": "PK_AUTODRV_C1_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_R1",
+  "pbs": {
+    "state": "F",
+    "exit_status": 0,
+    "walltime": "03:45:12",
+    "cput": "03:37:14",
+    "mem": "14074388kb",
+    "exec_host": "mnode005/0",
+    "obittime": "Fri Jan 1 16:51:57 2027"
+  },
+  "severance": {
+    "achieved": true,
+    "status": "COMPLETED_SEVERANCE",
+    "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+    "severance_threshold_kN": 0.038855185
+  },
+  "peaks_and_terminal": {
+    "fixed_ref_1430160_peak_kN": 0.79323279,
+    "fixed_ref_1430160_peak_u2_mm": 0.0062445714,
+    "fixed_ref_1430160_term_kN": 0.0019597322,
+    "complete_peak_kN": 0.7771037,
+    "complete_peak_location": {
+      "series": "current",
+      "cycle": 8,
+      "attempt_id": "cycle08_att01_h0",
+      "step": 2,
+      "increment": 11,
+      "u2_mm": 0.0060690843,
+      "rf2_kN": 0.7771037
+    },
+    "complete_peak_vs_fixed_pct": -2.0333,
+    "endpoint_peak_kN": 0.76680464,
+    "endpoint_peak_vs_fixed_pct": -3.3317,
+    "final_u2_mm": 0.0079125,
+    "final_rf2_kN": 0.0014054643,
+    "final_pct_of_complete_peak": 0.1809,
+    "tip_xy_mm": [
+      1.0,
+      0.5
+    ],
+    "right_edge_exit": true
+  },
+  "mesh_and_zones": {
+    "final_elems": 11297,
+    "q4": 6457,
+    "t3": 4840,
+    "nodes": 9035,
+    "zones_c22": {
+      "annulus": 0,
+      "core": 4505,
+      "local_patch": 0,
+      "outside_target_coarse": 3197,
+      "ring1": 2129,
+      "ring2": 1466,
+      "strict_core_incident": 0,
+      "total": 11297,
+      "transition": 3595,
+      "wake": 4160
+    },
+    "budget_target": 14000,
+    "budget_status": "PASS_TARGET"
+  },
+  "healing_and_snaps": {
+    "d_healing_sum": 0,
+    "h_healing_sum": 0,
+    "min_dd": -1.4901161193847656e-08,
+    "min_dh": 0.0,
+    "snaps": [
+      {
+        "cycle": 17,
+        "attempt_id": "cycle17_att05_h2",
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "elems": 8980,
+        "rf2_hold_end_jump_pct": -5.0062,
+        "sol_sec": 214.969074
+      },
+      {
+        "cycle": 18,
+        "attempt_id": "cycle18_att03_h1",
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "elems": 9441,
+        "rf2_hold_end_jump_pct": -5.7884,
+        "sol_sec": 268.430482
+      },
+      {
+        "cycle": 19,
+        "attempt_id": "cycle19_att03_h1",
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "elems": 9859,
+        "rf2_hold_end_jump_pct": -6.1045,
+        "sol_sec": 236.735893
+      },
+      {
+        "cycle": 20,
+        "attempt_id": "cycle20_att02_h0",
+        "status": "ACCEPTED_SNAP_EXCEPTION",
+        "elems": 10576,
+        "rf2_hold_end_jump_pct": -8.3672,
+        "sol_sec": 346.267611
+      },
+      {
+        "cycle": 21,
+        "attempt_id": "cycle21_att04_h0",
+        "status": "ACCEPTED_SNAP_EXCEPTION",
+        "elems": 11097,
+        "rf2_hold_end_jump_pct": -14.1208,
+        "sol_sec": 401.945311
+      },
+      {
+        "cycle": 22,
+        "attempt_id": "cycle22_att01_h0",
+        "status": "ACCEPTED_SNAP_EXCEPTION",
+        "elems": 11297,
+        "rf2_hold_end_jump_pct": -98.4565,
+        "sol_sec": 360.045363
+      }
+    ]
+  },
+  "cost": {
+    "total_driver_wall_sec": 13500.125497,
+    "total_driver_wall_h": 3.75,
+    "total_solver_wall_sec": 12284.839,
+    "total_solver_wall_h": 3.4125,
+    "strict_rejected_count": 21,
+    "strict_rejected_solver_sec": 5882.204,
+    "strict_rejected_solver_pct": 47.88,
+    "strict_rejected_driver_sec": 6481.132,
+    "strict_rejected_driver_pct": 48.01,
+    "cost_accounting_lumped_rejected_solver_sec": 7710.597,
+    "by_status": {
+      "ACCEPTED": {
+        "count": 17,
+        "sol_sec": 4574.242005,
+        "drv_sec": 4960.038323999998
+      },
+      "REJECTED_COVERAGE_GUARD": {
+        "count": 17,
+        "sol_sec": 4610.510973,
+        "drv_sec": 5065.800566000001
+      },
+      "REJECTED_GATE_BREACH": {
+        "count": 4,
+        "sol_sec": 1271.692763,
+        "drv_sec": 1415.331267
+      },
+      "ACCEPTED_DOCUMENTED_SNAP": {
+        "count": 3,
+        "sol_sec": 720.135449,
+        "drv_sec": 815.548652
+      },
+      "ACCEPTED_SNAP_EXCEPTION": {
+        "count": 3,
+        "sol_sec": 1108.258285,
+        "drv_sec": 1243.406688
+      }
+    },
+    "vs_report_stage14_1409953_17341s_pct": -22.15
+  },
+  "artifacts": {
+    "raw_csv": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_RF_u_VS_FIXED_FROM_ZERO_20270101.csv",
+      "sha256": "61DB6339712507C1EE720D60A8B3788BE500272F0CE97A46D00949A25D4E1A9B",
+      "rows": 1740
+    },
+    "overlay_png": {
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_RF_u_VS_FIXED_OVERLAY_20270101.png",
+      "sha256": "EDD252A8DFFF9215FBA803001BAA43575F705B01C287C490B506CF6D2CA6F403"
+    },
+    "mesh_only_png": {
+      "kind": "mesh_only",
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_CYCLE22_ATT01_ACCEPTED_mesh_only.png",
+      "sha256": "A4A6E1ACB21A30A2FD03BCCD4E84B0859E724E9DD7AE8219F4284C107EBD1D27",
+      "bytes": 189873
+    },
+    "damage_only_png": {
+      "kind": "damage_only",
+      "path": "results/validation/adaptive_increment_controller_v1/harvest_1432671_final_20270101/C1_REDUCED_FRESH_R1_1432671_FINAL_CYCLE22_ATT01_ACCEPTED_damage_only.png",
+      "sha256": "D8F9DA307E65EAE8481C74224AD4352E6A7E27AF55BE2EFA3038EC04ED3E99F0",
+      "bytes": 166439
+    }
+  }
+}
