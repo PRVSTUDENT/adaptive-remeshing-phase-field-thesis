@@ -1,0 +1,40 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432719-R5-60M-HARD-REVIEW-20270101-122]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432719-R5-60M-HARD-REVIEW-20270101-122",
+  "task_id": "AUTODRV_1432719_R5_60M_HARD_REVIEW_20270101_122",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "title": "R5 1432719 60M HARD REVIEW: accepted19 (c18+c19 full0.0003 each on 18,923 mesh; 0.0006 advance/~47min=0.00077 mm/h), rejected0/0%, trigger0, tiny-loop0, no preprocessing failures/no progress; driver134.03min high enlarged-mesh cost flagged; cycle20 Step2 inc50 primary d50 5.66l0/d30 5.34l0 + second hotspot (0.752,0.645) d30 9.57l0; continue no cancel; surrogate 1432720 22m donor Step1 inc670; Case4 accepted7",
+  "timestamp_local": "2027-01-01T22:06:30+01:00",
+  "commit_sha": "6b37417070558be48251bb4671feaeaeae8a1ac7",
+  "branch": "exp/autonomous-driver-v1",
+  "r5_1432719_60m_hard_review": {
+    "pbs": {"job_id": "1432719.mmaster02", "state": "R", "elapsed_at_22_05": "00:58:38", "memory": "7.39 GB"},
+    "accepted_cycles": 19, "safety_rejections": 0, "rejected_share_pct": 0.0, "trigger_stops": 0, "tiny_loop": false,
+    "new_cycles_and_rate": {
+      "cycle18": "ACCEPTED full advance 0.0003, u2=0.00635764, RF2=0.43349392, elems18923, solver1445.016s",
+      "cycle19": "ACCEPTED full advance 0.0003, u2=0.00665764, RF2=0.4504613=81.7049% peak, elems18923, solver1029.242s",
+      "advance_actual_total_new_cycles_mm": 0.0006,
+      "driver_time_approx_between_c17_and_c19_min": 46.9,
+      "advance_rate_mm_per_hour": 0.00077,
+      "assessment": "productive full advances, no tiny cycles or rejections, but enlarged 18,923-element mesh makes advance/hour expensive (cycle solver 17-24 min; driver total134 min for19 cycles). No cancel condition met at60m; continue close monitoring but flag enlarged-mesh cost/efficiency for supervisor."
+    },
+    "peaks": {"complete_peak_kN": 0.55132741, "endpoint_peak_kN": 0.54712721, "last_accepted_u2_mm": 0.00665764, "last_accepted_rf2_kN": 0.4504613, "last_accepted_pct_peak": 81.7049},
+    "elements": {"elems": 18923, "q4": 13105, "t3": 5818, "nodes": 16287, "disclosure": "exceeds target14,000/review16,000 reporting thresholds; no budget narrowing in V1.1"},
+    "healing_snaps": {"d_healing_count": 0, "h_healing_count": 0, "snaps": 0},
+    "current_cycle20": {"attempt_id": "cycle20_att01_h0_r3", "step": "Step-2-Advance", "increment": 50, "u2_mm": 0.00684514, "rf2_kN": 0.46071118, "hotspots": [{"component_id": 0, "tip_xy_mm": [0.61056, 0.55810], "d50_mm": 0.042448, "d50_l0": 5.66, "d30_mm": 0.040030, "d30_l0": 5.34, "d30_reaches": false}, {"component_id": 1, "tip_xy_mm": [0.75189, 0.64545], "d50_mm": null, "d30_mm": 0.071799, "d30_l0": 9.57, "d30_reaches": false}], "trigger_fired": false, "note": "second separate hotspot appears; monitor/report; no trigger yet"},
+    "cost_corrected": {"accepted_cycles": 19, "accepted_solver_wall_sec": 6425.138, "coarse_donor_solver_wall_sec": 738.332, "rejected_attempts": 0, "rejected_solver_wall_sec": 0.0, "total_solver_wall_sec": 7163.47, "total_solver_wall_h": 1.9899, "total_driver_wall_sec": 8041.778849, "total_driver_wall_min": 134.03, "monitoring_overhead_sec_total_rows": 131.928, "monitoring_overhead_current_cycle20_feed": {"sec": 83.278, "probes": 36}, "note": "cost row total131.928 excludes c1-c4 rows with missing overhead; full feed overhead higher; enlarged-mesh cost high"},
+    "hard_review_decision": "CONTINUE: trigger has fired elsewhere? R5 headroom passed and cycles advance full nominal; rejected0, no tiny loop, no preprocessing repeat, clear progress c18/c19 accepted and current c20 preventing no-progress cancellation. Enlarged 18,923-element mesh cost/advance-hour flagged; reassess at next cycle/checkpoint."
+  },
+  "other_live_2205": {
+    "1432720_surrogate_c3": {"pbs": "R longq 00:22:22 at22:05, mem4.28GB, mnode003", "accepted_cycles": 0, "current_cycle": 1, "step0_donor": "Step-1 inc670 u2=0.00458323 RF2=0.3616777 no hotspots/damage, max_d low; monitoring overhead88.027s/71 probes (feed)", "trial_note": "30min surrogate trial from21:42 due~22:12; 60min~22:42; label non-equivalent never full Case3"},
+    "1432672_case4_reduced": {"pbs": "R longq 08:58:10 at22:05, mem40.20GB", "accepted_cycles": 7, "rejections": 4, "rejected_share_pct": 24.92, "last_accepted_c7_u2_mm": 0.00667007, "last_accepted_c7_rf2_kN": 0.27500005, "last_accepted_c7_pct_peak": 37.4738, "elems": 12280, "healing": "0/0", "current_attempt": "cycle8_att01_h0 Step-2 running", "cost_driver_sec": 31527.721637, "cost_driver_min": 525.46}
+  },
+  "model_used": {"coordinator": "DeepSeek coordinator current Command Code session", "subagents": ["stealth/crux-alpha:free read-only trigger audit", "stealth/glyph-cluster:free read-only guard/package audit"], "note": "actual free subagents read-only"},
+  "research_contract": {"goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1", "method": "METHOD_C", "operation": "normal_baseline_diagnosis_and_rerun", "numerical_uncertainty": "R5 accepted19/no rejects but enlarged mesh cost high and advance/hour low; second hotspot in cycle20; surrogate Step0 donor still running; Case4 unsevered with 24.92% rejected.", "expected_numerical_result": "Confirm R5 60m hard review CONTINUE with enlarged-cost flag, monitor cycle20/second hotspot and surrogate 30/60 trial + Case4 every10min, harvest exits; full Case3/4 only after Case2 complete and surrogate logic passes.", "indicator_type": "METHOD_C_COMBINED_DRIVER", "indicator_role": "METHOD_C_DRIVER", "causal_evidence_status": "MISSING"},
+  "review_request": {"requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. 1) Review R5 60m hard review: accepted19, 0 rejected/0% share, cycle18+19 full advance0.0006 (~0.00077 mm/h) but enlarged 18,923 mesh cost high (driver134.03min); cycle20 at Step2 inc50 with second hotspot d30 9.57l0; confirm CONTINUE no cancel. 2) Note surrogate 1432720 22m donor Step1 inc670 and Case4 accepted7; authorize continued monitoring/harvest."},
+  "next_check_local": "2027-01-01T22:15:00+01:00"
+}
