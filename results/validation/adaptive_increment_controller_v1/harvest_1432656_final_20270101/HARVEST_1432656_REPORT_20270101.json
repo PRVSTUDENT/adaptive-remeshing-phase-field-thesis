@@ -1,0 +1,280 @@
+{
+  "schema": "HARVEST_1432656_CASE3_REDUCED_V4_2_TERMINATED_20270101_V1",
+  "date": "2027-01-01",
+  "job_id": "1432656.mmaster02",
+  "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_V2D030_REDUCED_FRESH_V4_2_STEPFIX_CON",
+  "pbs": {
+    "state": "F",
+    "exit_status": 271,
+    "walltime": "07:04:57",
+    "cput": "07:30:38",
+    "mem": "53008028kb",
+    "exec_host": "mnode003/4*0",
+    "obittime": "Fri Jan 1 15:40:44 2027",
+    "comment": "terminated by pr21vyci@mlogin01; external termination (not coordinator qdel/qmove)"
+  },
+  "severance": {
+    "severed": false,
+    "driver_status_at_exit": "RUNNING_UNTERMINATED_BY_DRIVER",
+    "accepted_cycles": 1,
+    "last_accepted_attempt_id": "cycle01_att02_h1",
+    "active_attempt_at_exit": "cycle02_att08_h0_r1",
+    "stop_chain": [
+      "PBS F Exit_status=271 (SIGTERM-style external termination)",
+      "mtime/comment 15:40:44 terminated by pr21vyci@mlogin01",
+      "driver stopped mid cycle02_att08 Step-2 solve; no terminal driver gate event",
+      "no retry/resubmission by coordinator"
+    ]
+  },
+  "peaks": {
+    "complete_peak_kN": 3.8581715,
+    "complete_peak_location": {
+      "cycle": 1,
+      "attempt_id": "cycle01_att02_h1",
+      "step": 2,
+      "increment": 982,
+      "u2_mm": 0.049128874
+    },
+    "endpoint_peak_kN": 3.8581535,
+    "fixed_ref_1431457_peak_kN": 4.820729,
+    "fixed_end_kN": 0.0030734671,
+    "complete_peak_vs_fixed_pct": -19.967052700950415,
+    "endpoint_peak_vs_fixed_pct": -19.967426088460904,
+    "terminal_pct_of_complete_peak": 99.99953345775323,
+    "terminal_pct_of_fixed_peak": 80.0325739115391,
+    "accepted_c1_rf2_pct_of_complete_peak": 99.9995
+  },
+  "elements": {
+    "accepted_cycle1": {
+      "elems": 18453,
+      "q4": 9280,
+      "t3": 9173,
+      "nodes": 14848,
+      "tip_xy_mm": [
+        10.0,
+        70.0
+      ],
+      "u2_mm": 0.04912887,
+      "rf2_kN": 3.858153
+    },
+    "terminated_attempt8_start": {
+      "elems": 19127,
+      "q4": 9752,
+      "t3": 9375,
+      "nodes": 15421,
+      "tip_xy_mm": [
+        10.0,
+        70.0
+      ],
+      "note": "cycle02_att08 start mesh; solve terminated mid-step2 inc370"
+    }
+  },
+  "healing_and_snaps": {
+    "d_healing_count": 0,
+    "h_healing_count": 0,
+    "snap_exception_applied": false,
+    "documented_snap_count": 0,
+    "note": "all accepted and rejected history rows healing 0/0 and snap false"
+  },
+  "accepted_cycle_history": [
+    {
+      "attempt_id": "cycle01_att02_h1",
+      "cycle": 1,
+      "u2_end_mm": 0.04912887,
+      "rf2_end_kN": 3.8581535,
+      "rf2_pct_of_peak": 99.9995,
+      "elems": 18453,
+      "advance_mm": 0.00625,
+      "solver_wall_sec": 6253.098603,
+      "driver_wall_sec": 7723.113993,
+      "tip_xy_mm": [
+        10.0,
+        70.0
+      ]
+    }
+  ],
+  "rejected_attempt_history": [
+    {
+      "attempt_id": "cycle01_att01_h0",
+      "cycle": 1,
+      "status": "REJECTED_COVERAGE_GUARD",
+      "rejection_reasons": [
+        "COVERAGE_GUARD_METRICS_MISSING"
+      ],
+      "elems": 18453,
+      "solver_wall_sec": 13740.657022,
+      "driver_wall_sec": 14510.114669,
+      "coverage_enlarge_level": 0,
+      "coverage_local_patch_level": 0
+    },
+    {
+      "attempt_id": "cycle02_att01_h0_r1",
+      "cycle": 2,
+      "status": "REJECTED_COVERAGE_GUARD",
+      "rejection_reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_3_NODES_MAXD_0.9999",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ],
+      "elems": 18453,
+      "solver_wall_sec": 2080.507921,
+      "driver_wall_sec": 2627.025489,
+      "coverage_enlarge_level": 0,
+      "coverage_local_patch_level": 0
+    },
+    {
+      "attempt_id": "cycle02_att02_h0_r1",
+      "cycle": 2,
+      "status": "REJECTED_COVERAGE_GUARD",
+      "rejection_reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_1.0000",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ],
+      "elems": 18564,
+      "solver_wall_sec": 2342.884063,
+      "driver_wall_sec": 2618.760389,
+      "coverage_enlarge_level": 0,
+      "coverage_local_patch_level": 1
+    },
+    {
+      "attempt_id": "cycle02_att03_h0_r1",
+      "cycle": 2,
+      "status": "REJECTED_COVERAGE_GUARD",
+      "rejection_reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_6_NODES_MAXD_1.0000",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ],
+      "elems": 18641,
+      "solver_wall_sec": 2614.616251,
+      "driver_wall_sec": 2874.359132,
+      "coverage_enlarge_level": 0,
+      "coverage_local_patch_level": 2
+    },
+    {
+      "attempt_id": "cycle02_att04_h0_r1",
+      "cycle": 2,
+      "status": "REJECTED_COVERAGE_GUARD",
+      "rejection_reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_4_NODES_MAXD_1.0000",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ],
+      "elems": 18960,
+      "solver_wall_sec": 3071.280858,
+      "driver_wall_sec": 3331.089128,
+      "coverage_enlarge_level": 0,
+      "coverage_local_patch_level": 3
+    },
+    {
+      "attempt_id": "cycle02_att05_h0_r1",
+      "cycle": 2,
+      "status": "REJECTED_COVERAGE_GUARD",
+      "rejection_reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_5_NODES_MAXD_1.0000",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ],
+      "elems": 19127,
+      "solver_wall_sec": 3251.771125,
+      "driver_wall_sec": 3517.337857,
+      "coverage_enlarge_level": 0,
+      "coverage_local_patch_level": 4
+    },
+    {
+      "attempt_id": "cycle02_att06_h0_r1",
+      "cycle": 2,
+      "status": "REJECTED_COVERAGE_GUARD",
+      "rejection_reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_3_NODES_MAXD_1.0000",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ],
+      "elems": 19127,
+      "solver_wall_sec": 3280.864249,
+      "driver_wall_sec": 3545.016244,
+      "coverage_enlarge_level": 0,
+      "coverage_local_patch_level": 4
+    },
+    {
+      "attempt_id": "cycle02_att07_h0_r1",
+      "cycle": 2,
+      "status": "REJECTED_COVERAGE_GUARD",
+      "rejection_reasons": [
+        "COVERAGE_DAMAGE_OUTSIDE_REFINED_5_NODES_MAXD_1.0000",
+        "COVERAGE_TIP_WITHIN_2L0_COARSE_BOUNDARY_0.000000MM_0.000L0"
+      ],
+      "elems": 19127,
+      "solver_wall_sec": 3273.592803,
+      "driver_wall_sec": 3541.113188,
+      "coverage_enlarge_level": 0,
+      "coverage_local_patch_level": 4
+    }
+  ],
+  "terminated_attempt8": {
+    "attempt_id": "cycle02_att08_h0_r1",
+    "prepare_advance_mm": 0.0125,
+    "prepare_u2_target_mm": 0.061628874,
+    "feed_observations": 178,
+    "last_feed_observation": {
+      "producer": "automatic_odb_live_metrics_v4",
+      "tip_ahead_4l0_coarse_elems": 0,
+      "step": "Step-2-Advance",
+      "increment": 370,
+      "damage_threshold": 0.3,
+      "damage_outside_refined_new_nodes": 0,
+      "coarse_h_incident_elems": 0,
+      "damage_outside_refined_new_node_xy_mm": [],
+      "damage_outside_refined_new_max_d": 0.0,
+      "coarse_h_incident_node_xy_mm": [],
+      "damage_outside_refined_new_node_ids": [],
+      "damaged_elems": 952,
+      "n_coarse_elems": 0
+    },
+    "sta_last_lines": [
+      "   2   367   1     0    11    11  1.29       0.294      0.0008000 ",
+      "   2   368   1     0     1     1  1.29       0.294      0.0008000 ",
+      "   2   369   1     0    11    11  1.30       0.295      0.0008000 ",
+      "   2   370   1     0     1     1  1.30       0.296      0.0008000 ",
+      "   2   371   1     0     8     8  1.30       0.297      0.0008000 "
+    ]
+  },
+  "cost": {
+    "accepted_solver_wall_sec": 6253.099,
+    "coarse_donor_solver_wall_sec": 2960.146,
+    "rejected_solver_wall_sec": 33656.174,
+    "rejected_attempts_count": 8,
+    "total_solver_wall_sec_incl_rejected": 42869.418,
+    "total_solver_wall_h": 11.908171666666666,
+    "total_driver_wall_sec": 47512.624444,
+    "total_driver_wall_h": 13.197951234444444,
+    "rejected_solver_share_pct": 78.50858623739656,
+    "rejected_driver_share_pct": 76.95810644831153,
+    "partial_att8_excluded": "active terminated att8 solve (~52 min wall) not finalized in cost_accounting rows; not accepted"
+  },
+  "evidence": {
+    "raw_from_zero_csv": {
+      "path": "validation/adaptive_increment_controller_v1/harvest_1432656_final_20270101/C3_REDUCED_V4_2_1432656_TERMINATED_RF_u_VS_FIXED_FROM_ZERO_20270101.csv",
+      "sha256": "6C555A1052443716FD0D1882CE7D870C9908ED1A5ED9C7340E5F919A44408FDF"
+    },
+    "overlay_png": {
+      "path": "validation/adaptive_increment_controller_v1/harvest_1432656_final_20270101/C3_REDUCED_V4_2_1432656_TERMINATED_RF_u_VS_FIXED_OVERLAY_20270101.png",
+      "sha256": "08B3C343E2003162C52FD5536DF29A48C08CA8EFBFC05274BFD91E6E0B22A3BE"
+    },
+    "images": [
+      {
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_1432656_final_20270101/C3_REDUCED_V4_2_1432656_FINAL_ACCEPTED_CYCLE01_mesh_only.png",
+        "sha256": "F60C06ED57674491AE60715704ADB14C638484D07157B45ACAA706CA88283484"
+      },
+      {
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/harvest_1432656_final_20270101/C3_REDUCED_V4_2_1432656_FINAL_ACCEPTED_CYCLE01_damage_only.png",
+        "sha256": "EC332EA2459C4DB726607A7FC451457706DF7022FA1C67071FE25A642B5D2857"
+      }
+    ],
+    "pbs_qstat_x_f": {
+      "path": "validation/adaptive_increment_controller_v1/harvest_1432656_final_20270101/pbs_qstat_x_f_1432656.txt",
+      "sha256": "78AEF74294111FA25260FC02901C0529CD02F81D1D5A42CD8A027C1092D98608"
+    }
+  },
+  "model_used": {
+    "coordinator": "DeepSeek coordinator current Command Code session",
+    "subagents": []
+  }
+}
