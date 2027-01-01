@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R5",
+  "campaign_id": "AUTODRV_V1_1_CASE2_STOP_ACCEPT_R5",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_reduced_v1_1_stop_accept_r4_resume_c9.json",
+  "config_u2_advance_mm": 0.0006,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v1_1_stop_accept_r5_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R5_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "11cab5fbdb2f4452f1e55d325f42ba14504650217babb1d3221a330472895fd5",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_reduced_v1_1_stop_accept_r4_resume_c9.json": "b14dc4949d7f57abc7f7313b9af208a14dffd1a9a8953b88e273c7452e307e8c",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "022a984e42958a973cf8c6475399f3a364c7164dbfda301dd56df43c2ce20765"
+  },
+  "files": {
+    "AUTODRV_C2_V1_1_STOP_ACCEPT_R5_BUNDLE.tar.gz": "536684cc7b8972beba7974e2fcc10ef08748cd455e1aa9588b470a273df19f9d",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R5.pbs": "fb2ae646a48760813886b1d1e08c40ebcc10df14eb508745db982c9b5da3f11b"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V1_1_STOP_ACCEPT_R5",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v1_1_stop_accept_r2_lq64_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R5.pbs\"",
+      "command_sha256": "b4a425c49db45fc0cae703ff25871aa50f84a28154bb76dc07fd5fc656e576b0",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R5",
+      "input": "AUTODRV_C2_V1_1_STOP_ACCEPT_R5_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R5.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_1_CASE2_SINGLEJOB_RUN_STOP_ACCEPT_R5",
+  "purpose": "Case2 REDUCED V1.1 STOP-AND-ACCEPT R5 resume from R4 1432707 accepted cycle17 (cycle17_att01_h0_r2): generic pre-solve hotspot headroom audit and bounded +2*l0 ahead/lateral local-patch/core enlargement (changed mesh hash mandatory, no blind trigger suppression) preventing c10-c17 identical-mesh tiny cycles; same R2 run_dir explicit resume; physics/gates/healing/force-hold/document-snap unchanged.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v1_1_stop_accept_r2_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_1_STOP_ACCEPT_R5",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}
