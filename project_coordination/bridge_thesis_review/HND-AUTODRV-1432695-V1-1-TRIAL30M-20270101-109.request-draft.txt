@@ -1,0 +1,70 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432695-V1-1-TRIAL30M-20270101-109]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432695-V1-1-TRIAL30M-20270101-109",
+  "task_id": "AUTODRV_1432695_V1_1_TRIAL30M_20270101_109",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "30-MIN V1.1 TRIAL REVIEW: 1432695 Case2 V1.1 HEALTHY (3 accepted 1st try, 0 rej = 0.0%, peak 0.54713 kN = +0.44% fixed, 0 probe errors, live c4 marching 6.0->4.6 l0 from boundary, 45.87s mon overhead) + STATUS 1432672/1432690/1432696",
+  "timestamp_local": "2027-01-01T17:58:00+01:00",
+  "commit_sha": "ce050d0b2",
+  "branch": "exp/autonomous-driver-v1",
+  "trial_30m_1432695_case2_v1_1": {
+    "pbs": "R 00:30:25, cput=00:27:53, mem=5.53 GB / 64 GB, mnode005/0",
+    "accepted_cycles": 3,
+    "rejections": {"count": 0, "rejected_solver_sec": 0.0, "rejected_share_pct": 0.0, "causes": []},
+    "trigger_stops": {"fired_so_far": 0, "note": "Live c4_a1_h0 is cracking at max_d=0.9983 with d50_dist=4.61*l0 and d30_dist=3.74*l0 from h>l0/2 boundary (decreasing from 6.02*l0 -> 5.80*l0 -> 5.18*l0 -> 4.61*l0). Trigger threshold is d50<=max(1.5*l0, exp+0.5*l0) or d30<=0; expected to fire naturally on c4 or c5 before 60m hard review (18:27 CET)."},
+    "peaks_and_state": {
+      "complete_peak_rf2_kN": 0.54712721,
+      "endpoint_peak_rf2_kN": 0.54712721,
+      "vs_fixed_1431472_0p54471624_pct": "+0.44%",
+      "c3_u2_mm": 0.00516514,
+      "c3_rf2_kN": 0.54712721,
+      "c3_pct_complete_peak": 100.0,
+      "c3_hold_jump_pct": -0.0342,
+      "c3_elems": 6371,
+      "c3_tip_xy_mm": [0.50238625891, 0.50142989679],
+      "c4_live_inc": "Step-2 inc 44, max_d=0.9983, tip=(0.5165, 0.5053), d50_dist=0.03460mm (4.61*l0), d30_dist=0.02806mm (3.74*l0), d50_out=0, d30_out=0"
+    },
+    "advance_and_healing_snaps": {
+      "advance_nominal_mm": 0.0006,
+      "advance_actual_per_cycle_mm": "0.0003 (0.5x fine stepping active near initiation/peak)",
+      "d_healing_count_all": 0,
+      "h_healing_count_all": 0,
+      "snaps_count": 0
+    },
+    "cost_and_monitoring_overhead": {
+      "total_driver_wall_sec": 1496.17,
+      "total_solver_wall_sec_incl_rejected": 1330.00,
+      "coarse_donor_sol_sec": 740.29,
+      "c1_c2_c3_sol_sec": [176.63, 189.78, 223.30],
+      "monitoring_probes_total": 48,
+      "monitoring_overhead_sec_total": 45.87,
+      "monitoring_overhead_per_probe_sec": 0.96,
+      "probe_errors": 0,
+      "per_attempt_feeds": "c1: 8 probes/7.22s; c2: 9 probes/9.96s; c3: 10 probes/9.06s; c4(live): 21 probes/19.63s"
+    },
+    "hard_review_60m_cet": "2027-01-01T18:27+01:00"
+  },
+  "other_live_jobs_untouched": {
+    "1432672_case4_reduced": "R 04:49:27, mem 24.20 GB, acc 2, live c3_a2_h0, RF2=0.72710339 (99.94% peak 0.72756832), elems 10,534, tip=(0.7462,0.5809), rej 2 (3,012.80s = 19.61% sol), cost 16,455.97s drv / 15,360.45s sol",
+    "1432690_case2_reduced_final": "R 02:12:22, mem 15.85 GB, acc 5, live c6_a2_h0, RF2=0.48280848 (85.81% peak 0.56264332), elems 7,186, tip=(0.6092,0.5542), rej 3 (2,487.16s = 38.99% sol), cost 6,980.43s drv / 6,378.37s sol",
+    "1432696_case1_v1_1": "Q (queued second)"
+  },
+  "model_used": {"coordinator": "Gemini Helium (High)", "subagents": []},
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "V1.1 trigger stop has not yet fired because the crack front is still 4.61*l0 (d50) / 3.74*l0 (d30) inside the h<=l0/2 core; clean stop-frame ODB/DAT transfer and post-trigger rejected-share reduction will be tested as c4/c5 reach the boundary before the 60m hard review (18:27 CET).",
+    "expected_numerical_result": "Continue 1432695 cleanly into c4/c5 where stop-and-accept should fire naturally; evaluate hard 60m trial gate at ~18:27 CET; keep 1432672/1432690/1432696 monitored every 10 min.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. Acknowledge 30m V1.1 trial review for 1432695 (0% rejected, 0 probe errors, 45.87s monitoring overhead, +0.44% peak vs fixed, tip advancing toward boundary 6.02->4.61*l0) and confirm continuing to 60m hard review (~18:27 CET) with 10-min monitoring of all 4 jobs."
+  },
+  "next_check_local": "2027-01-01T18:07:00+01:00"
+}
