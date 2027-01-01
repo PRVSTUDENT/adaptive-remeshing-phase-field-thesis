@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C2_PREDICTIVE_V4_1_GENERALISED_R1",
+  "campaign_id": "AUTODRV_V1_CASE2_D030_PREDICTIVE_V4_1_GENERALISED_R1",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_1_generalised_r1.json",
+  "config_u2_advance_mm": 0.0006,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_predictive_v4_1_generalised_r1_lq64_entryq/M1_PK_AUTODRV_C2_PREDICTIVE_V4_1_GENERALISED_R1_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "444910d47d17142caf8fcaa259089d1d70a02808fdb09f66c720c61745d046f8",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_1_generalised_r1.json": "b4142a5be85828539c64812346500ff38fdc495add8a59923bd167aa5ecccbae",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "983cd21e277c92a5ccb181a72cf06e9f60d33362ea87d658ea6d155fe52ac4c2"
+  },
+  "files": {
+    "AUTODRV_C2_PREDICTIVE_V4_1_GENERALISED_R1_BUNDLE.tar.gz": "6980515f98e3b99d3c2e7f49dc64bc8bb3c1a5069f803f8b44168f2e2b6c3a93",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_PREDICTIVE_V4_1_GENERALISED_R1.pbs": "f1d1b046e21c37a372113e7dffda543844d66c9f8a923754bb0f013dce5922b8"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_PREDICTIVE_V4_1_GENERALISED_R1",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq/submit_PK_AUTODRV_C2_PREDICTIVE_V4_1_GENERALISED_R1.pbs\"",
+      "command_sha256": "97221b49ae068bed2055a018fb8164e2a2c7550ab3107675ca42a3cf0292b9f0",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_PREDICTIVE_V4_1_GENERALISED_R1",
+      "input": "AUTODRV_C2_PREDICTIVE_V4_1_GENERALISED_R1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_PREDICTIVE_V4_1_GENERALISED_R1.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_CASE2_SINGLEJOB_PREDICTIVE_V4_1_GENERALISED_R1",
+  "purpose": "Priority-2 fresh generalised V4.1 Case2: identical frozen one-template V4.1; fine initiation0.5x+80inc/max1e-5; coarse stable1.25x+40/2e-5 auto re-entry; generic Step2 INC limit; l0 fixed; Python2.7 producer; complete raw-increment vs endpoint peak tracking; annuli retained; far-side ligament sector covers c6 jump nodes; rebuild/wake/strict/presolve; snap fix; budget14000/16000 fail-closed; Step0 identical6371.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_predictive_v4_1_generalised_r1_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_PREDICTIVE_V4_1_GENERALISED_R1",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

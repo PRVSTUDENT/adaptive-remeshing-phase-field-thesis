@@ -35,5 +35,10 @@ class TestGeneralisedV4Stepping(unittest.TestCase):
   h=hist(row(1,0.54),row(2,0.47),row(3,0.45)); sel=drv.adaptive_advance_selection(CFG,h,0.5*nom)
   self.assertTrue(sel["rollback_preserved"]); self.assertAlmostEqual(sel["advance_mm"],0.5*nom,places=12)
  def test_budget_gate(self):
-  self.assertEqual(drv.v2_element_budget_status(CFG,14000)["status"]!="review_required",True); self.assertTrue(drv.v2_element_budget_status(CFG,16001).get("review_cap_exceeded") or drv.v2_element_budget_status(CFG,16001)["status"]!="within_target")
+  self.assertEqual(drv.v2_element_budget_status(CFG,14000)["status"]!="review_required",True); self.assertTrue(drv.v2_element_budget_status(CFG,16000+1).get("review_cap_exceeded") or drv.v2_element_budget_status(CFG,16001)["status"]!="within_target")
+ def test_v4_sector_nonempty_build_predictive_context_regression(self):
+  rows=json.loads((BASE/"harvest_1432575_20261231/full_history.json").read_text())["rows"]
+  prefix=[r for r in rows if r.get("kind")=="COARSE_DONOR" or (r.get("kind")=="CYCLE_ATTEMPT" and int(r.get("cycle") or 0)<=3 and r.get("accepted"))]
+  ctx=drv.build_predictive_context(CFG,prefix,None,float(CFG["cycle"]["u2_advance_mm"]))
+  self.assertTrue(ctx.get("enabled")); self.assertGreaterEqual(len(ctx.get("hole_secondary_sectors") or []),1)
 if __name__=="__main__": unittest.main()

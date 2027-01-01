@@ -1,0 +1,122 @@
+{
+  "schema": "GENERALISED_V4_1_FRAMEWORK_TEMPLATE_20261231_V1",
+  "frozen_framework": {
+    "driver_version": "2.3.1",
+    "stepping": {
+      "enabled": true,
+      "policy": "v4_generalised_accuracy_controlled_stepping",
+      "generic_no_case_coordinates": true,
+      "fine": {
+        "advance_factor": 0.5,
+        "step2_num_increments": 80,
+        "step2_max_u2_increment_mm": 1e-05,
+        "note": "at least 2x finer than V3 40 inc/2e-5"
+      },
+      "coarse": {
+        "advance_factor": 1.25,
+        "step2_num_increments": 40,
+        "step2_max_u2_increment_mm": 2e-05,
+        "note": "V3 increments; stable propagation only"
+      },
+      "triggers": {
+        "peak_passed_rf_fraction_of_peak": 0.95,
+        "approach_local_peak_fraction": 0.98,
+        "peak_passed_tip_beyond_initial_disc": true,
+        "initial_disc_radius_l0_mult": 6.0,
+        "rapid_damage_growth_nodes": 50,
+        "rapid_tip_growth_l0_mult": 1.0,
+        "obstacle_distance_l0_mult": 6.0,
+        "boundary_distance_l0_mult": 6.0,
+        "stable_damage_growth_nodes": 10,
+        "stable_tip_growth_l0_mult": 0.25,
+        "new_disconnected_hotspot_forces_fine": true,
+        "rf_slope_sign_change_forces_fine": true,
+        "rf_rising_after_fall_forces_fine": true,
+        "reenter_fine_automatically": true
+      },
+      "rule": "Fine from start until peak initiation passed (RF<95% recorded peak OR tip beyond initial disc radius); coarse only when peak passed AND no rapid growth/RF slope sign change/approach peak/new hotspot/tip within 6l0 obstacle or boundary/RF rising after fall AND low damage growth<=10 nodes and tip growth<=0.25l0; any trigger re-enters fine automatically. Halving only after actual gate breach."
+    },
+    "step2_inc_limit": {
+      "enabled": true,
+      "safety_factor": 1.25,
+      "safety_margin": 100,
+      "minimum": 200,
+      "policy": "max(minimum, ceil(max(step2_num_increments,ceil(|advance|/max_du2),ceil(|u2_target|*max_amp_slope/max_du2))*safety_factor)+safety_margin); applied to every fine/coarse/halving Step-2 deck"
+    },
+    "v4_common": {
+      "enabled": true,
+      "version": "v4",
+      "policy": "v4_never_downgrade_annulus_far_side_hole_sector_hole_arrival_advance_odb_auto_early_abort",
+      "base": "V3 config; keep rebuild-each-cycle, old-capsule expiry, narrow1.5l0 wake, strict d>=0.30 incident audit, 14000 target, nominal/larger advance, presolve audit",
+      "hole_annulus": {
+        "never_downgrade": true,
+        "width_l0_mult": 0.5,
+        "core_h_over_l0": 0.5,
+        "note": "keep thin annulus h<=l0/2 at r+0.5*l0 around every hole until terminal severance"
+      },
+      "hole_arrival_advance_gate": {
+        "primary_tip_hole_rim_trigger_l0_mult": 6.0,
+        "near_hole_min_factor": 0.5,
+        "note": "normal nominal/larger; reduce advance only when tip within 6*l0 of hole rim; halving only after gate breach"
+      },
+      "early_abort": {
+        "enabled": true,
+        "policy": "abort_on_live_damage_outside_refined_or_coarse_ahead_or_coarse_incident",
+        "feed_filename": "early_abort_live_metrics.json",
+        "poll_interval_sec": 30.0,
+        "damage_threshold": 0.3,
+        "coarse_ahead_threshold_elems": 1,
+        "coarse_incident_threshold_elems": 1,
+        "remedy": "local_patch_then_enlarge_before_resolve",
+        "note": "Backend polls the sidecar live-increment metrics feed during Abaqus wait and aborts via SIGKILL/terminate; offline evaluator tested. Live ODB-to-feed producer is external/optional; absent feed leaves normal solve untouched.",
+        "producer_enabled": true,
+        "automatic_odb_producer": true,
+        "producer_module": "live_odb_metrics_producer.py",
+        "producer_interval_sec": 15.0,
+        "never_claim_abort_without_feed": true
+      },
+      "solver_increments": {
+        "step2_num_increments": 40,
+        "step2_max_u2_increment_mm": 2e-05,
+        "offline_downsample_peak_rel_error_pct": -0.0011939922,
+        "offline_source": "1432575 all-attempt RF-u fine traces; every-2nd increment peak 0.56281103 vs 0.56281775 kN"
+      },
+      "known_limitation": "V4.1 fixes l0 scope in non-empty ligament sector context, generic Step-2 INC limit, Python2.7 Abaqus producer, and separate complete raw-solver vs endpoint peak tracking. Live ODB concurrent access and live peak/cost remain unproven offline and must be observed live.",
+      "step2_inc_limit": {
+        "enabled": true,
+        "safety_factor": 1.25,
+        "safety_margin": 100,
+        "minimum": 200,
+        "policy": "max(minimum, ceil(max(step2_num_increments,ceil(|advance|/max_du2),ceil(|u2_target|*max_amp_slope/max_du2))*safety_factor)+safety_margin); applied to every fine/coarse/halving Step-2 deck"
+      }
+    },
+    "secondary_hole_protection_common": {
+      "enabled": true,
+      "generic_geometry_only": true,
+      "primary_tip_hole_rim_trigger_l0_mult": 6.0,
+      "sector_radius_hole_plus_l0_mult": 6.0,
+      "sector_radius_policy": "hole_rim_to_nearest_far_side_boundary",
+      "extend_to_nearest_boundary_far_side": true,
+      "far_side_cosine_min": 0.0,
+      "core_h_over_l0": 0.5,
+      "ring1_width_l0_mult": 1.0,
+      "ring2_width_l0_mult": 2.0
+    },
+    "documented_snap_recovery": true,
+    "early_abort_producer_python27": true,
+    "complete_peak_tracking": true,
+    "l0_scope_fix": true
+  },
+  "case_differences": [
+    "geometry (holes/plate/notch/l0)",
+    "material/loading inputs",
+    "element budget scaled by domain/l0: Case2 14000 target/16000 fail-closed; Case3 40000 target/50000 fail-closed",
+    "nominal advance Case2 0.0006/Case3 0.0125"
+  ],
+  "configs": {
+    "case2": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_consolidated_v2_d030_predictive_v4_1_generalised_r1.json",
+    "case2_sha256": "B4142A5BE85828539C64812346500FF38FDC495ADD8A59923BD167AA5ECCCBAE",
+    "case3": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_consolidated_v2_d030_reduced_fresh_v4_1_generalised_r1.json",
+    "case3_sha256": "84A4FDCBE25E7DE6A258A917AF74A5C1375006A85323F04BC6E1609A7ACE5790"
+  }
+}

@@ -233,6 +233,39 @@ def _round_or_none(value: Any, ndigits: int = 6) -> Optional[float]:
     return None if f is None else round(f, ndigits)
 
 
+def read_complete_rf_peak_from_rf_u_csv(csv_path: Optional[Path]) -> Optional[Dict[str, Any]]:
+    """Return maximum raw solver RF2 and its location from rf_u_increments.csv."""
+    if csv_path is None:
+        return None
+    p = Path(csv_path)
+    if not p.is_file():
+        return None
+    try:
+        with p.open(encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        best = None
+        for r in rows:
+            rf = _clean_float(r.get("rf2_kN"))
+            if rf is None:
+                continue
+            step = int(float(r.get("step") or 0))
+            inc = int(float(r.get("increment") or 0))
+            u2 = _clean_float(r.get("u2_mm"))
+            cand = {
+                "solver_peak_rf2_kN": rf,
+                "solver_peak_u2_mm": u2,
+                "solver_peak_step": step,
+                "solver_peak_increment": inc,
+                "solver_peak_source": "rf_u_increments.csv",
+                "solver_peak_points": len(rows),
+            }
+            if best is None or rf > best["solver_peak_rf2_kN"]:
+                best = cand
+        return best
+    except Exception:
+        return None
+
+
 def donor_state_from_accepted_history_row(row: Dict[str, Any], run_dir: Optional[Path] = None) -> Dict[str, Any]:
     """Reconstruct a driver donor state dict from an accepted CYCLE_ATTEMPT history row."""
     if row.get("kind") != "CYCLE_ATTEMPT" or row.get("accepted") is not True:
@@ -1914,6 +1947,7 @@ def build_predictive_context(cfg: Dict[str, Any], history_rows: List[Dict[str, A
     pc = _predictive_cfg(cfg)
     if not bool(pc.get("enabled", False)):
         return {"enabled": False}
+    l0 = float(cfg["l0_mm"])
     v2 = _predictive_v2_enabled(cfg); v4 = _predictive_v4_enabled(cfg)
     obs = _predictive_observations(history_rows)
     if not obs and donor_summary:
@@ -2582,6 +2616,10 @@ class AutonomousDriver:
         self.tail_extension_active = False
         self.rejected_streak_in_cycle = 0
         self.peak_rf2_kN = 0.0
+        self.complete_peak_rf2_kN = 0.0
+        self.complete_peak_location: Optional[Dict[str, Any]] = None
+        self.endpoint_peak_rf2_kN = 0.0
+        self.endpoint_peak_attempt_id: Optional[str] = None
         self.in_progress: Optional[Dict[str, Any]] = None
         self.resume_epoch = 0
         self.log_seq = 0
@@ -2652,6 +2690,10 @@ class AutonomousDriver:
             "donor": self.donor,
             "base_donor": self.base_donor,
             "peak_rf2_kN": self.peak_rf2_kN,
+            "complete_peak_rf2_kN": self.complete_peak_rf2_kN,
+            "complete_peak_location": self.complete_peak_location,
+            "endpoint_peak_rf2_kN": self.endpoint_peak_rf2_kN,
+            "endpoint_peak_attempt_id": self.endpoint_peak_attempt_id,
             "in_progress": self.in_progress,
             "resume_epoch": self.resume_epoch,
             "log_seq": self.logger.seq,
@@ -2698,6 +2740,10 @@ class AutonomousDriver:
         self.tail_extension_active = bool(cp.get("tail_extension_active", False))
         self.rejected_streak_in_cycle = int(cp["rejected_streak_in_cycle"])
         self.peak_rf2_kN = float(cp["peak_rf2_kN"])
+        self.complete_peak_rf2_kN = float(cp.get("complete_peak_rf2_kN", self.peak_rf2_kN))
+        self.complete_peak_location = cp.get("complete_peak_location")
+        self.endpoint_peak_rf2_kN = float(cp.get("endpoint_peak_rf2_kN", 0.0))
+        self.endpoint_peak_attempt_id = cp.get("endpoint_peak_attempt_id")
         self.in_progress = cp.get("in_progress")
         self.resume_epoch = int(cp.get("resume_epoch", 0))
         self.log_seq = int(cp.get("log_seq", 0))
@@ -2734,7 +2780,34 @@ class AutonomousDriver:
         retained_peak_override = _clean_float((self.cfg.get("cycle") or {}).get("retained_peak_rf2_kN"))
         if retained_peak_override is not None:
             peaks.append(retained_peak_override)
-        self.peak_rf2_kN = max(peaks) if peaks else float(donor["rf2_kN"])
+        acc_prefix = [r for r in prefix if r.get("kind") == "CYCLE_ATTEMPT" and r.get("accepted") is True]
+        complete_candidates = []
+        for r in acc_prefix:
+            val = _clean_float(r.get("solver_peak_rf2_kN"))
+            if val is None:
+                val = _clean_float(r.get("complete_peak_rf2_kN"))
+            if val is None:
+                val = _clean_float(r.get("peak_rf2_kN"))
+            if val is not None:
+                complete_candidates.append((val, r))
+        if complete_candidates:
+            cpk, cpr = max(complete_candidates, key=lambda x: x[0])
+            self.complete_peak_rf2_kN = max(cpk, retained_peak_override or 0.0)
+            self.complete_peak_location = {"cycle": int(cpr.get("cycle") or 0), "attempt_id": cpr.get("attempt_id"),
+                                           "u2_mm": _clean_float(cpr.get("solver_peak_u2_mm")) if _clean_float(cpr.get("solver_peak_u2_mm")) is not None else _clean_float(cpr.get("u2_end_mm")),
+                                           "step": cpr.get("solver_peak_step"), "increment": cpr.get("solver_peak_increment")}
+        else:
+            self.complete_peak_rf2_kN = max(peaks) if peaks else float(donor["rf2_kN"])
+            self.complete_peak_location = {"cycle": 0, "attempt_id": donor.get("attempt_id")}
+        self.peak_rf2_kN = max(self.complete_peak_rf2_kN, max(peaks) if peaks else 0.0)
+        ep_candidates = [(float(r["rf2_end_kN"]), r) for r in acc_prefix if _clean_float(r.get("rf2_end_kN")) is not None]
+        if ep_candidates:
+            epk, epr = max(ep_candidates, key=lambda x: x[0])
+            self.endpoint_peak_rf2_kN = epk
+            self.endpoint_peak_attempt_id = epr.get("attempt_id")
+        else:
+            self.endpoint_peak_rf2_kN = float(donor["rf2_kN"])
+            self.endpoint_peak_attempt_id = donor.get("attempt_id")
         early_cfg = (self.cfg.get("cycle") or {}).get("early_intervention") or {}
         donor_max_d = _clean_float(donor.get("max_d"))
         early_active = bool(bool(early_cfg.get("enabled", False)) and donor_max_d is not None
@@ -3037,7 +3110,12 @@ class AutonomousDriver:
             "attempts_total_rows": len(self.history),
             "rejected_attempts_count": sum(1 for r in self.history if r.get("status") in REJECTED_STATUSES),
             "interrupted_attempts_count": sum(1 for r in self.history if r.get("status") == INTERRUPTED_STATUS),
-            "peak_rf2_kN": round(self.peak_rf2_kN, 9),
+            "peak_rf2_kN": round(self.complete_peak_rf2_kN, 9),
+            "complete_peak_rf2_kN": round(self.complete_peak_rf2_kN, 9),
+            "complete_peak_location": self.complete_peak_location,
+            "endpoint_peak_rf2_kN": round(self.endpoint_peak_rf2_kN, 9),
+            "endpoint_peak_attempt_id": self.endpoint_peak_attempt_id,
+            "endpoint_peak_pct_of_complete_peak": round(100.0 * self.endpoint_peak_rf2_kN / self.complete_peak_rf2_kN, 4) if self.complete_peak_rf2_kN > 0 else None,
             "final_rf2_kN": None if final_rf2 is None else round(final_rf2, 9),
             "final_rf2_pct_of_peak": pct,
             "severance_achieved": self.status == STATUS_COMPLETED_SEVERANCE,
@@ -3199,15 +3277,59 @@ class AutonomousDriver:
         }
         return row
 
+    def _attach_solver_complete_peak(self, row: Dict[str, Any]) -> None:
+        rel = row.get("attempt_dir_rel")
+        found = None
+        if rel:
+            found = read_complete_rf_peak_from_rf_u_csv(self.run_dir / str(rel) / "rf_u_increments.csv")
+        if found is None:
+            rf2 = _clean_float(row.get("rf2_end_kN"))
+            found = {
+                "solver_peak_rf2_kN": rf2,
+                "solver_peak_u2_mm": _clean_float(row.get("u2_end_mm")),
+                "solver_peak_step": row.get("terminal_step"),
+                "solver_peak_increment": row.get("terminal_inc"),
+                "solver_peak_source": "endpoint_fallback_no_rf_u_csv",
+            }
+        for k, v in found.items():
+            if v is not None:
+                row[k] = v
+
     def _set_peak_fields(self, row: Dict[str, Any], accepted: bool) -> None:
         rf2 = _clean_float(row.get("rf2_end_kN"))
+        solver_peak = _clean_float(row.get("solver_peak_rf2_kN"))
+        if solver_peak is None:
+            solver_peak = rf2
+        if accepted and solver_peak is not None:
+            if solver_peak > self.complete_peak_rf2_kN:
+                self.complete_peak_rf2_kN = solver_peak
+                self.complete_peak_location = {
+                    "cycle": int(row.get("cycle") or 0),
+                    "attempt_id": row.get("attempt_id"),
+                    "step": row.get("solver_peak_step"),
+                    "increment": row.get("solver_peak_increment"),
+                    "u2_mm": _clean_float(row.get("solver_peak_u2_mm")) if _clean_float(row.get("solver_peak_u2_mm")) is not None else _clean_float(row.get("u2_end_mm")),
+                }
+            self.peak_rf2_kN = max(self.peak_rf2_kN, self.complete_peak_rf2_kN, solver_peak)
         if accepted and rf2 is not None:
-            self.peak_rf2_kN = max(self.peak_rf2_kN, rf2)
-        row["peak_rf2_kN"] = round(self.peak_rf2_kN, 9)
-        if rf2 is not None and self.peak_rf2_kN > 0:
-            row["rf2_pct_of_peak"] = round(100.0 * rf2 / self.peak_rf2_kN, 4)
+            if rf2 > self.endpoint_peak_rf2_kN:
+                self.endpoint_peak_rf2_kN = rf2
+                self.endpoint_peak_attempt_id = row.get("attempt_id")
+        self.peak_rf2_kN = max(self.peak_rf2_kN, self.complete_peak_rf2_kN)
+        row["solver_peak_rf2_kN"] = None if solver_peak is None else round(solver_peak, 9)
+        row["solver_peak_u2_mm"] = _round_or_none(row.get("solver_peak_u2_mm"), 8)
+        row["solver_peak_step"] = row.get("solver_peak_step")
+        row["solver_peak_increment"] = row.get("solver_peak_increment")
+        row["solver_peak_source"] = row.get("solver_peak_source")
+        row["complete_peak_rf2_kN"] = round(self.complete_peak_rf2_kN, 9)
+        row["complete_peak_location"] = copy.deepcopy(self.complete_peak_location)
+        row["endpoint_peak_rf2_kN"] = round(self.endpoint_peak_rf2_kN, 9)
+        row["endpoint_peak_attempt_id"] = self.endpoint_peak_attempt_id
+        row["peak_rf2_kN"] = round(self.complete_peak_rf2_kN, 9)
+        if rf2 is not None and self.complete_peak_rf2_kN > 0:
+            row["rf2_pct_of_peak"] = round(100.0 * rf2 / self.complete_peak_rf2_kN, 4)
             frac = float(self.cfg["cycle"]["severance"]["rf2_fraction_of_peak"])
-            row["severance_reached"] = bool(accepted and (rf2 <= frac * self.peak_rf2_kN + 1e-15))
+            row["severance_reached"] = bool(accepted and (rf2 <= frac * self.complete_peak_rf2_kN + 1e-15))
         else:
             row["rf2_pct_of_peak"] = None
             row["severance_reached"] = False
@@ -3275,6 +3397,7 @@ class AutonomousDriver:
         row["cutoff_rule"] = metrics.get("cutoff_rule", row.get("cutoff_rule"))
         row["cutoff_max_d"] = _round_or_none(metrics.get("cutoff_max_d"), 6)
         row["cutoff_trigger_value"] = metrics.get("cutoff_trigger_value")
+        self._attach_solver_complete_peak(row)
         self._set_peak_fields(row, accepted=True)
         self._append_history(row)
         self.in_progress = None
@@ -3513,6 +3636,7 @@ class AutonomousDriver:
             request=request, result=result, decision=decision,
             driver_wall_sec=driver_wall, resume_epoch=self.resume_epoch,
         )
+        self._attach_solver_complete_peak(row)
         if pguard["enabled"]:
             row["path_ahead_guard_passed"] = bool(pguard["passed"])
             row["path_ahead_mm"] = pguard["tip_ahead_mm"]
@@ -3540,7 +3664,6 @@ class AutonomousDriver:
             new_state = result.get("state")
             if not new_state:
                 raise RuntimeError("Backend accepted attempt but returned no next donor state")
-            self.peak_rf2_kN = max(self.peak_rf2_kN, float(new_state["rf2_kN"]))
             self._set_peak_fields(row, accepted=True)
             self.donor = dict(new_state)
             if pguard.get("attempt_primary_tip_x_mm") is not None:

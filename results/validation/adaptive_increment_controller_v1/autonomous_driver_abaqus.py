@@ -33,7 +33,7 @@ import sys
 import time
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -310,6 +310,38 @@ def plan_step2_subdivision(cyc_cfg: Dict[str, Any], u2_hold: float, u2_target: f
     }
 
 
+def plan_step2_inc_limit(cyc_cfg: Dict[str, Any], u2_hold: float, u2_target: float,
+                         step2_num_increments: int,
+                         max_u2_increment_mm: Optional[float]) -> Dict[str, Any]:
+    policy = cyc_cfg.get("step2_inc_limit") or {}
+    factor = float(policy.get("safety_factor", 1.25))
+    margin = int(policy.get("safety_margin", 100))
+    minimum = int(policy.get("minimum", 200))
+    if factor < 1.0 or margin < 0 or minimum < 1:
+        raise ValueError("invalid step2_inc_limit policy")
+    required_advance = 0
+    required_amplitude = 0
+    if max_u2_increment_mm is not None and float(max_u2_increment_mm) > 0.0:
+        req = float(max_u2_increment_mm)
+        advance = abs(float(u2_target) - float(u2_hold))
+        required_advance = int(math.ceil(advance / req - 1.0e-12)) if advance > 0.0 else 1
+        table = step2_amplitude_table(cyc_cfg, u2_hold, u2_target)
+        max_slope = _max_piecewise_linear_slope(table)
+        required_amplitude = int(math.ceil(abs(float(u2_target)) * max_slope / req - 1.0e-12))
+    base_required = max(int(step2_num_increments), required_advance, required_amplitude, 1)
+    limit = max(minimum, int(math.ceil(base_required * factor)) + margin)
+    return {
+        "step2_inc_limit": int(limit),
+        "step2_inc_limit_required": int(base_required),
+        "step2_inc_limit_required_advance": int(required_advance),
+        "step2_inc_limit_required_amplitude": int(required_amplitude),
+        "step2_inc_limit_safety_factor": factor,
+        "step2_inc_limit_safety_margin": int(margin),
+        "step2_inc_limit_minimum": int(minimum),
+        "step2_inc_limit_policy": "max(minimum, ceil(max(num_increments,ceil(|advance|/max_du2),ceil(|u2_target|*max_amp_slope/max_du2))*safety_factor)+safety_margin)",
+    }
+
+
 def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedState, *,
                      job_base: str, deck_name: str, u2_hold: float, u2_target: float,
                      step2_num_increments: int, step1_line_search: bool,
@@ -365,6 +397,11 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
         cyc_cfg.get("step2_max_u2_increment_mm"),
     )
     step2_num_increments = int(subdivision["step2_num_increments"])
+    inc_plan = plan_step2_inc_limit(
+        cyc_cfg, u2_hold, u2_target, step2_num_increments,
+        cyc_cfg.get("step2_max_u2_increment_mm"),
+    )
+    step2_inc_limit = int(inc_plan["step2_inc_limit"])
     step2_dt = 1.0 / float(step2_num_increments)
     extrap_kw = f", EXTRAPOLATION={step2_extrapolation}" if step2_extrapolation else ""
     ramp = str(cyc_cfg.get("step2_ramp", "linear"))
@@ -401,7 +438,7 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
             f"N_RP, 2, 2, {float(u2_target):.12f}",
         ])
     step2_lines = [
-        f"*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC=1000{extrap_kw}",
+        f"*STEP, NAME=Step-2-Advance, NLGEOM=NO, INC={step2_inc_limit}{extrap_kw}",
         "*STATIC",
         f"{step2_dt}, 1.0, 1.0e-10, {step2_dt}",
         "*CONTROLS, PARAMETERS=TIME INCREMENTATION",
@@ -506,6 +543,8 @@ def write_cycle_deck(adir: Path, cfg: Dict[str, Any], tr_state: aic.CommittedSta
             "n_phys": len(tr_state.mesh.quads) + len(tr_state.mesh.tris),
             "step2_dt": step2_dt,
             "step2_num_increments": int(step2_num_increments),
+            "step2_inc_limit": int(step2_inc_limit),
+            "step2_inc_limit_plan": dict(inc_plan),
             "step2_subdivision": dict(subdivision),
             "step1_line_search": bool(step1_line_search),
             "step1_time_inc_controls": list(s1_ctrl_vals),
