@@ -72,6 +72,8 @@ PINNED_E_GPA = 210.0
 PINNED_NU = 0.30
 PINNED_GC_KN_MM = 0.0027
 PINNED_GC_CASE3_KN_MM = 0.00228
+SURROGATE_CASE3_L0_MM = 0.057
+SURROGATE_CASE3_GC_KN_MM = 0.000456
 PINNED_K_RES = 1.0e-7
 TOL_FORCE_CONTINUITY_PCT = 5.0
 SEVERANCE_RF2_FRACTION = 0.05
@@ -434,12 +436,16 @@ def validate_case_config(raw: Dict[str, Any]) -> None:
     if raw.get("schema") != "AUTONOMOUS_DRIVER_CASE_CONFIG_V1":
         errs.append(f"schema must be AUTONOMOUS_DRIVER_CASE_CONFIG_V1, got {raw.get('schema')!r}")
     case_id = raw.get("case_id")
+    surrogate_case3 = bool(case_id == "case3"
+                           and (raw.get("surrogate_non_equivalent") or {}).get("enabled") is True)
     if case_id not in PINNED_L0_BY_CASE:
         errs.append(f"case_id invalid: {case_id!r}")
     else:
         l0 = _clean_float(raw.get("l0_mm"))
-        if l0 is None or abs(l0 - PINNED_L0_BY_CASE[case_id]) > 1e-12:
-            errs.append(f"l0_mm must equal pinned {PINNED_L0_BY_CASE[case_id]} for {case_id}, got {raw.get('l0_mm')!r}")
+        exp_l0 = SURROGATE_CASE3_L0_MM if surrogate_case3 else PINNED_L0_BY_CASE[case_id]
+        if l0 is None or abs(l0 - exp_l0) > 1e-12:
+            errs.append(f"l0_mm must equal pinned {exp_l0} for {case_id}"
+                        f"{'_surrogate_non_equivalent' if surrogate_case3 else ''}, got {raw.get('l0_mm')!r}")
     mat = raw.get("material") or {}
     if _clean_float(mat.get("E_gpa")) != PINNED_E_GPA:
         errs.append(f"material.E_gpa must stay {PINNED_E_GPA}")
@@ -447,9 +453,11 @@ def validate_case_config(raw: Dict[str, Any]) -> None:
         errs.append(f"material.nu must stay {PINNED_NU}")
     if _clean_float(mat.get("k_res")) != PINNED_K_RES:
         errs.append(f"material.k_res must stay {PINNED_K_RES}")
-    exp_gc = PINNED_GC_CASE3_KN_MM if case_id == "case3" else PINNED_GC_KN_MM
+    exp_gc = (SURROGATE_CASE3_GC_KN_MM if surrogate_case3
+              else (PINNED_GC_CASE3_KN_MM if case_id == "case3" else PINNED_GC_KN_MM))
     if _clean_float(mat.get("gc_kn_mm")) != exp_gc:
-        errs.append(f"material.gc_kn_mm must stay {exp_gc} for {case_id}")
+        errs.append(f"material.gc_kn_mm must stay {exp_gc} for {case_id}"
+                    f"{'_surrogate_non_equivalent' if surrogate_case3 else ''}")
     cyc = raw.get("cycle") or {}
     if _clean_float(cyc.get("hold_gate_pct")) != TOL_FORCE_CONTINUITY_PCT:
         errs.append(f"cycle.hold_gate_pct must stay {TOL_FORCE_CONTINUITY_PCT}")

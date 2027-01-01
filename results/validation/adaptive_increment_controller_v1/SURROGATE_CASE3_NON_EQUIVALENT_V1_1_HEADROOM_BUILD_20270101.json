@@ -1,0 +1,247 @@
+{
+  "schema": "SURROGATE_CASE3_NON_EQUIVALENT_V1_1_HEADROOM_BUILD_20270101_V1",
+  "date": "2027-01-01",
+  "label": "NON_EQUIVALENT_CASE3_SURROGATE_NOT_THESIS_CASE3",
+  "source_shas": {
+    "autonomous_driver_v1.py": "2960166340F95D02CF16F92952F4E5D8C4F5E87E38A461C4734760CEE6BF4022",
+    "autonomous_driver_abaqus.py": "11CAB5FBDB2F4452F1E55D325F42BA14504650217BABB1D3221A330472895FD5",
+    "live_odb_metrics_producer.py": "0B5E0B0B721A93B7D17D97327EB6A439F6418EBAFC2030DFECF5A0C214DA1E6C",
+    "coarse_scaled_deck": "DE9ADBE2729705D7DC3D5C04DBBB56C89B1CB070E27D5F97A72BD3DE906E8786"
+  },
+  "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case3_surrogate_non_equivalent_v1_1_headroom_r1.json",
+  "config_sha256": "8FA8E4652E0A8B36C5C9B2F88BE6D272ECEDA49C72F86BD47CF87768BF9370D8",
+  "scaling_table": {
+    "plate_bounds_mm": {
+      "original": [
+        0.0,
+        65.0,
+        0.0,
+        120.0
+      ],
+      "new": [
+        0.0,
+        6.5,
+        0.0,
+        12.0
+      ],
+      "scale": 0.1
+    },
+    "slit_y_mm": {
+      "original": 70.0,
+      "new": 7.0,
+      "scale": 0.1
+    },
+    "slit_a0_notch_root_x_mm": {
+      "original": [
+        10.0,
+        10.0
+      ],
+      "new": [
+        1.0,
+        1.0
+      ],
+      "scale": 0.1
+    },
+    "slit_thickness_mm": {
+      "original": 0.4,
+      "new": 0.04000000000000001,
+      "scale": 0.1
+    },
+    "central_hole_xy_r_mm": {
+      "original": [
+        36.5,
+        51.0,
+        10.0
+      ],
+      "new": [
+        3.65,
+        5.1,
+        1.0
+      ],
+      "scale": 0.1
+    },
+    "lower_pin_hole_xy_r_mm": {
+      "original": [
+        20.0,
+        20.0,
+        5.0
+      ],
+      "new": [
+        2.0,
+        2.0,
+        0.5
+      ],
+      "scale": 0.1
+    },
+    "upper_pin_hole_xy_r_mm": {
+      "original": [
+        20.0,
+        100.0,
+        5.0
+      ],
+      "new": [
+        2.0,
+        10.0,
+        0.5
+      ],
+      "scale": 0.1
+    },
+    "rp_coords_mm": {
+      "original": [
+        20.0,
+        100.0
+      ],
+      "new": [
+        2.0,
+        10.0
+      ],
+      "scale": 0.1
+    },
+    "bc_collar_radius_mm": {
+      "original": 2.0,
+      "new": 0.2,
+      "scale": 0.1
+    },
+    "l0_mm": {
+      "original": 0.285,
+      "new": 0.057,
+      "scale": 0.2,
+      "note": "l0/5 (non-equivalent mixed scaling)"
+    },
+    "h_limit_mm": {
+      "original": 0.1425,
+      "new": 0.0285,
+      "note": "h<=l0/2"
+    },
+    "Gc_kn_mm": {
+      "original": 0.00228,
+      "new": 0.000456,
+      "scale": 0.2,
+      "note": "Gc/5"
+    },
+    "E_gpa_nu_k_res": {
+      "original": [
+        210.0,
+        0.3,
+        1e-07
+      ],
+      "new": [
+        210.0,
+        0.3,
+        1e-07
+      ],
+      "scale": 1.0
+    },
+    "u2_advance_mm": {
+      "original": 0.0125,
+      "new": 0.00125,
+      "scale": 0.1
+    },
+    "step2_max_u2_increment_mm": {
+      "original": 0.0015625,
+      "new": 0.00015625,
+      "scale": 0.1
+    },
+    "step1_load_target_u2_mm": {
+      "original": 0.048,
+      "new": 0.0048,
+      "scale": 0.1
+    },
+    "min_elem_area_mm2": {
+      "original": 0.015,
+      "new": 0.0006,
+      "scale": 0.04000000000000001
+    },
+    "path_ahead_guard_mm": {
+      "original": {
+        "max_ahead": 10.26,
+        "max_tip_jump": 6.84,
+        "max_tip_regression": 0.57
+      },
+      "new": {
+        "max_ahead": 2.052,
+        "max_tip_jump": 1.368,
+        "max_tip_regression": 0.114
+      },
+      "scale": 0.2
+    },
+    "corridor_physical_mm": {
+      "original": {
+        "bounds": [
+          0,
+          65,
+          0,
+          120
+        ],
+        "hole_clearance": 0.5,
+        "tip_ahead": 3.42,
+        "wake_back": 0.5,
+        "half_height": 3.0
+      },
+      "new": {
+        "bounds": [
+          0,
+          6.5,
+          0,
+          12
+        ],
+        "hole_clearance": 0.1,
+        "tip_ahead": 0.684,
+        "wake_back": 0.1,
+        "half_height": 0.6
+      },
+      "note": "geometry bounds /10; l0-based corridor offsets scaled l0 ratio 0.2"
+    },
+    "reduced_directional_l0_mults": {
+      "original": [
+        4,
+        2,
+        1
+      ],
+      "new": [
+        6,
+        2,
+        1
+      ],
+      "note": "V1.1 ahead6/lat2/beh1"
+    },
+    "scaled_coarse_deck": {
+      "source_deck": "D:\\Master thesis\\autonomous-driver-v1\\models\\pandey_kumar_mode1\\335_crossbench_exp_v5_packages\\P3_case3_c00_exp5_r2_donor_v1_entryq\\solve\\PK_C3_C00_EXP5R2_DONOR_V1.inp",
+      "scaled_deck": "D:\\Master thesis\\autonomous-driver-v1\\models\\pandey_kumar_mode1\\336_autonomous_driver_v1\\P3_case3_surrogate_non_equivalent_6p5x12_donor\\coarse\\PK_C3_SURROGATE_6P5X12_NON_EQUIVALENT_DONOR.inp",
+      "node_lines_scaled": 4813,
+      "coordinate_scale": 0.1,
+      "scaled_deck_sha256": "DE9ADBE2729705D7DC3D5C04DBBB56C89B1CB070E27D5F97A72BD3DE906E8786"
+    },
+    "non_equivalent_label": "NEVER_THESIS_CASE3"
+  },
+  "step0": {
+    "audit_path": "results/validation/adaptive_increment_controller_v1/SURROGATE_CASE3_NON_EQUIVALENT_V1_1_STEP0_PREVIEW_20270101/SURROGATE_C3_STEP0_AUDIT.json",
+    "audit_sha256": "F5A56C9947A199ADDE500C1A579FABDB1952CC1D0E9CFF9C7F6DD2177D9EECD6",
+    "images": [
+      {
+        "kind": "mesh_only",
+        "path": "results/validation/adaptive_increment_controller_v1/SURROGATE_CASE3_NON_EQUIVALENT_V1_1_STEP0_PREVIEW_20270101/SURROGATE_C3_STEP0_mesh_only.png",
+        "sha256": "277E95B4C71501043377AEF22BF50D6DB3355A70702107E623E9028E34F4AA44"
+      },
+      {
+        "kind": "damage_only",
+        "path": "results/validation/adaptive_increment_controller_v1/SURROGATE_CASE3_NON_EQUIVALENT_V1_1_STEP0_PREVIEW_20270101/SURROGATE_C3_STEP0_damage_only.png",
+        "sha256": "29A99738F1CFE4C761511E33B35FD78F39EA97DD8E2DDDB57F2D1D2028A04565"
+      }
+    ],
+    "base_coarse_elems": 4671,
+    "step0_refined_elems": 12225
+  },
+  "job_name": "PK_AUTODRV_C3_SINGLEJOB_EQ_SURROGATE_NON_EQUIVALENT_HEADROOM_R1",
+  "contract_id": "AUTODRV_V1_CASE3_SURROGATE_NON_EQUIVALENT_HEADROOM_R1",
+  "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c3_surrogate_non_equivalent_v1_1_headroom_r1_lq64_entryq",
+  "out_dir": "P3_case3_surrogate_non_equivalent_6p5x12_v1_1_headroom_r1_lq64_entryq",
+  "manifest_name": "M1_PK_AUTODRV_C3_SINGLEJOB_EQ_SURROGATE_NON_EQUIVALENT_HEADROOM_R1_MANIFEST.json",
+  "manifest_sha256": "604B4D242056E94C341F5829CCA4FE39DE67E1F4A6DD1A8A5C8CD8C25D21C4B0",
+  "pbs_name": "submit_PK_AUTODRV_C3_SINGLEJOB_EQ_SURROGATE_NON_EQUIVALENT_HEADROOM_R1.pbs",
+  "pbs_sha256": "DC52F8BA401727553A1451FD3AF3D447EBBADC19984A40A2CF8BC07465E63DB4",
+  "bundle_name": "AUTODRV_C3_SURROGATE_NON_EQUIVALENT_V1_1_HEADROOM_R1_BUNDLE.tar.gz",
+  "bundle_sha256": "EC5FA7C056AC6EB2D86C9C064A6AF1BD8513F445D294B631FFA6B91974D63E04",
+  "command_sha256": "710271173C59F673BC23C28D73E377FB109C57A52EC5A4137BE3225394B11AEE",
+  "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11"
+}
