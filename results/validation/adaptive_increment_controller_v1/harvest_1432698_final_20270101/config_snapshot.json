@@ -1,0 +1,355 @@
+{
+  "config": {
+    "case_id": "case1",
+    "coarse_donor": {
+      "campaign_id": "AUTONOMOUS_DRIVER_V1_CASE1",
+      "causal_cutoff": {
+        "expected_from_recorded": {
+          "note": "Fresh-start reduced validation: framework generates Step-0 from initial coarse mesh; causal max_d>=0.30 cutoff unchanged; no prior-solution donor or predefined crack path.",
+          "threshold": 0.3
+        },
+        "fallback": "last_frame",
+        "rule": "max_d_threshold",
+        "scan": "chronological_first_crossing",
+        "threshold": 0.3
+      },
+      "deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp",
+      "fresh_start_step0": {
+        "annulus_holes": [],
+        "annulus_width_l0_mult": 0.5,
+        "disc_center_xy_mm": [
+          0.5,
+          0.5
+        ],
+        "disc_enabled": true,
+        "disc_radius_l0_mult": 6.0,
+        "enabled": true,
+        "h_over_l0_limit": 0.5,
+        "initial_coarse_deck_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/PK_C1_C00_EXP5R2_DONOR_V7.inp",
+        "load_target_u2_mm": null,
+        "min_angle_deg": 15.0,
+        "policy": "Framework-generated Step-0 from initial coarse mesh only (R=6*l0 notch disc only (no holes)); h<=l0/2; reduced frozen framework; no hand-built donor; no predefined crack path; no broad-band pre-refinement.",
+        "quality_repair": true,
+        "rp_coords_mm": [
+          0.5,
+          1.0
+        ]
+      },
+      "job_base": "AUTOC1_V1_1_STOP_ACCEPT_STEP0",
+      "uel_rel": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P0_case1_c00_exp5_r2_donor_v7_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+    },
+    "coverage_guard": {
+      "ahead_h_guard_l0": 4.0,
+      "band_include_damage_threshold": 0.3,
+      "band_include_plate_boundary_nodes": false,
+      "coarse_ahead_enlarge_step_l0": 4.0,
+      "coarse_ahead_policy": "enlarge_path_ahead_retry",
+      "damage_threshold": 0.3,
+      "enabled": true,
+      "exclude_plate_boundary_low_damage": true,
+      "graded_safety": {
+        "early_threshold": 0.3,
+        "enabled": true,
+        "fine_h_over_l0": 0.5,
+        "mature_threshold": 0.5,
+        "notes": "REDUCED V1.1 graded safety: reject ONLY d>=0.50 in coarse h>l0/2 OR d>=0.30 in h>l0; d in [0.30,0.50) inside ring1 (0.5*l0<h<=l0) permitted. Healing=0, force gate, documented snap, rollback max 3 unchanged.",
+        "ring1_h_over_l0": 1.0
+      },
+      "hotspot_damage_threshold": 0.3,
+      "hotspot_min_nodes": 1,
+      "local_patch": {
+        "directional_ahead_l0_mult": 4.0,
+        "enabled": true,
+        "max_local_patches": 4,
+        "radius_l0_mult": 1.0
+      },
+      "max_coarse_ahead_enlargements": 8,
+      "max_coverage_halvings": 10,
+      "notes": "V2 aligned d>=0.30 framework: coverage guard and receiver band use same d>=0.30 threshold; path-ahead 4*l0 guard and max enlargement 6 (4*l0 eval/refine base + 6*4*l0 => 28*l0 forward envelope) aligned with max_tip_jump 24*l0; full-plate corridor; explicit boundary/hole-clearance exclusions recorded; h<=l0/2 unchanged; checkpoint assertion unchanged. | REDUCED generic framework: exact local patch radius1*l0 merge/no truncation/pending0; strict incident audit at all d>=0.30 core/boundary nodes h<=l0/2; boundary-aware narrow final band within8*l0; verified tip-boundary path-ahead exemption only (damage strict); adaptive advance disabled initially per HND067/068.",
+      "plate_boundary_exclude_max_d": 0.3,
+      "refined_h_over_l0": 0.5,
+      "tip_boundary_exemption_enabled": true,
+      "tip_boundary_exemption_tol_mm": 1e-05,
+      "tip_margin_l0": 2.0
+    },
+    "cycle": {
+      "adaptive_advance": {
+        "advance_factor": 0.5,
+        "enabled": false,
+        "min_advance_mm": 0.00625,
+        "rapid_hotspot_growth_nodes": 100,
+        "rapid_tip_growth_l0_mult": 4.0,
+        "reason": "Superseded by REDUCED V1.1 stop_and_accept fine stepping & nominal cap per HND-106."
+      },
+      "cosine_ramp_points": 25,
+      "documented_snap_accept": {
+        "disclose": true,
+        "enabled": true,
+        "invariant_abs_tol_pct": 0.0005,
+        "notes": "Generic invariant-hold documented snap: hold_end<donor, end<donor, hold_jump<0 reproduced across prior advance-halving at same coverage level, d/h healing zero, coverage guard passed; exact hold percentage disclosed; no first-attempt snap.",
+        "require_coverage_guard_passed": true,
+        "require_falling_rf2": true,
+        "require_healing_zero": true,
+        "require_invariant_hold_across_halvings": true
+      },
+      "early_intervention": {
+        "advance_scale": 0.5,
+        "enabled": false,
+        "max_d_threshold": 0.2
+      },
+      "hold_gate_pct": 5.0,
+      "iteration_cap": 100,
+      "late_stage": {
+        "enabled": false,
+        "rf2_below_pct_of_peak": 50,
+        "step2_num_increments": 100,
+        "step2_settle_frac": 0.45,
+        "u2_advance_mm": 3.75e-05
+      },
+      "max_cycles": 80,
+      "max_halvings": 3,
+      "refinement": {
+        "final_stage_band": {
+          "enabled": false,
+          "notes": "Replaced by generic boundary-aware narrow final band when hotspot/tip within8*l0 of any plate boundary; no hard-coded rectangle/path."
+        },
+        "multi_hotspot": {
+          "enabled": false,
+          "notes": "Separate hotspots handled by reduced_refinement local zones; no connecting broad band."
+        },
+        "ratio": 1.25,
+        "red_green": {
+          "allowed_max_level": 8,
+          "apply_arc_snapback": true,
+          "corridor": {
+            "corridor_bounds_mode": "full_plate",
+            "corridor_x_max_mm": 1.0,
+            "corridor_x_min_mm": 0.0,
+            "corridor_y_max_mm": 1.0,
+            "corridor_y_min_mm": 0.0,
+            "damage_node_threshold": 0.3,
+            "half_height_l0_mult": 6.0,
+            "half_height_mm": 0.05,
+            "hole_clearance_mm": 0.0,
+            "include_damage_wake": true,
+            "notes": "V2 full_plate corridor: bounds equal geometry.plate_bounds; path-ahead guard max_ahead=28*l0 and max_tip_jump=24*l0 provide full allowed forward re-nucleation envelope with receiver enlargement6 radius28*l0; hole_clearance geometry-specific and recorded; base refinement 6*l0/eval4*l0 retained.",
+            "tip_ahead_l0_mult": 12.0,
+            "tip_ahead_mm": 0.09,
+            "wake_back_l0_mult": 0.3,
+            "wake_back_mm": 0.00225
+          },
+          "enforce_donor_h_le_l0_half": true,
+          "flank_aware": true,
+          "max_elem_d_elem": 0.6,
+          "max_refinement_iterations": 8,
+          "min_elem_area_mm2": 1e-05,
+          "notes": "REDUCED frozen framework: conforming 1.25x red-green, full-plate corridor with geometry-specific bounds/clearance, h<=l0/2 active band, 0 hanging ties, 7/7 holes untouched; no hard-coded path.",
+          "zz_top_count": 150,
+          "zz_top_frac": 0.02
+        },
+        "reduced_refinement": {
+          "accuracy_safeguards": {
+            "d_coverage_core": 0.3,
+            "force_hold_documented_snap": true,
+            "h_core_l0_half": 0.5,
+            "no_hardcoded_path": true,
+            "no_healing": true,
+            "path_ahead_guard": true,
+            "severance_terminal_rf_fraction": 0.05,
+            "step0_r6_disc_thin_hole_annuli": true
+          },
+          "boundary_band": {
+            "behind_l0_mult": 1.0,
+            "core_h_over_l0": 0.5,
+            "core_width_l0_mult": 4.0,
+            "enabled": true,
+            "ring1_width_l0_mult": 2.0,
+            "ring2_width_l0_mult": 4.0,
+            "trigger_l0_mult": 8.0
+          },
+          "directional": {
+            "ahead_l0_mult": 6.0,
+            "behind_l0_mult": 1.0,
+            "core_damage_threshold": 0.3,
+            "core_h_over_l0": 0.5,
+            "lateral_l0_mult": 2.0
+          },
+          "enabled": true,
+          "graded": {
+            "ring1_h_over_l0": 1.0,
+            "ring1_width_l0_mult": 1.0,
+            "ring2_h_over_l0": 2.0,
+            "ring2_width_l0_mult": 2.0
+          },
+          "local_patch": {
+            "margin_l0_mult": 1.0,
+            "merge_overlapping": true
+          },
+          "narrow_wake": {
+            "fine_margin_l0_mult": 1.5,
+            "mature_damage_threshold": 0.5,
+            "wake_coarsening": {
+              "enabled": false,
+              "reason": "Offline saved Case2 snapshot geometry test could not certify solver-coupled no-healing/force/path invariance; disabled per rule; narrow-wake fine retention and graded rings retained."
+            }
+          },
+          "policy": "direction_graded_narrow_wake_thin_annulus_separate_hotspots",
+          "separate_hotspots": {
+            "connect_only_if_damage_bridges": true,
+            "enabled": true
+          },
+          "strict_incident_audit": {
+            "boundary_nodes_included": true,
+            "damage_threshold": 0.3,
+            "enabled": true,
+            "require_all_incident_elems_h_over_l0": 0.5
+          },
+          "thin_hole_annulus": {
+            "core_h_over_l0": 0.5,
+            "ring1_width_l0_mult": 0.5,
+            "ring2_width_l0_mult": 1.0,
+            "width_l0_mult": 0.5
+          }
+        },
+        "strategy": "red_green_current"
+      },
+      "retained_peak_rf2_kN": null,
+      "rf_tail_extension": {
+        "enabled": false,
+        "notes": "Disabled for R2 continuation: stop at canonical RF2<=5% retained peak (0.038748118 kN) severance criterion.",
+        "step2_num_increments": 8,
+        "step2_settle_frac": 0.4,
+        "target_rf2_fraction_of_peak": 0.0005,
+        "u2_advance_mm": 0.00015
+      },
+      "rollback": {
+        "allow_config_change_on_resume": true,
+        "allow_config_change_on_snap_resume": true,
+        "halve_on_step1_hold_breach": true,
+        "policy": "half_advance",
+        "restart_last_accepted_on_resume": false,
+        "resume_after_terminal_snap": true,
+        "resume_from_accepted_cycle": null
+      },
+      "severance": {
+        "rf2_fraction_of_peak": 0.05
+      },
+      "snap_exception": {
+        "disclose": true,
+        "enabled": true,
+        "max_abs_e_fr_hold_jump_pct": 10,
+        "require_falling_rf2": true,
+        "require_healing_zero": true,
+        "rf2_below_pct_of_peak": 40
+      },
+      "step1_line_search": false,
+      "step1_time_inc_controls": [
+        120,
+        120,
+        140,
+        200,
+        150,
+        4,
+        100,
+        10
+      ],
+      "step2_extrapolation": "NO",
+      "step2_line_search": false,
+      "step2_max_u2_increment_mm": 1.875e-05,
+      "step2_num_increments": 8,
+      "step2_ramp": "linear_hold",
+      "step2_settle_frac": 0.4,
+      "stop_and_accept": {
+        "d50_trigger_l0_mult": 1.5,
+        "early_threshold": 0.3,
+        "enabled": true,
+        "extra_margin_l0_mult": 0.5,
+        "feed_filename": "v1_1_stop_and_accept_live_metrics.json",
+        "fine_stepping": {
+          "factor": 0.5,
+          "hole_proximity_l0_mult": 6.0,
+          "near_peak_rf2_fraction": 0.9,
+          "second_rf_rise_drop_fraction": 0.02
+        },
+        "mature_threshold": 0.5,
+        "notes": "REDUCED V1.1 stop-and-accept (HND-106): clean equilibrium stop-frame accept when d>=0.50 front within max(1.5*l0, expected+0.5*l0) of h>l0/2 boundary OR d>=0.30 front reaches boundary (every hotspot incl. hole re-nucleation). Linear hold, nominal advance cap, fine stepping 0.5x near initiation/peak/new hotspot/6*l0 hole-boundary/2nd RF rise, exact shifted pre-patch. | R2 fix (from 1432695 cycle07): Step-1-Hold never triggers stop-and-accept; INCOMPLETE_TWO_STEP_OUTPUT routes to graded safety local_patch_retry; pre_patch_shift_l0_mult=2.5.",
+        "poll_interval_sec": 15.0,
+        "pre_patch_from_stop_front": true,
+        "pre_patch_shift_l0_mult": 2.5,
+        "producer_enabled": true,
+        "producer_interval_sec": 15.0
+      },
+      "stop_on_invariant_hold_breach": true,
+      "u2_advance_mm": 0.00015,
+      "u2_hold_compare_tol_mm": 1e-08,
+      "wall_budget_sec": 590400.0
+    },
+    "donor_h_guard": {
+      "enabled": true,
+      "eval_radius_l0_mult": 4.0,
+      "max_h_over_l0": 0.5,
+      "refine_radius_l0_mult": 6.0,
+      "tip_radius_l0_mult": 3.0
+    },
+    "framework_template": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/CONSOLIDATED_GENERIC_FRAMEWORK_TEMPLATE_V2_D030_PB_LOCAL_PATCH_COMPLETE.json",
+    "framework_version": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED_V1_1_STOP_ACCEPT",
+    "geometry": {
+      "bc_collar": {
+        "enabled": true,
+        "include_nodesets": [
+          "N_TOP",
+          "N_BOTTOM",
+          "N_PIN"
+        ],
+        "radius_mm": 0.0
+      },
+      "expected_holes": 0,
+      "hole_radius_check_tol_mm": 1.5e-05,
+      "notch_root_x_mm": 0.5,
+      "plate_bounds": [
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "slit_a0": 0.5,
+      "slit_y": 0.5,
+      "tip_d_threshold": 0.5,
+      "tip_rule": "max_x_d_ge_threshold"
+    },
+    "l0_mm": 0.0075,
+    "material": {
+      "E_gpa": 210.0,
+      "gc_kn_mm": 0.0027,
+      "k_res": 1e-07,
+      "nu": 0.3,
+      "provenance": "Frozen benchmark constants (G0-03); unchanged by driver."
+    },
+    "path_ahead_guard": {
+      "enabled": true,
+      "max_ahead_mm": 0.27,
+      "max_tip_jump_mm": 0.18,
+      "max_tip_regression_mm": 0.015,
+      "tip_definition": "primary_component_containing_donor_tip_max_x_d_ge_0p5"
+    },
+    "schema": "AUTONOMOUS_DRIVER_CASE_CONFIG_V1",
+    "solver": {
+      "abaqus_executable": "abaqus",
+      "backend": "abaqus",
+      "cpus": 1,
+      "inactivity_timeout_sec": 7200.0,
+      "job_prefix": "AUTOC1",
+      "memory_gb": 16,
+      "notes": "REDUCED V1.1 STOP-AND-ACCEPT single rank serial in 64GB/168h longq (HND-106); ahead6/lat2/beh1 h<=l0/2, ring1 h<=l0, ring2 h<=2*l0, narrow wake, thin annuli, separate hotspots, wake coarsening OFF, linear_hold, graded safety + rejection/rollback kept.",
+      "per_attempt_timeout_sec": 14400.0
+    },
+    "status": "CONFIGURED_V1_1_STOP_ACCEPT_R2",
+    "title": "Case 1 REDUCED V1.1 STOP-AND-ACCEPT R2 (Step-1-Hold guard fix + pre_patch_shift 2.5*l0)",
+    "upgrade_schema": "DRIVER_PATHAHEAD_UPGRADE_V1",
+    "variant": "CASE1_REDUCED_V1_1_STOP_ACCEPT_R2"
+  },
+  "config_sha256": "CDDE91C27DD5DB2BE888467577F0D09BA829F2DE19D54409099B03D3293F1560",
+  "driver_version": "2.3.0",
+  "mode": "real",
+  "schema": "AUTONOMOUS_DRIVER_CONFIG_SNAPSHOT_V1"
+}
