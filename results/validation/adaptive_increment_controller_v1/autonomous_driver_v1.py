@@ -116,6 +116,7 @@ def is_deterministic_preprocessing_failure(metrics: Dict[str, Any]) -> bool:
             and str(metrics.get("failure_phase") or "").upper() == "PREPROCESSING")
 ACCEPTED_STATUS = "ACCEPTED"
 ACCEPTED_STOP_AND_ACCEPT = "ACCEPTED_STOP_AND_ACCEPT"
+ACCEPTED_STATUSES = (ACCEPTED_STATUS, ACCEPTED_STOP_AND_ACCEPT)
 REJECTED_GATE_BREACH = "REJECTED_GATE_BREACH"
 REJECTED_NONCONVERGENCE = "REJECTED_NONCONVERGENCE"
 REJECTED_POSTPROCESS_FAILED = "REJECTED_POSTPROCESS_FAILED"
@@ -3527,7 +3528,7 @@ class AutonomousDriver:
             total_cycle += dw
             if is_coarse:
                 coarse_solve += sw; coarse_prep += pw; coarse_post += qw
-            elif status == ACCEPTED_STATUS:
+            elif status in ACCEPTED_STATUSES:
                 acc_solve += sw; acc_prep += pw; acc_post += qw
             elif status == INTERRUPTED_STATUS:
                 intr_solve += sw; intr_prep += pw; intr_post += qw
@@ -3606,14 +3607,17 @@ class AutonomousDriver:
         cost_rows = []
         accepted_solver = rejected_solver = interrupted_solver = coarse_solver = 0.0
         total_driver = 0.0
+        total_monitoring = 0.0
         for r in rows:
             sw = float(r.get("solver_wall_sec") or 0.0)
             dw = float(r.get("driver_wall_sec") or 0.0)
+            mon = float(r.get("monitoring_overhead_sec") or 0.0)
+            total_monitoring += mon
             total_driver += dw
             status = r.get("status")
             if r.get("kind") == "COARSE_DONOR":
                 coarse_solver += sw
-            elif status == ACCEPTED_STATUS:
+            elif status in ACCEPTED_STATUSES:
                 accepted_solver += sw
             elif status == INTERRUPTED_STATUS:
                 interrupted_solver += sw
@@ -3628,6 +3632,7 @@ class AutonomousDriver:
                 "u2_target_mm": r.get("target_u2_mm"), "u2_end_mm": r.get("u2_end_mm"),
                 "elems": r.get("elems"),
                 "solver_wall_sec": round(sw, 6), "driver_wall_sec": round(dw, 6),
+                "monitoring_overhead_sec": round(mon, 6),
                 "pbs_walltime": r.get("pbs_walltime"),
             })
         total_solver = accepted_solver + rejected_solver + interrupted_solver + coarse_solver
@@ -3638,7 +3643,7 @@ class AutonomousDriver:
             "rows": cost_rows,
             "totals": {
                 "coarse_donor_count": sum(1 for r in rows if r.get("kind") == "COARSE_DONOR"),
-                "accepted_cycle_attempts_count": sum(1 for r in rows if r.get("kind") != "COARSE_DONOR" and r.get("status") == ACCEPTED_STATUS),
+                "accepted_cycle_attempts_count": sum(1 for r in rows if r.get("kind") != "COARSE_DONOR" and r.get("status") in ACCEPTED_STATUSES),
                 "rejected_attempts_count": sum(1 for r in rows if r.get("kind") != "COARSE_DONOR" and r.get("status") in REJECTED_STATUSES),
                 "rejected_gate_breach_count": sum(1 for r in rows if r.get("status") == REJECTED_GATE_BREACH),
                 "rejected_nonconvergence_count": sum(1 for r in rows if r.get("status") == REJECTED_NONCONVERGENCE),
@@ -3648,6 +3653,7 @@ class AutonomousDriver:
                 "accepted_solver_wall_sec": round(accepted_solver, 3),
                 "rejected_solver_wall_sec": round(rejected_solver, 3),
                 "interrupted_solver_wall_sec": round(interrupted_solver, 3),
+                "monitoring_overhead_sec_total": round(total_monitoring, 3),
                 "total_solver_wall_sec_incl_rejected": round(total_solver, 3),
                 "total_solver_wall_min_incl_rejected": round(total_solver / 60.0, 2),
                 "total_driver_wall_sec": total_driver,
@@ -3658,7 +3664,7 @@ class AutonomousDriver:
     def _build_summary(self) -> Dict[str, Any]:
         last_acc = None
         for r in reversed(self.history):
-            if r.get("status") == ACCEPTED_STATUS and r.get("kind") != "COARSE_DONOR":
+            if r.get("status") in ACCEPTED_STATUSES and r.get("kind") != "COARSE_DONOR":
                 last_acc = r
                 break
         final_rf2 = None
@@ -4103,7 +4109,7 @@ class AutonomousDriver:
                         INTERRUPTED_STATUS):
                     request["retry_of_attempt_id"] = r.get("attempt_id")
                     break
-                if r.get("cycle") == c and r.get("status") == ACCEPTED_STATUS:
+                if r.get("cycle") == c and r.get("status") in ACCEPTED_STATUSES:
                     break
         self.logger.event(
             "predictive_refinement_selection", attempt_id=attempt_id, cycle=c, attempt_index=a,

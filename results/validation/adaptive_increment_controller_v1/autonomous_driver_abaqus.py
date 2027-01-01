@@ -1749,6 +1749,101 @@ def _point_to_polygon_distance(px: float, py: float, pts: Sequence[Tuple[float, 
     return 0.0 if inside else best
 
 
+def audit_local_patch_center_coverage(
+    mesh: aic.MeshModel,
+    centers: Sequence[Sequence[float]],
+    h_allowed_mm: float,
+    *,
+    plate_bounds: Optional[Sequence[float]] = None,
+    circles: Optional[Sequence[Dict[str, Any]]] = None,
+    hole_clearance_mm: float = 0.0,
+    slit_y: Optional[float] = None,
+    slit_a0: Optional[float] = None,
+    cover_tol_mm: float = 1.0e-5,
+    boundary_tol_mm: float = 1.0e-5,
+) -> Dict[str, Any]:
+    """Explicit center coverage audit with edge tolerance and geometry exemptions.
+
+    A center is COVERED when its point-to-polygon distance to at least one mesh
+    element is <= cover_tol_mm (handles centers on shared edges/nodes); the
+    minimum element h at that center is recorded. A center that cannot be
+    covered is EXPLICITLY_EXEMPT only on a geometry boundary/clearance (plate
+    boundary/outside, slit boundary, or hole rim/clearance); otherwise it is
+    UNCOVERED_NO_REMEDY and must fail closed.
+    """
+    details: List[Dict[str, Any]] = []
+    covered = 0
+    exempt = 0
+    uncovered = 0
+    max_min_h: Optional[float] = None
+    for center in centers:
+        bx, by = float(center[0]), float(center[1])
+        best_h: Optional[float] = None
+        best_eid: Optional[int] = None
+        for eid, conn in list(mesh.quads.items()) + list(mesh.tris.items()):
+            pts = [mesh.nodes[int(n)] for n in conn if int(n) in mesh.nodes]
+            if not pts:
+                continue
+            if _point_to_polygon_distance(bx, by, pts) <= cover_tol_mm:
+                hval = element_char_size_mm(mesh, eid)
+                if best_h is None or hval < best_h:
+                    best_h = hval
+                    best_eid = int(eid)
+        if best_h is not None:
+            covered += 1
+            max_min_h = best_h if max_min_h is None else max(max_min_h, best_h)
+            details.append({
+                "center": [bx, by], "status": "COVERED",
+                "min_h_mm": float(best_h), "element": best_eid,
+                "exemption": None,
+            })
+            continue
+        reason: Optional[str] = None
+        if plate_bounds is not None and len(plate_bounds) >= 4:
+            xmin, xmax, ymin, ymax = float(plate_bounds[0]), float(plate_bounds[1]), float(plate_bounds[2]), float(plate_bounds[3])
+            if bx < xmin - boundary_tol_mm or bx > xmax + boundary_tol_mm or by < ymin - boundary_tol_mm or by > ymax + boundary_tol_mm:
+                reason = "OUTSIDE_PLATE_DOMAIN"
+            elif (abs(bx - xmin) <= boundary_tol_mm or abs(bx - xmax) <= boundary_tol_mm
+                  or abs(by - ymin) <= boundary_tol_mm or abs(by - ymax) <= boundary_tol_mm):
+                reason = "PLATE_BOUNDARY"
+        if reason is None and slit_y is not None and slit_a0 is not None:
+            if abs(by - float(slit_y)) <= boundary_tol_mm and bx <= float(slit_a0) + boundary_tol_mm:
+                reason = "SLIT_BOUNDARY"
+        if reason is None and circles:
+            for c in circles:
+                rr = math.hypot(bx - float(c["cx"]), by - float(c["cy"]))
+                rad = float(c["r"])
+                if rr <= rad + cover_tol_mm:
+                    reason = "HOLE_RIM_OR_INTERIOR"
+                    break
+                if rr <= rad + float(hole_clearance_mm) + boundary_tol_mm:
+                    reason = "HOLE_CLEARANCE"
+                    break
+        if reason is not None:
+            exempt += 1
+            details.append({
+                "center": [bx, by], "status": "EXPLICIT_GEOMETRY_EXEMPT",
+                "min_h_mm": None, "element": None, "exemption": reason,
+            })
+        else:
+            uncovered += 1
+            details.append({
+                "center": [bx, by], "status": "UNCOVERED_NO_REMEDY",
+                "min_h_mm": None, "element": None, "exemption": None,
+            })
+    h_centers_ok = bool(covered == 0 or (max_min_h is not None and max_min_h <= float(h_allowed_mm) + 1e-12))
+    return {
+        "centers_count": len(centers),
+        "covered_centers": int(covered),
+        "exempt_centers": int(exempt),
+        "uncovered_centers": int(uncovered),
+        "max_min_h_at_centers_mm": (float(max_min_h) if max_min_h is not None else None),
+        "h_at_centers_ok": h_centers_ok,
+        "all_covered_or_exempt": bool(uncovered == 0),
+        "center_details": details,
+    }
+
+
 def compute_graded_safety_metrics(mesh: aic.MeshModel, d_node: Dict[int, float],
                                   elem_h: Dict[int, float], l0: float,
                                   *,
@@ -2945,6 +3040,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     local_patch_audit["core_incident_h_audit"] = core_incident_audit
     local_patch_audit["core_incident_h_ok"] = bool(core_incident_audit is not None and core_incident_audit.get("passed")) if reduced_enabled else None
     if lp_enabled:
+        pend_cov = _local_patch_pending_elems(ref_mesh)
         max_min_h = 0.0; covered = 0
         for bx, by in lp_centers:
             best_h = None
@@ -2963,24 +3059,38 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             if best_h is not None:
                 covered += 1; max_min_h = max(max_min_h, best_h)
         pending_final = _local_patch_pending_elems(ref_mesh)
-        local_patch_audit["covered_centers"] = int(covered)
-        local_patch_audit["max_min_h_at_centers_mm"] = float(max_min_h) if covered > 0 else None
+        center_cov = audit_local_patch_center_coverage(
+            ref_mesh, lp_centers, h_allowed,
+            plate_bounds=pb, circles=circles, hole_clearance_mm=hole_clear,
+            slit_y=sy, slit_a0=sa,
+        )
+        local_patch_audit["legacy_covered_centers_poly_tol_1e8"] = int(covered)
+        local_patch_audit["legacy_max_min_h_at_centers_mm"] = float(max_min_h) if covered > 0 else None
+        local_patch_audit["covered_centers"] = int(center_cov["covered_centers"])
+        local_patch_audit["exempt_centers"] = int(center_cov["exempt_centers"])
+        local_patch_audit["uncovered_centers"] = int(center_cov["uncovered_centers"])
+        local_patch_audit["max_min_h_at_centers_mm"] = center_cov["max_min_h_at_centers_mm"]
+        local_patch_audit["h_at_centers_ok"] = bool(center_cov["h_at_centers_ok"])
+        local_patch_audit["all_covered_or_exempt"] = bool(center_cov["all_covered_or_exempt"])
+        local_patch_audit["center_details"] = center_cov["center_details"]
         local_patch_audit["pending_elems_final"] = len(pending_final)
         local_patch_audit["pending_max_h_final_mm"] = max((element_char_size_mm(ref_mesh, e) for e in pending_final), default=None)
-        local_patch_audit["refined_h_ok"] = bool(covered == len(lp_centers)
+        local_patch_audit["refined_h_ok"] = bool(center_cov["all_covered_or_exempt"]
                                                  and not pending_final
-                                                 and max_min_h <= h_allowed + 1e-12
+                                                 and center_cov["h_at_centers_ok"]
                                                  and (bool(core_incident_audit.get("passed"))
                                                       if core_incident_audit is not None else True))
     if lp_enabled and not local_patch_audit.get("refined_h_ok"):
         raise RuntimeError(
             "LOCAL_PATCH_H_GUARD_UNSATISFIED: receiver local-patch h_target not reached "
             f"(centers={len(lp_centers)}, covered={local_patch_audit.get('covered_centers')}, "
+            f"exempt={local_patch_audit.get('exempt_centers')}, uncovered={local_patch_audit.get('uncovered_centers')}, "
             f"max_min_h_at_centers_mm={local_patch_audit.get('max_min_h_at_centers_mm')}, "
             f"pending_elems={local_patch_audit.get('pending_elems_final')}, "
             f"pending_max_h_mm={local_patch_audit.get('pending_max_h_final_mm')}, "
             f"core_incident_coarse_nodes={None if core_incident_audit is None else core_incident_audit.get('coarse_incident_nodes')}, "
-            f"h_allowed_mm={h_allowed}, iterations_used={len(iterations)}, cap={iteration_cap})")
+            f"h_allowed_mm={h_allowed}, iterations_used={len(iterations)}, cap={iteration_cap}, "
+            f"center_details={local_patch_audit.get('center_details')})")
     if reduced_enabled and not local_patch_audit.get("core_incident_h_ok"):
         raise RuntimeError(
             "CORE_INCIDENT_H_GUARD_UNSATISFIED: every incident element at d>=0.30 core/boundary nodes "
