@@ -1,0 +1,50 @@
+{
+  "schema": "V1_1_STOP_ACCEPT_R4_CONFIG_DIFF_V1",
+  "date": "2027-01-01",
+  "base": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_reduced_v1_1_stop_accept_r2.json",
+  "base_sha256": "1FEBF605B808FFE657E12CFDE9B7E4A3ADF2741045B77AEED3770F5D6F798709",
+  "diffs": [
+    {
+      "path": "cycle.rollback.resume_from_accepted_cycle",
+      "first": 9,
+      "second": null
+    },
+    {
+      "path": "cycle.stop_and_accept.notes",
+      "first": "REDUCED V1.1 stop-and-accept (HND-106): clean equilibrium stop-frame accept when d>=0.50 front within max(1.5*l0, expected+0.5*l0) of h>l0/2 boundary OR d>=0.30 front reaches boundary (every hotspot incl. hole re-nucleation). Linear hold, nominal advance cap, fine stepping 0.5x near initiation/peak/new hotspot/6*l0 hole-boundary/2nd RF rise, exact shifted pre-patch. | R2 fix (from 1432695 cycle07): Step-1-Hold never triggers stop-and-accept; INCOMPLETE_TWO_STEP_OUTPUT routes to graded safety local_patch_retry; pre_patch_shift_l0_mult=2.5. | R4 (HND-114): resume from R2 1432697 accepted cycle9 (cycle09_att01_h0); generic local-patch center coverage tolerance/geometry-exemption audit fixes c10 LOCAL_PATCH_H_GUARD_UNSATISFIED; cost accounting counts ACCEPTED_STOP_AND_ACCEPT as accepted and records monitoring overhead separately; physics/mesh/gates unchanged from R2.",
+      "second": "REDUCED V1.1 stop-and-accept (HND-106): clean equilibrium stop-frame accept when d>=0.50 front within max(1.5*l0, expected+0.5*l0) of h>l0/2 boundary OR d>=0.30 front reaches boundary (every hotspot incl. hole re-nucleation). Linear hold, nominal advance cap, fine stepping 0.5x near initiation/peak/new hotspot/6*l0 hole-boundary/2nd RF rise, exact shifted pre-patch. | R2 fix (from 1432695 cycle07): Step-1-Hold never triggers stop-and-accept; INCOMPLETE_TWO_STEP_OUTPUT routes to graded safety local_patch_retry; pre_patch_shift_l0_mult=2.5."
+    },
+    {
+      "path": "lineage_provenance",
+      "first": "<absent>",
+      "second": {
+        "schema": "V1_1_R2_TO_R4_RESUME_PROVENANCE_V1",
+        "source_job_id": "1432697.mmaster02",
+        "source_framework": "REDUCED V1.1 STOP-AND-ACCEPT R2",
+        "continuation_framework": "REDUCED V1.1 STOP-AND-ACCEPT R4 (generic local-patch center coverage/exemption + cost classification fix)",
+        "accepted_cycle": 9,
+        "accepted_attempt_id": "cycle09_att01_h0",
+        "source_checkpoint_status": "FAILED_PREPROCESSING",
+        "source_termination_reason": "PREPROCESSING_FAILED:LOCAL_PATCH_H_GUARD_UNSATISFIED (centers=4 covered=2 exempt/edge case, pending=0, max_min_h=0.0022808 <= h_allowed=0.00375)",
+        "same_run_dir_lineage_inherited": true,
+        "mixed_lineage_disclosed": true,
+        "physics_mesh_rejection_rollback_healing_unchanged": true
+      }
+    },
+    {
+      "path": "status",
+      "first": "CONFIGURED_V1_1_STOP_ACCEPT_R4_RESUME_C9",
+      "second": "CONFIGURED_V1_1_STOP_ACCEPT_R2"
+    },
+    {
+      "path": "title",
+      "first": "Case 2 REDUCED V1.1 STOP-AND-ACCEPT R4 (resume from accepted cycle9; R2 c10 local-patch center-coverage fix + cost classification fix)",
+      "second": "Case 2 REDUCED V1.1 STOP-AND-ACCEPT R2 (Step-1-Hold guard fix + pre_patch_shift 2.5*l0)"
+    },
+    {
+      "path": "variant",
+      "first": "CASE2_REDUCED_V1_1_STOP_ACCEPT_R4_RESUME_C9",
+      "second": "CASE2_REDUCED_V1_1_STOP_ACCEPT_R2"
+    }
+  ]
+}
