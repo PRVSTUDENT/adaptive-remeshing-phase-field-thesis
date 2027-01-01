@@ -1,0 +1,573 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432721-V1-2-SUBMIT-R5CANCEL-SURROGATE30M-20270101-123]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432721-V1-2-SUBMIT-R5CANCEL-SURROGATE30M-20270101-123",
+  "task_id": "AUTODRV_1432721_V1_2_SUBMIT_R5CANCEL_SURROGATE30M_20270101_123",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "title": "V1.2 1432721 submitted once; R5 1432719 preserved/canceled; surrogate 1432720 60m CONTINUE (5 accepted/1 rejection); Case4 recurring rejections flagged; R5 images+composite links verified; V1.2 30m trial review included",
+  "timestamp_local": "2027-01-01T22:54:00+01:00",
+  "commit_sha": "9ed9a93820808abc0016d39477be33050a327130",
+  "code_commit_sha": "518fbc0febcad80693a96c96e1609d2b0f3d5a7b",
+  "branch": "exp/autonomous-driver-v1",
+  "r5_1432719_preserve_cancel": {
+    "owner_directive": "preserve exact state/checkpoint then cancel ONLY 1432719; surrogate1432720 and Case4 1432672 undisturbed",
+    "preserve_dir": "results/validation/adaptive_increment_controller_v1/preserve_1432719_r5_v12_20270101",
+    "qdel": "qdel 1432719.mmaster02 rc=0; qstat after showed only 1432672 and 1432720",
+    "final_state": {
+      "qdel_only_job": "1432719.mmaster02",
+      "surrogate_1432720_untouched": true,
+      "case4_1432672_untouched": true,
+      "final_job_state": "F",
+      "exit_status": "271",
+      "walltime": "01:05:48",
+      "cput": "01:13:09",
+      "mem_kb": "9124416kb",
+      "qdel_rc": 0,
+      "qstat_before_cancel_sha256": "4B17E7359E3CB334DA9E194A004AD2FC2343EF77A9494DC2C62E2045BC56E1B6",
+      "qstat_after_cancel_sha256": "7DA8AEEC7F352193668724692B70AAA5885DFF38B1BD9C42364804A5ECE83704"
+    },
+    "preserved_accepted_cycle": 19,
+    "accepted_attempt": "cycle19_att01_h0_r3",
+    "u2_mm": 0.00665764,
+    "rf2_kN": 0.4504613,
+    "rf2_pct_complete_peak": 81.7049,
+    "elements": 18923,
+    "healing": "0/0",
+    "snaps": 0,
+    "rejections": 0,
+    "preserved_checkpoint_status": "RUNNING accepted19 current20",
+    "preserve_checkpoint_sha256": "18A337A6094DB72878E1AD522FD1D7520320A1D42B6B126A5F3124F1F6FE9F2E",
+    "preserve_full_history_sha256": "DA458BEB8CCC403555588528A3E694683D27DE5CFEB094BB69EB58B16D28352D"
+  },
+  "v1_2_implementation": {
+    "generic": true,
+    "no_hardcoded_case2_path_coordinates_hole_or_expected_exit": true,
+    "old_cap_removed_as_normal_stop": 0.0003,
+    "large_safety_ceiling_min": 0.0009,
+    "large_safety_ceiling_max": 0.006,
+    "ceiling_adaptation": "latest accepted live-feed hotspot headroom (d50/d30 to h>l0/2 boundary) + primary/secondary tip velocity; target 0.60 headroom (bounds 0.50-0.70); arrested/zero-velocity primary -> large ceiling 0.0009; second hotspot monitored",
+    "trigger": "stop-and-accept when d>=0.50 front within max(1.5*l0, expected_before_next_probe+0.5*l0) of h>l0/2 boundary OR d>=0.30 reaches boundary; every hotspot",
+    "probe_interval_sec": 5.0,
+    "solver_max_increment": "nominal 1e-5 unchanged; fine stepping retains 5e-6 where fine active; larger advance uses more subdivisions (cycle20 180 incs), never larger solver increments",
+    "fine_stepping": "retains fine solver increment/triggers but does NOT restore 0.0003 total-advance cap",
+    "cap_policy": "if large ceiling reached without trigger accept and report CAP_GOVERNED JSON row field; next ceiling adapts from measured front velocity",
+    "rollback_safety_net_retained": "previous accepted donor; exact local patch and/or halve planned advance 1/2 -> 1/4 -> 1/8; force-hold/healing0/graded guard/headroom audit unchanged",
+    "clear_stop_blocker_unchanged": "trigger still uses process termination + salvage of latest mutually complete DAT+ODB frame; no graceful SIGTERM native restart handshake disclosed"
+  },
+  "v1_2_verification_submission": {
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_reduced_v1_2_trigger_governed_r1_resume_c19.json",
+    "config_sha256": "503BF3CBD4A7044AD4EABEC9DA1020CE95A47B2AB5F2D832D79D1F88F24FE577",
+    "config_diff": "results/validation/adaptive_increment_controller_v1/V1_2_TRIGGER_GOVERNED_R1_CONFIG_DIFF_20270101.json",
+    "config_diff_sha256": "5584183E02134C9F1CDE8AB4D1B00902E16968F630C3FAFE16EDC4E62F2ACE85",
+    "manifest_sha256": "68F50A94554FD0E659E9065047874C37C6E9DAD402A28A5C222AF29F3C341013",
+    "pbs_sha256": "5E1AA53EEA8DB19C90C28621026D74A00272ADCD7B59BA9F0083ECADF963529E",
+    "bundle_sha256": "971E1835A0DA0DF1FDEB276B037114B9CDFA8EC383DF0DB8BB4062FBC900E332",
+    "tests": {
+      "v1_2_proof_6_of_6": [
+        "large headroom > old cap",
+        "trigger before boundary",
+        "secondary hotspot independent",
+        "arrested primary no tiny cycles",
+        "rollback half starts previous donor 1/2->1/4->1/8",
+        "monitor interval+predictive margin prevents overshoot"
+      ],
+      "v1_1_regressions": "9/9",
+      "pyflakes_new_undefined": 0
+    },
+    "verify_only": "PASS_BOTH active_jobs=2; distinct proof report; no submission change",
+    "duplicate_check": "qstat only 1432672+1432720 before submission",
+    "submission": "submitted ONCE 1432721.mmaster02 longq; R at 22:42 elapsed00:18; 3 active jobs",
+    "receipt_path": "results/validation/adaptive_increment_controller_v1/V1_2_TRIGGER_GOVERNED_R1_SUBMISSION_RECEIPT_20270101.json"
+  },
+  "v1_2_first_live_and_30m_review": {
+    "job": "1432721.mmaster02",
+    "snapshot_22_42": "R longq elapsed00:18",
+    "accepted_cycles_inherited": 19,
+    "current_cycle": 20,
+    "current_attempt": "cycle20_att01_h0_r4",
+    "trigger_count": 0,
+    "cap_governed_count": 0,
+    "rejections": 0,
+    "rejected_share_pct": 0.0,
+    "healing": "0/0",
+    "snaps": 0,
+    "advance_selected_mm": 0.0009,
+    "target_u2_mm": 0.00755764,
+    "advance_actual_mm_at_inc68_70": 0.00034,
+    "selection_reason": "ARRESTED_OR_ZERO_VELOCITY_LARGE_CEILING (primary velocity 0.0 from accepted feed; headroom 5.66*l0=0.042448mm; target0.6; secondary not yet present at accepted c19 feed)",
+    "cycle20_ins": 180,
+    "fine_solver_max_u2_increment_mm": 5e-06,
+    "current_u2_mm_inc68": 0.006997643,
+    "current_rf2_kN": 0.46888599,
+    "rf2_pct_complete_peak": 85.0,
+    "complete_peak_kN": 0.55132741,
+    "endpoint_peak_kN": 0.54712721,
+    "elems": 18923,
+    "hotspots_inc68": [
+      {
+        "component_id": 0,
+        "tip_xy_mm": [
+          0.61056,
+          0.5581
+        ],
+        "d50_min_dist_mm": 0.042448,
+        "d50_l0": 5.66,
+        "d30_min_dist_mm": 0.04003,
+        "d30_l0": 5.34,
+        "trigger": false
+      },
+      {
+        "component_id": 1,
+        "tip_xy_mm": [
+          0.75189,
+          0.64545
+        ],
+        "d50_min_dist_mm": null,
+        "d30_min_dist_mm": 0.067386,
+        "d30_l0": 8.98,
+        "trigger": false
+      }
+    ],
+    "second_hotspot_appeared_in_cycle20": "monitor both; no trigger yet",
+    "monitoring_overhead": {
+      "cycle20_feed_sec": 289.072206,
+      "probes": 124,
+      "sec_per_probe": 2.331228,
+      "accepted_rows_total_sec": 131.928,
+      "note": "reported separately; feed overhead larger with 5s probes"
+    },
+    "cost": {
+      "accepted19_solver_sec": 6425.138,
+      "donor_solver_sec": 738.332,
+      "rejected_solver_sec": 0.0,
+      "driver_wall_sec_at22_42": 8041.778849,
+      "total_driver_wall_min": 134.03,
+      "note": "cycle20 solver cost not yet in cost rollup"
+    },
+    "advance_rate": "cycle20 running; evaluate at30m/60m; old0.0003 cap not active; current actual advance0.00034 at inc~70",
+    "v1_2_30m_review": {
+      "schema": "V1_2_30M_TRIAL_REVIEW_20270101_V1",
+      "job_id": "1432721.mmaster02",
+      "snapshot_time": "2027-01-01T22:54:00+01:00",
+      "elapsed_pbs": "00:30",
+      "accepted_cycles_inherited": 19,
+      "current_cycle": 20,
+      "current_attempt": "cycle20_att01_h0_r4",
+      "advance_selected_mm": 0.0009,
+      "target_u2_mm": 0.00755764,
+      "actual_advance_mm": 0.000685,
+      "u2_mm": 0.007342643104493618,
+      "rf2_kN": 0.48636767268180847,
+      "rf2_pct_complete_peak": 88.218,
+      "complete_peak_kN": 0.55132741,
+      "endpoint_peak_kN": 0.54712721,
+      "elements": 18923,
+      "healing": {
+        "d": 0,
+        "h": 0
+      },
+      "snaps": 0,
+      "trigger_count": 0,
+      "cap_governed_count": 0,
+      "rejections": 0,
+      "rejected_share_pct": 0.0,
+      "trigger_distance": {
+        "component0": {
+          "tip_xy_mm": [
+            0.6105644106864929,
+            0.5581042170524597
+          ],
+          "d50_min_dist_mm": 0.04244822157116084,
+          "d50_l0": 5.66,
+          "d30_min_dist_mm": 0.04002999440928437,
+          "d30_l0": 5.34,
+          "trigger": false
+        },
+        "component1": {
+          "tip_xy_mm": [
+            0.751888632774353,
+            0.6454471945762634
+          ],
+          "d50_min_dist_mm": null,
+          "d30_min_dist_mm": 0.061685453193918605,
+          "d30_l0": 8.225,
+          "trigger": false
+        },
+        "predictive_margin_l0": 1.5,
+        "expected_tip_advance_before_next_probe_mm": 0.0,
+        "margin_mm": 0.01125,
+        "monitor_interval_sec": 5.0
+      },
+      "advance_rate": {
+        "actual_cycle20_advance_mm": 0.000685,
+        "elapsed_since_submission_min": 30,
+        "rate_mm_per_hour": 0.00137,
+        "note": "cycle20 not yet accepted; projected rate; ceiling remaining 0.000215 mm"
+      },
+      "fine_solver_max_u2_increment_mm": 5e-06,
+      "step2_num_increments": 180,
+      "monitoring_overhead": {
+        "cycle20_feed_sec": 471.329122,
+        "probes": 201,
+        "sec_per_probe": 2.344921,
+        "accepted_rows_total_sec": 131.928,
+        "note": "reported separately; 5 s probes; overhead increasing roughly linearly with probes"
+      },
+      "cost": {
+        "accepted19_solver_sec": 6425.138,
+        "donor_solver_sec": 738.332,
+        "rejected_solver_sec": 0.0,
+        "total_accepted_donor_solver_sec": 7163.47,
+        "driver_wall_min_hist": 134.03,
+        "note": "cycle20 solver cost not yet in rollup"
+      },
+      "decision": "CONTINUE: productive large ceiling 0.0009 advancing (0.000685 actual at inc137/180), no trigger yet because primary d50=5.66*l0 and secondary d30=8.225*l0 > margin1.5*l0; no rejection/tiny loop/preprocessing repeat; secondary hotspot moving d30 9.57->8.225*l0; if ceiling reached without trigger expect CAP_GOVERNED accept then adapt next ceiling from measured velocity. Flag high monitoring overhead and enlarged-mesh cost.",
+      "next_check": "2027-01-01T23:00:00+01:00; V1.2 60m review ~23:25",
+      "other_live_2254": {
+        "1432720_surrogate_c3": {
+          "accepted_cycles": 7,
+          "current_cycle": 8,
+          "attempt": "cycle08_att01_h0",
+          "rejections": 1,
+          "attempt_count": 8,
+          "rejected_attempt_share_pct": 12.5,
+          "rejected_solver_wall_sec": 331.167,
+          "total_solver_wall_sec": 3803.872,
+          "rejected_solver_cost_share_pct": 8.706,
+          "accepted_solver_wall_sec": 1431.151,
+          "driver_wall_min": 69.69,
+          "accepted_total_advance_mm": 0.0040625,
+          "last_accepted_u2_mm": 0.0088625,
+          "last_accepted_rf2_kN": 0.58202471,
+          "last_accepted_rf2_pct_peak": 98.9655,
+          "elements": 12452,
+          "healing": "0/0",
+          "snaps": 0,
+          "current_step1_inc": 3,
+          "current_u2_mm": 0.0088625,
+          "current_rf2_kN": 0.5704333,
+          "hotspot0_d50_mm": 0.1902384,
+          "hotspot0_d50_l0": 3.3375,
+          "hotspot0_d30_mm": 0.1466559,
+          "hotspot0_d30_l0": 2.573,
+          "trigger": false,
+          "monitoring_feed_sec": 6.83859,
+          "probes": 5,
+          "cost_row_overhead_sec": 0.0,
+          "decision": "CONTINUE; rejection share now 12.5% attempts/8.71% cost; non-equivalent label retained"
+        },
+        "1432672_case4_reduced": {
+          "accepted_cycles": 7,
+          "current_cycle": 8,
+          "attempt_index": 2,
+          "rejections": 5,
+          "attempts": 12,
+          "cost_share_pct": 30.51,
+          "count_share_pct": 41.67,
+          "current_step2_inc": 71,
+          "current_frame": 0.345,
+          "decision": "CONTINUE monitoring pending reviewer decision; no qdel; recurring rejections flagged"
+        }
+      }
+    }
+  },
+  "surrogate_case3_trial": {
+    "job": "1432720.mmaster02",
+    "label": "NON-EQUIVALENT Case3 surrogate (10x scaled geometry 6.5x12mm, l0=0.057, Gc/5, displacement/advance /10; never full Case3 equivalence)",
+    "30m": {
+      "schema": "SURROGATE_CASE3_30M_TRIAL_REVIEW_20270101_V1",
+      "job_id": "1432720.mmaster02",
+      "label": "NON-EQUIVALENT Case3 surrogate (10x scaled geometry, 6.5x12 mm, l0=0.057, Gc/5, displacement/advance/10); not Case3 equivalence",
+      "elapsed_min_approx": 30,
+      "snapshot_time": "2027-01-01T22:15:00+01:00",
+      "phase": "COARSE_DONOR_STEP1_HOLD_RUNNING",
+      "accepted_cycles": 0,
+      "current_cycle": 1,
+      "donor_step1_increment": 925,
+      "donor_step1_frame_u2_mm": 0.0048000002,
+      "rf2_kN": 0.37783575,
+      "max_d": 0.16642144,
+      "hotspot_count": 0,
+      "trigger_count": 0,
+      "cap_governed_count": 0,
+      "rejection_count": 0,
+      "rejected_share": 0.0,
+      "healing": 0,
+      "snaps": 0,
+      "trigger_distance": {
+        "d50_min_dist_mm": null,
+        "d30_min_dist_mm": null,
+        "note": "no damage hotspot yet; max_d=0.1664"
+      },
+      "advance_achieved": {
+        "donor_loaded_u2_mm": 0.0048,
+        "driver_cycle_advance_mm": null
+      },
+      "monitoring_overhead_sec": 126.915154,
+      "probe_count": 100,
+      "overhead_sec_per_probe": 1.26915154,
+      "decision": "CONTINUE; donor Step1 nearing amplitude1.0; first V1.1 stop-and-accept trigger trial begins at cycle1",
+      "next_check": "30m->60m review at ~22:45 plus 10min numbers-only checks"
+    },
+    "60m": {
+      "schema": "SURROGATE_CASE3_60M_TRIAL_REVIEW_20270101_V1",
+      "job_id": "1432720.mmaster02",
+      "label": "NON-EQUIVALENT Case3 surrogate (10x scaled geometry, 6.5x12 mm, l0=0.057, Gc/5, displacement/advance /10; never equivalent to full Case3)",
+      "elapsed_min_at_snapshot": 58,
+      "snapshot_time": "2027-01-01T22:42:00+01:00",
+      "pbs_state": "R longq elapsed 00:58",
+      "accepted_cycles": 5,
+      "current_cycle": 6,
+      "current_attempt": "cycle06_att01_h0 Step-1/Step-2 startup; prepare advance 0.000625",
+      "accepted_advances_mm": [
+        {
+          "cycle": 1,
+          "attempt": "cycle01_att01_h0",
+          "u2_end_mm": 0.005425,
+          "rf2_kN": 0.4262334,
+          "advance_mm": 0.000625,
+          "elems": 12225,
+          "fine_triggers": [
+            "NEAR_INITIATION",
+            "NEAR_PEAK"
+          ]
+        },
+        {
+          "cycle": 2,
+          "attempt": "cycle02_att01_h0",
+          "u2_end_mm": 0.00605,
+          "rf2_kN": 0.47164604,
+          "advance_mm": 0.000625,
+          "elems": 12225,
+          "fine_triggers": [
+            "NEAR_INITIATION",
+            "NEAR_PEAK"
+          ]
+        },
+        {
+          "cycle": 3,
+          "attempt": "cycle03_att01_h0",
+          "u2_end_mm": 0.006675,
+          "rf2_kN": 0.51556836,
+          "advance_mm": 0.000625,
+          "elems": 12225,
+          "fine_triggers": [
+            "NEAR_INITIATION",
+            "NEAR_PEAK"
+          ]
+        },
+        {
+          "cycle": 4,
+          "attempt": "cycle04_att01_h0",
+          "u2_end_mm": 0.0073,
+          "rf2_kN": 0.55726926,
+          "advance_mm": 0.000625,
+          "elems": 12225,
+          "fine_triggers": [
+            "NEAR_INITIATION",
+            "NEAR_PEAK"
+          ]
+        },
+        {
+          "cycle": 5,
+          "attempt": "cycle05_att02_h1",
+          "u2_end_mm": 0.0076125,
+          "rf2_kN": 0.57100056,
+          "advance_mm": 0.0003125,
+          "halving_level": 1,
+          "elems": 12260,
+          "fine_triggers": [
+            "NEAR_PEAK"
+          ]
+        }
+      ],
+      "accepted_total_advance_cycles1_5_mm": 0.0028125,
+      "trigger_count": 0,
+      "cap_governed_count": 0,
+      "rejections": [
+        {
+          "cycle": 5,
+          "attempt": "cycle05_att01_h0",
+          "status": "REJECTED_COVERAGE_GUARD",
+          "reason": "COVERAGE_GUARD_METRICS_MISSING",
+          "elems": 12260,
+          "rejected_solver_wall_sec": 331.167,
+          "remedy": "halve advance 0.000625 -> 0.0003125 (h1), exact previous accepted donor cycle04_att01_h0; cycle05_att02_h1 accepted"
+        }
+      ],
+      "rejection_count": 1,
+      "attempt_count": 6,
+      "rejected_attempt_share_pct": 16.6667,
+      "rejected_solver_wall_share_pct": 10.0322,
+      "cost": {
+        "accepted_solver_wall_sec": 929.018,
+        "rejected_solver_wall_sec": 331.167,
+        "coarse_donor_solver_wall_sec": 2041.554,
+        "total_solver_wall_sec_incl_rejected": 3301.739,
+        "total_driver_wall_sec": 3606.891823,
+        "total_driver_wall_min": 60.11,
+        "monitoring_overhead_sec_total_cost_rows": 0.0,
+        "note": "cost-row overhead total is 0.0 (pre-trigger/donor overhead not rolled up); independently donor feed at 30m was 126.915154 s / 100 probes and cycle6 startup feed 1.198239 s / 2 probes; report separately"
+      },
+      "monitoring_overhead": {
+        "donor_30m_feed_sec": 126.915154,
+        "donor_30m_probes": 100,
+        "cycle6_start_feed_sec": 1.198239,
+        "cycle6_start_probes": 2
+      },
+      "healing": {
+        "d_healing_count": 0,
+        "h_healing_count": 0
+      },
+      "snaps": 0,
+      "tiny_loop": false,
+      "preprocessing_repeat": false,
+      "progress": "5 accepted cycles, cycle6 running",
+      "hard_review_decision": "CONTINUE: single non-recurring rejection (COVERAGE_GUARD_METRICS_MISSING) remedied by halving and accepted; rejected solver-cost share 10.03% (<15%) though attempt-count share 1/6=16.67% (>15%; disclosed); no tiny loop, no preprocessing repeat, clear progress; label remains NON-EQUIVALENT; next 10min checks and harvest on exit.",
+      "next_check": "2027-01-01T23:00:00+01:00"
+    },
+    "decision": "CONTINUE: 5 accepted cycles in ~60min, cycle6 running; single non-recurring rejection COVERAGE_GUARD_METRICS_MISSING remedied by halving, accepted; rejected solver-cost share10.03% (<15%), attempt-count share16.67% (>15% disclosed); no tiny loop/preprocessing repeat/progress failure"
+  },
+  "case4_reduced": {
+    "job": "1432672.mmaster02",
+    "pbs_at22_42": "R longq elapsed09:34",
+    "accepted_cycles": 7,
+    "current_cycle": 8,
+    "attempt_index": 2,
+    "attempts": 12,
+    "rejections": 5,
+    "rejection_count_share_pct": 41.67,
+    "rejected_solver_wall_sec": 9427.647,
+    "total_solver_wall_sec": 30897.72,
+    "rejected_solver_cost_share_pct": 30.51,
+    "last_accepted_cycle7": {
+      "u2_mm": 0.00667007,
+      "rf2_kN": 0.27500005,
+      "rf2_pct_peak": 37.4738,
+      "elems": 12280,
+      "healing": "0/0",
+      "snaps": 0
+    },
+    "current_cycle8_att01_rejection": "COVERAGE_DAMAGE_OUTSIDE_REFINED_5_NODES_MAXD_0.3934 + COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS",
+    "current_attempt": "cycle08_att02_h0 Step-2 inc16 running; prepare advance0.0002; elems12314; no healing/snaps",
+    "decision_requested": "Owner instruction says continue Case4 monitoring/harvest, while recurring rejection share now exceeds15% (5 rejections, cost share30.51%). Confirm CONTINUE or direct exact stop report before replacement; no qdel performed; monitoring continues."
+  },
+  "audit_and_disclosures": {
+    "subagent_audits": [
+      "receipt/tests audit: all named file hashes matched; job/qstat/test claims receipt-reported; job_notifications.sh hash refers to package copy not results dir",
+      "generic code audit: no hard-coded Case2 path/coords/hole/exit; rollback/guards/healing/force unchanged; residual gaps disclosed: (1) fine stepping can use 5e-6 solver increment while nominal stays1e-5 (no increase), (2) ceiling uses minimum hotspot headroom but prefers primary velocity if both move—live trigger remains backstop, fix only in next revision after preserving submitted revision, (3) CAP_GOVERNED/cycle_cap_reason stored in JSON history but CSV_COLUMNS lacks columns",
+      "surrogate/Case4 numbers audit: feed inc925 vs .sta934 (last successful probe vs latest .sta) and probe_count100 vs 99 observations due last probe error; Case4 24.92% at22:15 was solver-cost share, count share was4/11=36.36%; updated 22:42 numbers 5/12=41.67% count and30.51% cost"
+    ],
+    "no_post_submission_code_change": "V1.2 running bundle/source preserved exactly at commit518fbc0fe; audit gaps disclosed for next revision only"
+  },
+  "image_manifest": {
+    "note": "R5 1432719 accepted c18/c19 images + 2x2 composite; V1.2 running same preserved mesh, no new V1.2 mesh yet; will publish V1.2 accepted-cycle mesh/damage images when generated",
+    "items": [
+      {
+        "case_id": "Case2_V1.1_R5_1432719",
+        "cycle": 18,
+        "kind": "mesh_only",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/V1_1_R5_ACCEPTED_IMAGES_20270101/R5_1432719_CYCLE18_ACCEPTED_mesh_only.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d912cc34d/results/validation/adaptive_increment_controller_v1/V1_1_R5_ACCEPTED_IMAGES_20270101/R5_1432719_CYCLE18_ACCEPTED_mesh_only.png",
+        "sha256": "9BABD8DFD99322D9B13C021C5D71156E7CBA1AB5356DBE646C13FFA1A836DB57",
+        "mesh_source_revision": "preserved_1432719_r5_v12_20270101 accepted cycle19 mesh18923",
+        "accepted_u2_mm": 0.00635764,
+        "rf2_pct_peak": 78.6273
+      },
+      {
+        "case_id": "Case2_V1.1_R5_1432719",
+        "cycle": 18,
+        "kind": "damage_only",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/V1_1_R5_ACCEPTED_IMAGES_20270101/R5_1432719_CYCLE18_ACCEPTED_damage_only.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d912cc34d/results/validation/adaptive_increment_controller_v1/V1_1_R5_ACCEPTED_IMAGES_20270101/R5_1432719_CYCLE18_ACCEPTED_damage_only.png",
+        "sha256": "ED4F4AE13B72F45272E49B9DF0322C99917984AD4C07B20AA5E571AFFD4BDC12",
+        "mesh_source_revision": "preserved_1432719_r5_v12_20270101 accepted cycle19 mesh18923",
+        "accepted_u2_mm": 0.00635764,
+        "rf2_pct_peak": 78.6273
+      },
+      {
+        "case_id": "Case2_V1.1_R5_1432719",
+        "cycle": 19,
+        "kind": "mesh_only",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/V1_1_R5_ACCEPTED_IMAGES_20270101/R5_1432719_CYCLE19_ACCEPTED_mesh_only.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d912cc34d/results/validation/adaptive_increment_controller_v1/V1_1_R5_ACCEPTED_IMAGES_20270101/R5_1432719_CYCLE19_ACCEPTED_mesh_only.png",
+        "sha256": "655E912FEF4A119585D7CC5D17993804A96739F1397A36D92B31E8E4FA265A99",
+        "mesh_source_revision": "preserved_1432719_r5_v12_20270101 accepted cycle19 mesh18923",
+        "accepted_u2_mm": 0.00665764,
+        "rf2_pct_peak": 81.7049
+      },
+      {
+        "case_id": "Case2_V1.1_R5_1432719",
+        "cycle": 19,
+        "kind": "damage_only",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/V1_1_R5_ACCEPTED_IMAGES_20270101/R5_1432719_CYCLE19_ACCEPTED_damage_only.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/d912cc34d/results/validation/adaptive_increment_controller_v1/V1_1_R5_ACCEPTED_IMAGES_20270101/R5_1432719_CYCLE19_ACCEPTED_damage_only.png",
+        "sha256": "11B6DD2F685CB72AE08A6AC04C659ED48B00E2CB3EB87E7645B6899ED249613A",
+        "mesh_source_revision": "preserved_1432719_r5_v12_20270101 accepted cycle19 mesh18923",
+        "accepted_u2_mm": 0.00665764,
+        "rf2_pct_peak": 81.7049
+      },
+      {
+        "case_id": "Case2_V1.1_R5_1432719",
+        "cycle": "18+19",
+        "kind": "2x2_composite",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/V1_1_R5_ACCEPTED_IMAGES_20270101/R5_1432719_C18_C19_2x2_COMPOSITE.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/9ed9a93820808abc0016d39477be33050a327130/results/validation/adaptive_increment_controller_v1/V1_1_R5_ACCEPTED_IMAGES_20270101/R5_1432719_C18_C19_2x2_COMPOSITE.png",
+        "sha256": "FD703A824C36DB8BE6CE09363C0C2F8D1E76E71AF1EE87F40400A7F57F720E3D",
+        "pixels": [
+          3636,
+          3032
+        ],
+        "note": "TL C18 mesh, TR C18 damage, BL C19 mesh, BR C19 damage; source images commit d912cc34d"
+      }
+    ],
+    "link_verification": {
+      "all_200": true,
+      "count": 11,
+      "file": "results/validation/adaptive_increment_controller_v1/HND123_LINK_VERIFICATION_20270101.json"
+    }
+  },
+  "model_used": {
+    "coordinator": "DeepSeek coordinator current Command Code session (no model switch)",
+    "subagents_actual": [
+      {
+        "role": "free-auditor",
+        "model": "stealth/glyph-cluster:free",
+        "task": "V1.2 receipt/tests/hashes audit"
+      },
+      {
+        "role": "free-auditor",
+        "model": "stealth/glyph-cluster:free",
+        "task": "surrogate30m/Case4 numbers audit"
+      },
+      {
+        "role": "free-explorer",
+        "model": "stealth/crux-alpha:free",
+        "task": "V1.2 generic/no-hardcode/code audit"
+      },
+      {
+        "role": "free-worker",
+        "model": "reflection/beam-contributor:free",
+        "task": "composite script attempt (no execution tool; returned script, coordinator executed composite)"
+      }
+    ],
+    "note": "actual free model names recorded; no invented models"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "V1.2 first large ceiling0.0009 running inherited c19 (no V1.2 trigger/cap yet); surrogate5 accepted/1 rejection (16.67% count,10.03% cost); Case4 5/12 rejections (30.51% cost); V1.2 secondary hotspot appeared cycle20.",
+    "expected_numerical_result": "V1.2 cycle20 advances to trigger or CAP_GOVERNED without boundary crossing/rejection/tiny loop; monitor every10min; decide Case4; harvest exits.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action. 1) Confirm APPROVE CONTINUE for V1.2 1432721 (preserved c19 resume, 0.0009 ceiling/180 incs/fine max5e-6, current advance0.00034 at inc68 with 2 hotspots no trigger, 30m review included). 2) Confirm surrogate 1432720 60m CONTINUE (non-equivalent; 5 accepted/1 rejection). 3) Decide Case4 1432672: recurring rejections 5 (30.51% cost share, 41.67% attempt share) vs continue monitoring; no cancel issued. 4) Acknowledge R5 1432719 preserved/canceled and verified image/composite links; note residual audit gaps for next revision only; next 10min check and 60m V1.2 review."
+  },
+  "next_check_local": "2027-01-01T23:00:00+01:00"
+}

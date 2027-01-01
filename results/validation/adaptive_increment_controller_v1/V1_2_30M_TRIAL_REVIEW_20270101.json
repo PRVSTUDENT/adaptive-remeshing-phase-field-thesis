@@ -1,0 +1,125 @@
+{
+  "schema": "V1_2_30M_TRIAL_REVIEW_20270101_V1",
+  "job_id": "1432721.mmaster02",
+  "snapshot_time": "2027-01-01T22:54:00+01:00",
+  "elapsed_pbs": "00:30",
+  "accepted_cycles_inherited": 19,
+  "current_cycle": 20,
+  "current_attempt": "cycle20_att01_h0_r4",
+  "advance_selected_mm": 0.0009,
+  "target_u2_mm": 0.00755764,
+  "actual_advance_mm": 0.000685,
+  "u2_mm": 0.007342643104493618,
+  "rf2_kN": 0.48636767268180847,
+  "rf2_pct_complete_peak": 88.218,
+  "complete_peak_kN": 0.55132741,
+  "endpoint_peak_kN": 0.54712721,
+  "elements": 18923,
+  "healing": {
+    "d": 0,
+    "h": 0
+  },
+  "snaps": 0,
+  "trigger_count": 0,
+  "cap_governed_count": 0,
+  "rejections": 0,
+  "rejected_share_pct": 0.0,
+  "trigger_distance": {
+    "component0": {
+      "tip_xy_mm": [
+        0.6105644106864929,
+        0.5581042170524597
+      ],
+      "d50_min_dist_mm": 0.04244822157116084,
+      "d50_l0": 5.66,
+      "d30_min_dist_mm": 0.04002999440928437,
+      "d30_l0": 5.34,
+      "trigger": false
+    },
+    "component1": {
+      "tip_xy_mm": [
+        0.751888632774353,
+        0.6454471945762634
+      ],
+      "d50_min_dist_mm": null,
+      "d30_min_dist_mm": 0.061685453193918605,
+      "d30_l0": 8.225,
+      "trigger": false
+    },
+    "predictive_margin_l0": 1.5,
+    "expected_tip_advance_before_next_probe_mm": 0.0,
+    "margin_mm": 0.01125,
+    "monitor_interval_sec": 5.0
+  },
+  "advance_rate": {
+    "actual_cycle20_advance_mm": 0.000685,
+    "elapsed_since_submission_min": 30,
+    "rate_mm_per_hour": 0.00137,
+    "note": "cycle20 not yet accepted; projected rate; ceiling remaining 0.000215 mm"
+  },
+  "fine_solver_max_u2_increment_mm": 5e-06,
+  "step2_num_increments": 180,
+  "monitoring_overhead": {
+    "cycle20_feed_sec": 471.329122,
+    "probes": 201,
+    "sec_per_probe": 2.344921,
+    "accepted_rows_total_sec": 131.928,
+    "note": "reported separately; 5 s probes; overhead increasing roughly linearly with probes"
+  },
+  "cost": {
+    "accepted19_solver_sec": 6425.138,
+    "donor_solver_sec": 738.332,
+    "rejected_solver_sec": 0.0,
+    "total_accepted_donor_solver_sec": 7163.47,
+    "driver_wall_min_hist": 134.03,
+    "note": "cycle20 solver cost not yet in rollup"
+  },
+  "decision": "CONTINUE: productive large ceiling 0.0009 advancing (0.000685 actual at inc137/180), no trigger yet because primary d50=5.66*l0 and secondary d30=8.225*l0 > margin1.5*l0; no rejection/tiny loop/preprocessing repeat; secondary hotspot moving d30 9.57->8.225*l0; if ceiling reached without trigger expect CAP_GOVERNED accept then adapt next ceiling from measured velocity. Flag high monitoring overhead and enlarged-mesh cost.",
+  "next_check": "2027-01-01T23:00:00+01:00; V1.2 60m review ~23:25",
+  "other_live_2254": {
+    "1432720_surrogate_c3": {
+      "accepted_cycles": 7,
+      "current_cycle": 8,
+      "attempt": "cycle08_att01_h0",
+      "rejections": 1,
+      "attempt_count": 8,
+      "rejected_attempt_share_pct": 12.5,
+      "rejected_solver_wall_sec": 331.167,
+      "total_solver_wall_sec": 3803.872,
+      "rejected_solver_cost_share_pct": 8.706,
+      "accepted_solver_wall_sec": 1431.151,
+      "driver_wall_min": 69.69,
+      "accepted_total_advance_mm": 0.0040625,
+      "last_accepted_u2_mm": 0.0088625,
+      "last_accepted_rf2_kN": 0.58202471,
+      "last_accepted_rf2_pct_peak": 98.9655,
+      "elements": 12452,
+      "healing": "0/0",
+      "snaps": 0,
+      "current_step1_inc": 3,
+      "current_u2_mm": 0.0088625,
+      "current_rf2_kN": 0.5704333,
+      "hotspot0_d50_mm": 0.1902384,
+      "hotspot0_d50_l0": 3.3375,
+      "hotspot0_d30_mm": 0.1466559,
+      "hotspot0_d30_l0": 2.573,
+      "trigger": false,
+      "monitoring_feed_sec": 6.83859,
+      "probes": 5,
+      "cost_row_overhead_sec": 0.0,
+      "decision": "CONTINUE; rejection share now 12.5% attempts/8.71% cost; non-equivalent label retained"
+    },
+    "1432672_case4_reduced": {
+      "accepted_cycles": 7,
+      "current_cycle": 8,
+      "attempt_index": 2,
+      "rejections": 5,
+      "attempts": 12,
+      "cost_share_pct": 30.51,
+      "count_share_pct": 41.67,
+      "current_step2_inc": 71,
+      "current_frame": 0.345,
+      "decision": "CONTINUE monitoring pending reviewer decision; no qdel; recurring rejections flagged"
+    }
+  }
+}
