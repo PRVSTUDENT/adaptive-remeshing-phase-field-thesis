@@ -1,0 +1,58 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-1432696-CANCEL-C1-R2-1432698-20270101-111]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-1432696-CANCEL-C1-R2-1432698-20270101-111",
+  "task_id": "AUTODRV_1432696_CANCEL_C1_R2_1432698_20270101_111",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "1432696 Case1 V1.1 R1 CANCELLED (F Exit271, preserved) -> Case2 V1.1 R2 1432697 RUNNING FIRST (R) + Case1 V1.1 R2 1432698 submitted ONCE (Q)",
+  "timestamp_local": "2027-01-01T18:29:00+01:00",
+  "commit_sha": "88d7f6caf51cc552dfddd2ac43a1c73b273f83ca",
+  "branch": "exp/autonomous-driver-v1",
+  "cancelled_1432696_case1_v1_1_r1": {
+    "pbs_final": "job_state=F, Exit_status=271, walltime=00:06:49, cput=00:06:18, mem=1.68 GB, obittime=Fri Jan 1 18:26:34 2027, mnode020/0",
+    "reason": "Old unpatched R1 bundle lacking Step-1-Hold trigger guard fix (per HND-110).",
+    "preserved_artifacts": "checkpoint.json, driver.log.jsonl, config_snapshot.json, meta_1432696.tar.gz at results/validation/adaptive_increment_controller_v1/preserve_1432696_v1_1_r1_cancelled_20270101/"
+  },
+  "v1_1_r2_queue_order": {
+    "case2_v1_1_r2_first": {
+      "pbs_job_id": "1432697.mmaster02",
+      "pbs_state": "R (automatically took freed slot when 1432696 exited!)",
+      "config_sha256": "1FEBF605B808FFE657E12CFDE9B7E4A3ADF2741045B77AEED3770F5D6F798709",
+      "manifest_sha256": "818BEE0AC620BD1C02BE9E98794A013D5261898C075F745D52021934616509AF",
+      "verify_only": "PASS_BOTH",
+      "trial_windows_cet": {"review_30m": "2027-01-01T18:57+01:00", "hard_review_60m": "2027-01-01T19:27+01:00"}
+    },
+    "case1_v1_1_r2_second": {
+      "pbs_job_id": "1432698.mmaster02",
+      "pbs_state": "Q (queued second behind 1432697)",
+      "config_sha256": "6C32B24EB1186F68F8CDD68CB3EB1440B27ED253D2939D6ED66547EA8817AB79",
+      "manifest_sha256": "D0E114D3004713C143B7F81D679AC26EEC6257615E4A7608FA531AB9DA2AC1FD",
+      "pbs_sha256": "F5519617230FC91A36396723667E48221A90A47B19A9A0CE34A3C195F781F4C5",
+      "bundle_sha256": "2E36C94BA9AB87665632CA4B16F2C596631D54B5469E666B32AA8B0ECEBA68A6",
+      "verify_only": "PASS_BOTH (passed=True, active=3 at verify)",
+      "step0_reused_unchanged": "2,906 -> 4,834 elems (same geometry/mesh as R1; only pre_patch_shift_l0_mult 1.5->2.5 + fixed R2 bundle)"
+    },
+    "tests_passed": "36/36 (9/9 V1.1 incl Step-1-Hold regression + 27/27 existing regression)"
+  },
+  "reduced_jobs_untouched": {
+    "1432672_case4_reduced": "R 05:19, mem 26.28 GB, acc 3 (past peak!), peak=0.73384602, rf2=0.50704217 (69.09%), el=10,874, rej 2 (17.32%)",
+    "1432690_case2_reduced_final": "R 02:41, mem 18.45 GB, acc 5, live c6_a3_h0, peak=0.56264332, rf2=0.48280848 (85.81%), el=7,186, rej 4 (49.88%)"
+  },
+  "model_used": {"coordinator": "Gemini Helium (High)", "subagents": []},
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "R2 Step-1-Hold guard fix live behavior on c7+, post-transfer pre-patch headroom, rejected share, and severance remain unproven until 1432697 (Case2 R2, R) and 1432698 (Case1 R2, Q) execute.",
+    "expected_numerical_result": "1432697 passes 30m/60m trial reviews (18:57/19:27 CET) with low rejected share (<15%) and clean stop-and-accept cycles through severance; 1432698 starts next; 1432672 and 1432690 finish to severance and get harvested immediately.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Please return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action field. Confirm 1432696 cancelled (F Exit271, preserved), Case2 V1.1 R2 1432697 running FIRST (R, trial 18:57/19:27 CET), Case1 V1.1 R2 1432698 queued SECOND (Q), and confirm continued 10-min monitoring across all 4 jobs (next check ~18:34 CET)."
+  },
+  "next_check_local": "2027-01-01T18:34:00+01:00"
+}
