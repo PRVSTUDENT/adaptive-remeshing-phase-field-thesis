@@ -1,0 +1,124 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-LOCALPATCH-RETRY-13409COVERED-1432656-C2-20270101-096]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-LOCALPATCH-RETRY-13409COVERED-1432656-C2-20270101-096",
+  "task_id": "AUTODRV_LOCALPATCH_RETRY_13409COVERED_1432656_C2_20270101_096",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "title": "Material milestone: 1432659 local-patch level1 retry actually prepared 13,409 elems <=14,000, 2/2 exact centres covered, refined_h_ok/pending0, feed inc14 outside0; 1432656 c2 solving feed inc203 outside0; next check 09:17",
+  "timestamp_local": "2027-01-01T09:08:00+01:00",
+  "commit_sha": "520c7d12bc175af8c82c73fcae1ffd9fc9a1114a",
+  "branch": "exp/autonomous-driver-v1",
+  "hnd095_followup": "HND095 valid APPROVE/CONTINUE; no cancel of live jobs; offline resume fix validated; monitor every10min; publish only on exit/material milestone. New material live evidence committed 520c7d12b.",
+  "live_0906_0907": {
+    "1432656_case3": {
+      "pbs": "R wall30:25 mem41,361,112kb at09:06",
+      "accepted": 1,
+      "cycle": 2,
+      "attempt": "cycle02_att01_h0_r1",
+      "advance_actual_mm": 0.0125,
+      "advance_logged_mm": 0.00625,
+      "step2_inc": 1250,
+      "maxdu2_bound": 9.999999999999999e-06,
+      "phase": "fine",
+      "triggers": [
+        "PEAK_INITIATION_NOT_PASSED",
+        "RF_NEAR_LOCAL_PEAK",
+        "NEW_DISCONNECTED_HOTSPOT",
+        "TIP_WITHIN_INITIAL_DISC"
+      ],
+      "elems": 18453,
+      "wedge_level": 0,
+      "budget": "within_target <=40000",
+      "feed_obs": 75,
+      "feed_last_inc": 203,
+      "feed_last_damaged": 150,
+      "outside_nodes": 0,
+      "coarse_incident": 0,
+      "probe_error": null,
+      "sta_inc_0907": 201,
+      "odb_bytes_0907": 1033895936
+    },
+    "1432659_case2": {
+      "pbs": "R wall28:22 mem1,934,764kb at09:06",
+      "accepted": 4,
+      "cycle": 5,
+      "attempt": "cycle05_att02_h0_r2 local_patch_level1 retry",
+      "advance_actual_mm": 0.0006,
+      "advance_logged_mm": 0.0003,
+      "step2_inc": 80,
+      "maxdu2_bound": 7.499999999999998e-06,
+      "phase": "fine",
+      "triggers": [
+        "RAPID_DAMAGE_GROWTH",
+        "RAPID_TIP_GROWTH",
+        "TIP_WITHIN_6L0_OF_OBSTACLE"
+      ],
+      "prepared_at_0859": "08:59:33 CET",
+      "actual_elems": 13409,
+      "target_max": 14000,
+      "review_max": 16000,
+      "within_target": true,
+      "wedge_level": 5,
+      "width_scale": 0.025,
+      "local_patch_level": 1,
+      "local_patch_radius_mm": 0.0075,
+      "local_patch_centers": 2,
+      "covered_centers": 2,
+      "refined_h_ok": true,
+      "pending_elems_final": 0,
+      "core_incident_h_audit_passed": true,
+      "max_min_h_at_centers_mm": 0.0022568244088179185,
+      "zones": {
+        "local_patch": 77,
+        "core": 1236,
+        "ring1": 394,
+        "ring2": 298,
+        "annulus": 430,
+        "total": 13409
+      },
+      "feed_obs": 23,
+      "feed_last_inc": 14,
+      "feed_last_damaged": 773,
+      "outside_nodes": 0,
+      "coarse_incident": 0,
+      "probe_error": null,
+      "prior_attempt1": "early-abort/rejected coverage inc24 3 outside exact nodes maxd1.0; solver607.44s; local patch invoked instead of terminal stop",
+      "note": "live old bundle actual advance0.0006 vs logged0.0003 disclosed; no cancel per review"
+    }
+  },
+  "honest_status": "Local-patch exact-coordinate remedy is mechanically proven live at preparation and early feed (13409<=14000, 2/2 centres covered, feed inc14 outside0); acceptance/solve completion still pending. 1432656 still solving c2. Nominal advance actual vs logged fine remains disclosed for both old live bundles; full stepfix adaptive correctness is fixed offline only (commit efa7adae3, 57 tests).",
+  "next_check_local": "2027-01-01T09:17:00+01:00",
+  "monitor_policy": "numbers-only every10min; if solve completes harvest immediately with full evidence/overlay/CSV/images/verified links; publish PAD on exit/material milestone only; continue loop; no cancel for nominal advance alone, no duplicate jobs, no Case1/4, no gate weakening",
+  "evidence_urls": {
+    "live_monitor_report": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/520c7d12bc175af8c82c73fcae1ffd9fc9a1114a/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0907/LIVE_MONITOR_1432656_1432659_20270101_0907.json",
+    "case2_prepare": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/520c7d12bc175af8c82c73fcae1ffd9fc9a1114a/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0907/c2_prepare2.json",
+    "case2_feed": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/520c7d12bc175af8c82c73fcae1ffd9fc9a1114a/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0907/c2_feed2.json",
+    "case3_prepare": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/520c7d12bc175af8c82c73fcae1ffd9fc9a1114a/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0907/c3_prepare.json",
+    "case3_feed": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/520c7d12bc175af8c82c73fcae1ffd9fc9a1114a/results/validation/adaptive_increment_controller_v1/live_monitor_20270101_0907/c3_feed.json"
+  },
+  "all_links_checked_http_200": true,
+  "model_used": {
+    "coordinator": "DeepSeek coordinator current Command Code session: decisions/gates/verification/harvest/commit/handoff",
+    "subagents": [
+      "stealth/crux-alpha:free live audit",
+      "stealth/glyph-cluster:free stepping-cost audit",
+      "reflection/beam-contributor:free state audit"
+    ],
+    "note": "Actual models used; live evidence fetched and verified by coordinator"
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "1432659 local patch retry prepared13409 elems covered2/2 feedinc14 outside0, acceptance pending; 1432656 c2 n1250 solving feedinc203 outside0; live advance nominal vs fine disclosed; offline resume fix validated57 tests no package change.",
+    "expected_numerical_result": "Monitor both every10min; verify 1432659 retry solve/coverage/acceptance and 1432656 c2; harvest immediately on exit; report actual advance at next accepted cycle.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Confirm material local-patch retry milestone (actual13409<=14000, 2/2 centres, feed inc14 outside0) and continue monitoring old live bundles without intervention; next check09:17."
+  }
+}
