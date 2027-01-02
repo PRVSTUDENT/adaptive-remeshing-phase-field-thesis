@@ -1,0 +1,64 @@
+{
+  "acceptance": "Single PBS job completes autonomous driver run; terminal status recorded.",
+  "acceptance_criteria": [
+    "AC1-SINGLE-JOB-AUTONOMOUS-DRIVER-CASE2"
+  ],
+  "adapter": "mode1-autonomous-driver-v1",
+  "automatic_retry": false,
+  "batch_name": "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1",
+  "campaign_id": "AUTODRV_V1_3_R2_CASE2_HEADROOM_PRODUCER",
+  "config_max_cycles": 80,
+  "config_rel": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v1_3_r2_headroom_producer_resume_c1.json",
+  "config_u2_advance_mm": 0.0006,
+  "controller_entrypoint": "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py -ManifestPath models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v1_3_r2_headroom_producer_resume_c1_lq64_entryq/M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1_MANIFEST.json",
+  "direct_qsub_prohibited": true,
+  "driver_source_hashes": {
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_abaqus.py": "21c608b84fa797d9feff7c0b5d682ba16f40243c37059f7d3e6a043cd56e0ab5",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v1_3_r2_headroom_producer_resume_c1.json": "f0bc91e7dbc5df68d30fdfb7535a419c19c8498576614667bc8555d72dae1352",
+    "results/validation/adaptive_increment_controller_v1/autonomous_driver_v1.py": "2d1fdd7b7253b71beb69525af5fbe8c6fadedca400d789bff3835da15f07c5d2"
+  },
+  "files": {
+    "AUTODRV_C2_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1_BUNDLE.tar.gz": "2c2b0cb8275dc33a46272735d47fb02745e1dc20ea62616686ae028bcfcfe7d4",
+    "job_notifications.sh": "41a1d403b0356b55efa3bb1e67b4dd678e74664d501d838d9c01952c0c641f11",
+    "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1.pbs": "4741d01a6d9f27a2f6add15207ca1acb9eb1ed5db9ba4004ddedb75d8029aa4d"
+  },
+  "g0_qualification_contract": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1",
+  "jobs": [
+    {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\.agents\\scripts\\Invoke-GuardedSsh.ps1 -RemoteCommand \"qsub -q entryq /scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v1_3_locality_monitoring_accounting_r1_lq64_entryq/submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1.pbs\"",
+      "command_sha256": "847250c0e6f134b89c448aa332267e8847e7b6f908c64cf76076ad81b7372dd3",
+      "cpus": 1,
+      "depends_on": [],
+      "execution": "single-rank serial",
+      "execution_mode": "SOLVE",
+      "id": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1",
+      "input": "AUTODRV_C2_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1_BUNDLE.tar.gz",
+      "job_kind": "SOLVE",
+      "max_submissions": 1,
+      "memory_gb": 64,
+      "mpi": false,
+      "pbs": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1.pbs",
+      "purpose": "Autonomous Method C case2 single job.",
+      "queue": "entryq",
+      "smp": false,
+      "walltime_hours": 168
+    }
+  ],
+  "max_submissions": 1,
+  "operation_id": "AUTODRV_V1_3_R2_CASE2_RESUME_C1",
+  "purpose": "Case2 V1.3 R2 resume accepted cycle1: actual oriented headroom sector toward d50/d30 front+nearest coarse boundary included required/audit/headroom distance, max+2*l0/repeat lateral<=2*l0 with hash+refined-area+headroom progress failure; Python2.7 producer adaptive monitoring; locality/trigger/guard/healing0/force-hold/snap/rollback unchanged; exact once; VerifyOnly PASS_BOTH; qstat duplicate check.",
+  "remote_run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v1_3_locality_monitoring_accounting_r1_lq64_entryq",
+  "resources": {
+    "memory_gb_max": 64,
+    "ncpus": 1,
+    "walltime_hours_max": 168
+  },
+  "scientific_scope": "MODE1",
+  "stage": 1,
+  "stage_job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1",
+  "stage_kind": "AUTONOMOUS_SINGLE_JOB",
+  "technical_stage": "AUTONOMOUS_DRIVER_V1",
+  "uel_anchor_sha256": "22520AA46EF696D38076959E1EDDCB4A6323CFADC55179C69F65E5B34624C111",
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "uel_source": "models/pandey_kumar_mode1/335_crossbench_exp_v5_packages/P1_case2_c00_exp5_r2_donor_v4_entryq/solve/f42_mixed_uel_committed_obstacle_exp_v5_r2.for"
+}

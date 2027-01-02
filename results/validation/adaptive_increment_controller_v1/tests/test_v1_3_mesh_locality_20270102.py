@@ -223,3 +223,86 @@ def test_08_csv_cap_fields_and_cost_rollup_matches_history():
     assert ca["monitoring_overhead_sec_total"] == 15.0
     assert ca["total_solver_plus_monitoring_sec"] == 44.0
     assert cb["monitoring_overhead_sec_total"] == 15.0 and cb["total_solver_plus_monitoring_sec"] == 44.0
+
+
+def test_09_v13_oriented_headroom_sector_direction_lateral_limit_and_required_zone():
+    cfg = _base_cfg(l0=0.01)
+    l0 = 0.01
+    hs = [{"component_id": 0, "tip_xy_mm": [0.2, 0.5],
+           "d50_min_dist_mm": 1.195 * l0, "d30_min_dist_mm": 0.8 * l0,
+           "d50_closest_xy_mm": [0.5, 0.5], "d30_closest_xy_mm": [0.45, 0.5]}]
+    cen, lp, rec = ab.v1_1_enlarge_headroom_spec(cfg, None, hs, repeat_index=1, donor_tip_xy=[0.1, 0.4])
+    secs = cen["cycle"]["refinement"]["reduced_refinement"]["locality_v1_3"]["headroom_sectors"]
+    assert len(secs) == 1
+    sec = secs[0]
+    assert math.isclose(sec["direction_xy"][0], 1.0, abs_tol=1e-9)
+    assert math.isclose(sec["direction_xy"][1], 0.0, abs_tol=1e-9)
+    assert math.isclose(sec["length_l0"], 32.0, abs_tol=1e-9)
+    assert math.isclose(sec["half_width_l0"], 2.0, abs_tol=1e-9)
+    assert rec["sector_max_lateral_l0_mult"] <= 2.0
+    m = _model(l0=l0, tip=(0.9, 0.1), mature=[], pockets=[], active=[])
+    m["v1_3"]["headroom_sectors"] = secs
+    q_in = ab.reduced_refinement_query(m, 0.2 + 0.25, 0.5 + 1.9 * l0)
+    assert q_in["target_h_mm"] == 0.5 * l0 and q_in["zone"] == "headroom_sector" and q_in["required"] is True
+    q_out = ab.reduced_refinement_query(m, 0.2 + 0.25, 0.5 + 2.1 * l0)
+    assert q_out["zone"] != "headroom_sector" and q_out["target_h_mm"] > 0.5 * l0
+    cen2, lp2, rec2 = ab.v1_1_enlarge_headroom_spec(cen, lp, hs, repeat_index=2, donor_tip_xy=[0.1, 0.4])
+    sec2 = cen2["cycle"]["refinement"]["reduced_refinement"]["locality_v1_3"]["headroom_sectors"][0]
+    assert math.isclose(sec2["length_l0"], sec["length_l0"] + 2.0, abs_tol=1e-9)
+    assert sec2["half_width_l0"] <= 2.0
+    assert rec2["sector_ahead_increment_l0"] == 2.0
+
+
+def test_10_offline_cycle1_headroom_gate_moves_headroom_and_refined_area():
+    rep = json.loads((PKG_DIR / "V1_3_R2_OFFLINE_GATE_20270102" / "V1_3_R2_OFFLINE_HEADROOM_GATE_20270102.json").read_text())
+    assert rep["base_headroom_l0"] is not None and abs(rep["base_headroom_l0"] - 1.1951676722389548) < 1e-9
+    assert rep["final_headroom_l0"] > 2.5
+    assert rep["headroom_gt_2p5_l0"] is True and rep["gate_pass"] is True
+    reps = rep["repeats"]
+    assert len(reps) >= 3 and reps[0]["repeat"] == 0
+    for prev, cur in zip(reps, reps[1:]):
+        assert cur["mesh_hash"] != prev["mesh_hash"]
+        assert cur["refined_area_mm2"] > prev["refined_area_mm2"]
+        assert cur["headroom_l0"] > prev["headroom_l0"]
+        assert cur["progress_hash_area_headroom"] is True
+    assert rep["final_locality_audit"]["locality_ok"] is True
+    assert rep["final_locality_audit"]["elements_by_zone"]["headroom_sector"] > 0
+    assert rep["final_locality_audit"]["unexplained_fine_elements_count"] == 0
+    assert (PKG_DIR.parent.parent.parent / rep["old_mesh_image_comparison"]).is_file()
+
+
+def test_11_producer_python27_syntax_and_smoke_feed_updates_intervals_overhead(tmp_path):
+    import re, subprocess
+    src = (PKG_DIR / "live_odb_metrics_producer.py").read_text(encoding="utf-8")
+    assert not re.findall(r"def\s+\w+\s*\(\s*\*", src)
+    assert "nonlocal " not in src
+    assert not re.findall(r"(^|[^A-Za-z0-9_])f[\"']", src)
+    outp = tmp_path / "smoke_feed.json"
+    cp = subprocess.run([sys.executable, str(PKG_DIR / "live_odb_metrics_producer.py"),
+                         "--smoke-mode", "--out", str(outp), "--l0", "0.0075",
+                         "--v1-1-mode", "--adaptive-monitoring", "--min-interval", "0.5",
+                         "--max-interval", "1.0", "--smoke-probes", "4"],
+                        capture_output=True, text=True, timeout=60)
+    assert cp.returncode == 0, cp.stderr
+    j = json.loads(outp.read_text())
+    assert j["smoke_complete"] is True and j["observations_update_verified"] is True
+    assert j["probe_count"] == 4 and len(j["observations"]) == 4
+    assert j["adaptive_interval_changed"] is True and len(j["adaptive_intervals_distinct"]) >= 2
+    assert j["monitoring_overhead_sec"] > 0.0 and j["monitoring_overhead_recorded"] is True
+    rep = json.loads((PKG_DIR / "V1_3_R2_OFFLINE_GATE_20270102" / "V1_3_R2_OFFLINE_HEADROOM_GATE_20270102.json").read_text())
+    pyro = rep.get("producer_py27_smoke") or {}
+    assert pyro.get("passed") is True and pyro.get("feed_started") is True
+    assert pyro.get("observations_update_verified") is True and pyro.get("adaptive_interval_changed") is True
+    assert pyro.get("monitoring_overhead_recorded") is True and pyro.get("monitoring_overhead_sec", 0) > 0
+
+
+def test_12_guard_rejection_remedy_invariant_and_sector_remedy():
+    reasons = ["V1_1_START_HEADROOM_UNSATISFIED", "V1_3_HEADROOM_ENLARGEMENT_NO_PROGRESS",
+               "COVERAGE_DAMAGE_OUTSIDE_REFINED", "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED",
+               "COVERAGE_COARSE_ELEMENT_AHEAD", "LOCAL_PATCH_H_GUARD_UNSATISFIED",
+               "RF2_HOLD_JUMP", "RF2_TRANSFER", "HEALING"]
+    mp = ab.v1_3_guard_remedy_map(reasons)
+    assert len(mp) == len(reasons)
+    assert all(x["capable"] is True for x in mp)
+    assert "SECTOR_ENLARGEMENT" in mp[0]["receiver_remedy"]
+    assert "NO_BLIND_REPEAT" in mp[1]["receiver_remedy"]

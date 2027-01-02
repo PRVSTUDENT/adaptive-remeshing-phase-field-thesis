@@ -1,0 +1,87 @@
+{
+  "schema": "V1_3_R2_CASE2_BUILD_20270102_V1",
+  "source_shas": {
+    "autonomous_driver_v1.py": "2D1FDD7B7253B71BEB69525AF5FBE8C6FADEDCA400D789BFF3835DA15F07C5D2",
+    "autonomous_driver_abaqus.py": "21C608B84FA797D9FEFF7C0B5D682BA16F40243C37059F7D3E6A043CD56E0AB5",
+    "live_odb_metrics_producer.py": "45776380C195A539004C7FC662F115C78316ECAF66E36A05DD3A9D415582A4D3"
+  },
+  "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v1_3_r2_headroom_producer_resume_c1.json",
+  "config_sha256": "F0BC91E7DBC5DF68D30FDFB7535A419C19C8498576614667BC8555D72DAE1352",
+  "config_diff": "results/validation/adaptive_increment_controller_v1/V1_3_R2_CASE2_CONFIG_DIFF_20270102.json",
+  "config_diff_sha256": "D1611D45ADF6CF2A83B249DBF1788C1E5C36A1954CEAA9FBB3D13438F0200ADC",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1",
+  "contract_id": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1",
+  "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v1_3_locality_monitoring_accounting_r1_lq64_entryq",
+  "out_dir": "P1_case2_singlejob_v1_3_r2_headroom_producer_resume_c1_lq64_entryq",
+  "manifest_name": "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1_MANIFEST.json",
+  "manifest_sha256": "7F38C7FA68F17965D848055CEBAF02F32F4912A0EA4E661A6B3B35123960DB8D",
+  "pbs_name": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1.pbs",
+  "pbs_sha256": "4741D01A6D9F27A2F6ADD15207CA1ACB9EB1ED5DB9BA4004DDEDB75D8029AA4D",
+  "bundle_name": "AUTODRV_C2_V1_3_R2_HEADROOM_PRODUCER_RESUME_C1_BUNDLE.tar.gz",
+  "bundle_sha256": "2C2B0CB8275DC33A46272735D47FB02745E1DC20EA62616686AE028BCFCFE7D4",
+  "command_sha256": "847250C0E6F134B89C448AA332267E8847E7B6F908C64CF76076AD81B7372DD3",
+  "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+  "resume_from_accepted_cycle": 1,
+  "resume_lineage_disclosed": true,
+  "step0": {
+    "audit_path": "results/validation/adaptive_increment_controller_v1/V1_3_R2_CASE2_STEP0_PREVIEW_20270102/C2_V1_3_R2_STEP0_AUDIT.json",
+    "audit_sha256": "1388C286F53AD9D03BE5BB6BF6B7DFF73D3E3B0FBAF1779F0BA7F119CC41AB56",
+    "base_nphys": 2906,
+    "nphys": 6371,
+    "image": {
+      "path": "results/validation/adaptive_increment_controller_v1/V1_3_R2_CASE2_STEP0_PREVIEW_20270102/C2_V1_3_R2_STEP0_mesh_only.png",
+      "sha256": "F51142B4C51B2524E013D4DAA8B39592C06791CFD91D106EF685CD068C2B35D5",
+      "bytes": 143395
+    }
+  },
+  "offline_gate": {
+    "headroom_report": "results/validation/adaptive_increment_controller_v1/V1_3_R2_OFFLINE_GATE_20270102/V1_3_R2_OFFLINE_HEADROOM_GATE_20270102.json",
+    "headroom_report_sha256": "08E5B68C91C317231EFCC13293E290078AA35DB9B2448B2B099E94889CBC8CCE",
+    "gate_pass": true,
+    "producer_py27_smoke": {
+      "passed": true,
+      "feed_started": true,
+      "probe_count": 6,
+      "feed_updates": 6,
+      "observations_update_verified": true,
+      "adaptive_interval_changed": true,
+      "adaptive_intervals_distinct": [
+        0.5,
+        0.890625,
+        2.0
+      ],
+      "adaptive_interval_history": [
+        2.0,
+        2.0,
+        0.5,
+        0.8906249999999999,
+        2.0,
+        2.0
+      ],
+      "monitoring_overhead_sec": 0.000457,
+      "monitoring_overhead_recorded": true,
+      "producer": "automatic_odb_live_metrics_smoke_v1_1",
+      "runtime_path": "remote module load gcc/11.4.0 intel/2024.2.0 abaqus/2023; abaqus python <R2 bundle live_odb_metrics_producer.py> --smoke-mode ...",
+      "abaqus_release": "2023",
+      "python_runtime": "Abaqus 2023 bundled abaqus python (Python 2.7); invoked via abaqus python",
+      "command_flags": [
+        "--smoke-mode",
+        "--v1-1-mode",
+        "--adaptive-monitoring",
+        "--min-interval",
+        "0.5",
+        "--max-interval",
+        "2.0",
+        "--smoke-probes",
+        "6",
+        "--l0",
+        "0.0075"
+      ],
+      "feed_path": "results/validation/adaptive_increment_controller_v1/V1_3_R2_OFFLINE_GATE_20270102/PRODUCER_PY27_SMOKE_FEED_REMOTE.json",
+      "feed_sha256": "4B1E87360F350F85C1579508450FAF24684E1AD0A6A3DEA1338010C8A7EF58E9"
+    },
+    "tests": "33/33 pass V1.3/V1.2/V1.1 targeted"
+  },
+  "submission_status": "OFFLINE_GATE_AND_PRODUCER_PY27_SMOKE_PASSED_READY_SINGLE_SUBMISSION",
+  "source_shas_current_match_sealed": true
+}

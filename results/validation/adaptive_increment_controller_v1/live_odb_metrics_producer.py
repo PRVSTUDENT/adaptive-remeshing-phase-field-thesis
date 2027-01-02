@@ -506,7 +506,7 @@ def _extract_odb_frame(odb_path, l0, threshold, v1_1_mode=False,
             pass
 
 
-def compute_adaptive_probe_interval(*, tip_speed_mm_per_sec, headroom_mm, l0_mm,
+def compute_adaptive_probe_interval(tip_speed_mm_per_sec=0.0, headroom_mm=None, l0_mm=0.001,
                                     min_interval_sec=2.0, max_interval_sec=20.0,
                                     movement_l0_mult=0.5, headroom_large_l0_mult=4.0,
                                     trigger_margin_l0_mult=1.5):
@@ -577,9 +577,119 @@ def _obs_headroom_mm(o):
     return min(vals) if vals else None
 
 
+def _run_smoke_mode(a):
+    """Python2.7-compatible synthetic producer smoke: feed updates, adaptive intervals, overhead."""
+    out = a.out
+    schema = "V1_1_STOP_AND_ACCEPT_LIVE_FEED_V1" if a.v1_1_mode else "V4_LIVE_METRICS_FEED_V1"
+    producer_name = "automatic_odb_live_metrics_smoke_v1_1" if a.v1_1_mode else "automatic_odb_live_metrics_smoke_v4"
+    observations = []
+    total_probe_sec = 0.0
+    probe_count = 0
+    interval_cur = max(0.5, float(a.min_interval if a.adaptive_monitoring else a.interval))
+    profiles = [
+        {"headroom_l0": None, "speed_mm_s": 0.0},
+        {"headroom_l0": 6.0, "speed_mm_s": 0.0},
+        {"headroom_l0": 2.0, "speed_mm_s": 0.0},
+        {"headroom_l0": 2.0, "speed_mm_s": 0.004},
+        {"headroom_l0": 5.0, "speed_mm_s": 0.0008},
+        {"headroom_l0": 1.5, "speed_mm_s": 0.0002},
+    ]
+    nprobes = max(2, int(getattr(a, "smoke_probes", 6) or 6))
+    if nprobes > len(profiles):
+        profiles = [profiles[i % len(profiles)] for i in range(nprobes)]
+    else:
+        profiles = profiles[:nprobes]
+    prev_tip = [0.5, 0.5]
+    prev_t = None
+    adaptive_state = None
+    interval_history = []
+    feed_updates = 0
+    _atomic_write(out, {"schema": schema, "smoke_mode": True, "observations": observations,
+                        "monitoring_overhead_sec": 0.0, "probe_count": 0, "producer": producer_name,
+                        "adaptive_monitoring": bool(a.adaptive_monitoring)})
+    for idx, prof in enumerate(profiles):
+        probe_t0 = time.time()
+        now_t = probe_t0
+        dt = max(0.5, float(now_t - prev_t)) if prev_t is not None else max(0.5, float(interval_cur))
+        speed_des = float(prof.get("speed_mm_s") or 0.0)
+        step = speed_des * dt
+        tip = [prev_tip[0] + step, prev_tip[1]]
+        hd_l0 = prof.get("headroom_l0")
+        hd_mm = float(hd_l0) * float(a.l0) if hd_l0 is not None else None
+        hs = []
+        if hd_mm is not None:
+            hs = [{"component_id": 0, "tip_xy_mm": [float(tip[0]), float(tip[1])],
+                   "d50_min_dist_to_gt_half_mm": float(hd_mm),
+                   "d30_min_dist_to_gt_half_mm": float(0.8 * hd_mm),
+                   "d50_closest_xy_mm": [float(tip[0]), float(tip[1])],
+                   "d30_closest_xy_mm": [float(tip[0]), float(tip[1])],
+                   "d30_reaches_gt_half_boundary": False}]
+            o = {
+                "step": "Step-2-Advance", "increment": idx + 1, "frame_value": 0.1 * (idx + 1),
+                "u2_mm": 0.0048 + 0.0001 * (idx + 1), "rf2_kN": 0.45 + 0.01 * idx,
+                "expected_tip_advance_before_next_check_mm": float(speed_des * interval_cur),
+                "tip_xy_mm": [float(tip[0]), float(tip[1])], "hotspot_count": 1, "hotspots": hs,
+                "max_d": 0.6 + 0.05 * idx, "probe_wall_sec": 0.0,
+                "probe_time_unix": float(now_t),
+            }
+        else:
+            o = {
+                "step": "Step-2-Advance", "increment": idx + 1, "frame_value": 0.1 * (idx + 1),
+                "u2_mm": 0.0048 + 0.0001 * (idx + 1), "rf2_kN": 0.45 + 0.01 * idx,
+                "expected_tip_advance_before_next_check_mm": 0.0,
+                "tip_xy_mm": None, "hotspot_count": 0, "hotspots": [], "max_d": 0.2,
+                "probe_wall_sec": 0.0, "probe_time_unix": float(now_t),
+            }
+        probe_count += 1
+        # measured speed from previous synthetic observation when available
+        measured_speed = speed_des
+        if a.adaptive_monitoring:
+            adaptive_state = compute_adaptive_probe_interval(
+                tip_speed_mm_per_sec=measured_speed, headroom_mm=hd_mm, l0_mm=float(a.l0),
+                min_interval_sec=float(a.min_interval), max_interval_sec=float(a.max_interval),
+                movement_l0_mult=float(a.probe_movement_l0_mult),
+                headroom_large_l0_mult=float(a.headroom_large_l0_mult),
+                trigger_margin_l0_mult=float(a.trigger_margin_l0_mult))
+            interval_cur = float(adaptive_state["interval_sec"])
+            o["adaptive_probe_interval"] = adaptive_state
+            o["next_probe_interval_sec"] = float(interval_cur)
+            interval_history.append(float(interval_cur))
+        probe_sec = max(1.0e-6, float(time.time() - probe_t0))
+        o["probe_wall_sec"] = float(probe_sec)
+        total_probe_sec += float(probe_sec)
+        o["monitoring_overhead_sec_cumulative"] = round(total_probe_sec, 6)
+        observations.append(o)
+        feed_updates += 1
+        feed = {"schema": schema, "smoke_mode": True, "observations": observations,
+                "monitoring_overhead_sec": round(total_probe_sec, 6), "probe_count": int(probe_count),
+                "producer": producer_name, "adaptive_monitoring": bool(a.adaptive_monitoring),
+                "last_adaptive_interval": adaptive_state,
+                "current_interval_sec": float(interval_cur),
+                "adaptive_interval_history": list(interval_history),
+                "feed_updates": int(feed_updates),
+                "observations_update_verified": bool(len(observations) == feed_updates)}
+        _atomic_write(out, feed)
+        prev_tip = [tip[0], tip[1]]
+        prev_t = now_t
+        time.sleep(max(0.5, float(interval_cur)))
+    final_feed = {"schema": schema, "smoke_mode": True, "smoke_complete": True,
+                  "observations": observations, "monitoring_overhead_sec": round(total_probe_sec, 6),
+                  "probe_count": int(probe_count), "producer": producer_name,
+                  "adaptive_monitoring": bool(a.adaptive_monitoring),
+                  "last_adaptive_interval": adaptive_state,
+                  "adaptive_interval_history": list(interval_history),
+                  "adaptive_intervals_distinct": sorted(list(set(round(x, 6) for x in interval_history))),
+                  "adaptive_interval_changed": bool(len(set(round(x, 6) for x in interval_history)) >= 2),
+                  "feed_updates": int(feed_updates),
+                  "observations_update_verified": bool(len(observations) == feed_updates and feed_updates >= 2),
+                  "monitoring_overhead_recorded": bool(total_probe_sec > 0.0)}
+    _atomic_write(out, final_feed)
+    return final_feed
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--odb", required=True)
+    ap.add_argument("--odb", required=False, default="")
     ap.add_argument("--out", required=True)
     ap.add_argument("--l0", type=float, required=True)
     ap.add_argument("--damage-threshold", type=float, default=0.30)
@@ -596,7 +706,12 @@ def main():
     ap.add_argument("--probe-movement-l0-mult", type=float, default=0.5)
     ap.add_argument("--headroom-large-l0-mult", type=float, default=4.0)
     ap.add_argument("--trigger-margin-l0-mult", type=float, default=1.5)
+    ap.add_argument("--smoke-mode", action="store_true", default=False)
+    ap.add_argument("--smoke-probes", type=int, default=6)
     a = ap.parse_args()
+    if bool(getattr(a, "smoke_mode", False)):
+        _run_smoke_mode(a)
+        return
     out = a.out
     stop = a.stop_file if a.stop_file else None
     t0 = time.time()

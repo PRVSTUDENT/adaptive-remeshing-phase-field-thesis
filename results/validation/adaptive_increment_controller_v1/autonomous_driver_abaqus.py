@@ -1088,6 +1088,43 @@ def v1_3_mesh_area_mm2(ref_out: Dict[str, Any]) -> float:
     return float(total)
 
 
+def v1_3_refined_area_mm2(mesh: aic.MeshModel, model: Dict[str, Any]) -> float:
+    total = 0.0
+    for eid in list(mesh.quads) + list(mesh.tris):
+        cx, cy = _elem_centroid(mesh, eid)
+        q = reduced_refinement_query(model, cx, cy)
+        if q.get("target_h_mm") is not None:
+            total += _elem_area(mesh, eid)
+    return float(total)
+
+
+def v1_3_guard_remedy_map(reasons: Sequence[str]) -> List[Dict[str, str]]:
+    """Audit invariant: every guard/headroom rejection maps to a receiver remedy capable of fixing it."""
+    out: List[Dict[str, str]] = []
+    rules = [
+        ("V1_1_START_HEADROOM_UNSATISFIED", "V1_3_DIRECTIONAL_SECTOR_ENLARGEMENT_TOWARD_D50_D30_FRONT_AND_COARSE_BOUNDARY"),
+        ("HEADROOM_NOT_GT", "V1_3_DIRECTIONAL_SECTOR_ENLARGEMENT_TOWARD_D50_D30_FRONT_AND_COARSE_BOUNDARY"),
+        ("V1_3_HEADROOM_ENLARGEMENT_NO_PROGRESS", "STOP_PRESERVE_FIX_SECTOR_DIRECTION_OR_GEOMETRY_NO_BLIND_REPEAT"),
+        ("COVERAGE_DAMAGE_OUTSIDE_REFINED", "EXACT_LOCAL_PATCH_AT_OFFENDING_NODES_AND_OR_HALVE_ADVANCE_FROM_PREVIOUS_ACCEPTED_DONOR"),
+        ("COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED", "EXACT_LOCAL_PATCH_AT_SECONDARY_HOTSPOT_AND_OR_HALVE_ADVANCE_FROM_PREVIOUS_ACCEPTED_DONOR"),
+        ("COVERAGE_COARSE_ELEMENT_AHEAD", "PATH_AHEAD_LOCAL_PATCH_ENLARGE_OR_HALVE_ADVANCE_FROM_PREVIOUS_ACCEPTED_DONOR"),
+        ("LOCAL_PATCH_H_GUARD_UNSATISFIED", "EXPAND_EXACT_LOCAL_PATCH_COVERAGE_AND_OR_HALVE_ADVANCE_FROM_PREVIOUS_ACCEPTED_DONOR"),
+        ("RF2_HOLD_JUMP", "FORCE_HOLD_GATE_ROLLBACK_HALVE_PLANNED_ADVANCE_FROM_PREVIOUS_ACCEPTED_DONOR"),
+        ("RF2_TRANSFER", "FORCE_HOLD_TRANSFER_GATE_ROLLBACK_PRESERVE_PREVIOUS_ACCEPTED_DONOR"),
+        ("HEALING", "HEALING_GATE_ROLLBACK_PRESERVE_ZERO_HEALING_PREVIOUS_ACCEPTED_DONOR"),
+        ("COVERAGE_GUARD_METRICS_MISSING", "STOP_PRESERVE_MISSING_METRICS_NO_BLIND_RETRY"),
+    ]
+    for reason in reasons or []:
+        rs = str(reason)
+        remedy = "PRESERVE_AND_REVIEW_NO_AUTOMATIC_REMEDY"
+        for token, rem in rules:
+            if token.lower() in rs.lower():
+                remedy = rem; break
+        out.append({"reason": rs, "receiver_remedy": remedy,
+                    "capable": bool(remedy != "PRESERVE_AND_REVIEW_NO_AUTOMATIC_REMEDY")})
+    return out
+
+
 def build_v1_3_raw_coarse_base_mesh(cfg: Dict[str, Any], src_deck: Path) -> aic.MeshModel:
     """Rebuild every V1.3 cycle from the raw coarse deck mesh (not the cumulative donor mesh)."""
     nodes, quads, tris, nsets = fresh_step0.parse_coarse_deck(Path(src_deck))
@@ -1310,6 +1347,10 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
             "mature_pts": mature_pts,
             "mature_tree": cKDTree(mature_pts),
             "active_secondary_hotspots": v13_active_secs,
+            "headroom_sectors": list((loc.get("headroom_sectors") or [])),
+            "special_required_zones": {
+                "wake_band_narrow_singular": "narrow_wake d>=0.50 band <=1.5*l0: retained; active secondary core only while active; obsolete prior cores/enlargements/rings removed by raw-coarse-base rebuild"
+            },
             "primary_component_index": primary_comp_id,
             "boundary_core_half_width_max_l0_mult": float(loc.get("boundary_core_half_width_max_l0_mult", 2.0)),
             "boundary_ring1_width_max_l0_mult": float(loc.get("boundary_ring1_width_max_l0_mult", 2.0)),
@@ -1559,6 +1600,23 @@ def _reduced_refinement_query_v1_3(model: Dict[str, Any], x: float, y: float) ->
         if hx is None or hy is None:
             continue
         dist_sec = min(dist_sec, _v1_3_box_distance(x, y, float(hx), float(hy), ux, uy, ahead, behind, lateral))
+    dist_sector = float("inf")
+    for sec in (v.get("headroom_sectors") or []):
+        if not isinstance(sec, dict):
+            continue
+        o = sec.get("origin_xy_mm") or [None, None]
+        d = sec.get("direction_xy") or [1.0, 0.0]
+        if o[0] is None or o[1] is None:
+            continue
+        L = float(sec.get("length_mm") or sec.get("length_l0") * l0 or 0.0)
+        hwid = float(sec.get("half_width_mm") or 0.0)
+        if L <= 0.0 or hwid <= 0.0:
+            continue
+        nv = math.hypot(float(d[0]), float(d[1]))
+        if nv <= 1e-15:
+            continue
+        sux, suy = float(d[0]) / nv, float(d[1]) / nv
+        dist_sector = min(dist_sector, _v1_3_box_distance(x, y, float(o[0]), float(o[1]), sux, suy, L, 0.0, hwid))
     # Narrow final-stage boundary bands (only bands already triggered near boundary).
     band_core_max = float(v.get("boundary_core_half_width_max_l0_mult", 2.0)) * l0
     band_r1_max = float(v.get("boundary_ring1_width_max_l0_mult", 2.0)) * l0
@@ -1579,22 +1637,24 @@ def _reduced_refinement_query_v1_3(model: Dict[str, Any], x: float, y: float) ->
                 band_ring1_dist = min(band_ring1_dist, db)
             elif db <= r1w + r2w + 1e-12:
                 band_ring2_dist = min(band_ring2_dist, db)
-    nonband_dist = min(dist_tip, dist_wake, dist_ann, dist_sec)
+    nonband_dist = min(dist_tip, dist_wake, dist_ann, dist_sec, dist_sector)
     min_dist = min(nonband_dist, dist_band)
     core_tol = 1e-10
     if min_dist <= core_tol:
         if dist_tip <= core_tol:
-            z, core_f, wake_f, ann_f, sec_f = "tip_core", True, False, False, False
+            z, core_f, wake_f, ann_f, sec_f, sect_f = "tip_core", True, False, False, False, False
         elif dist_wake <= core_tol:
-            z, core_f, wake_f, ann_f, sec_f = "narrow_wake", False, True, False, False
+            z, core_f, wake_f, ann_f, sec_f, sect_f = "narrow_wake", False, True, False, False, False
+        elif dist_sector <= core_tol:
+            z, core_f, wake_f, ann_f, sec_f, sect_f = "headroom_sector", True, False, False, False, True
         elif dist_ann <= core_tol:
-            z, core_f, wake_f, ann_f, sec_f = "hole_annulus", False, False, True, False
+            z, core_f, wake_f, ann_f, sec_f, sect_f = "hole_annulus", False, False, True, False, False
         elif dist_sec <= core_tol:
-            z, core_f, wake_f, ann_f, sec_f = "secondary_hotspot_core", False, False, False, True
+            z, core_f, wake_f, ann_f, sec_f, sect_f = "secondary_hotspot_core", False, False, False, True, False
         else:
-            z, core_f, wake_f, ann_f, sec_f = "final_band_core", True, False, False, False
-        return {"target_h_mm": float(h_core), "zone": z, "core": bool(core_f or wake_f),
-                "tip_core": bool(z == "tip_core"), "wake": bool(wake_f),
+            z, core_f, wake_f, ann_f, sec_f, sect_f = "final_band_core", True, False, False, False, False
+        return {"target_h_mm": float(h_core), "zone": z, "core": bool(core_f or wake_f or sect_f),
+                "tip_core": bool(z == "tip_core"), "sector": bool(sect_f), "wake": bool(wake_f),
                 "annulus": bool(ann_f), "secondary": bool(sec_f), "required": True,
                 "distance_to_required_mm": 0.0, "final_band": bool(z == "final_band_core")}
     r1w = float(v.get("ring1_width_l0_mult", 1.0)) * l0
@@ -1628,8 +1688,8 @@ def v1_3_locality_audit(mesh: aic.MeshModel, model: Dict[str, Any], cfg: Dict[st
     geom = cfg.get("geometry") or {}
     pb = [float(x) for x in (geom.get("plate_bounds") or [0.0, 1.0, 0.0, 1.0])]
     plate_area = max(1e-15, (pb[1] - pb[0]) * (pb[3] - pb[2]))
-    requested_zones = ["tip_core", "narrow_wake", "hole_annulus", "secondary_hotspot_core",
-                       "ring1", "ring2", "coarse"]
+    requested_zones = ["tip_core", "headroom_sector", "narrow_wake", "hole_annulus",
+                       "secondary_hotspot_core", "ring1", "ring2", "coarse"]
     zone_counts = {z: 0 for z in requested_zones}
     raw_zone_counts: Dict[str, int] = {}
     total_area = 0.0
@@ -1654,6 +1714,8 @@ def v1_3_locality_audit(mesh: aic.MeshModel, model: Dict[str, Any], cfg: Dict[st
         raw_zone_counts[rz] = raw_zone_counts.get(rz, 0) + 1
         if rz in ("tip_core", "final_band_core"):
             cat = "tip_core"
+        elif rz == "headroom_sector":
+            cat = "headroom_sector"
         elif rz in ("narrow_wake", "wake_core"):
             cat = "narrow_wake"
         elif rz == "hole_annulus":
@@ -1794,6 +1856,7 @@ def v1_3_locality_audit(mesh: aic.MeshModel, model: Dict[str, Any], cfg: Dict[st
         "total_elements": int(total_elems),
         "elements_by_zone": zone_counts,
         "raw_query_zone_counts": raw_zone_counts,
+        "refined_area_mm2": round(float(refined_area), 6),
         "refined_area_fraction": round(refined_area / plate_area, 6),
         "fine_area_fraction": round(fine_area / plate_area, 6),
         "fine_h_le_l0_half_elements": int(fine_total),
@@ -2324,6 +2387,17 @@ def _mesh_dict_content_hash(mesh_dict: Dict[str, Any]) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest().upper()
 
 
+def v1_3_headroom_signal_l0(aud: Dict[str, Any]) -> Optional[float]:
+    vals: List[float] = []
+    for hs in (aud.get("hotspots") or []):
+        d50 = hs.get("d50_l0")
+        d30 = hs.get("d30_l0")
+        v = d50 if d50 is not None else d30
+        if v is not None:
+            vals.append(float(v))
+    return min(vals) if vals else None
+
+
 def v1_1_enlarge_headroom_spec(cfg: Dict[str, Any], local_patch: Optional[Dict[str, Any]],
                                hotspots: Sequence[Dict[str, Any]], *,
                                repeat_index: int = 1,
@@ -2357,6 +2431,10 @@ def v1_1_enlarge_headroom_spec(cfg: Dict[str, Any], local_patch: Optional[Dict[s
         cg["local_patch"] = lp_cfg
     coords: List[List[float]] = []
     sector_dirs: List[Dict[str, Any]] = []
+    pb_sector = tuple(float(x) for x in ((cfg.get("geometry") or {}).get("plate_bounds") or [0.0, 1.0, 0.0, 1.0]))
+    sectors_cur = copy.deepcopy(list(loc_cfg.get("headroom_sectors") or [])) if v13en else []
+    max_lat_l0 = float(loc_cfg.get("headroom_sector_max_lateral_l0_mult", 2.0)) if v13en else float(base_lat)
+    max_lat_l0 = min(max_lat_l0, 2.0) if v13en else max_lat_l0
     for hs in hotspots or []:
         if not isinstance(hs, dict):
             continue
@@ -2364,32 +2442,72 @@ def v1_1_enlarge_headroom_spec(cfg: Dict[str, Any], local_patch: Optional[Dict[s
         if isinstance(tip, (list, tuple)) and len(tip) >= 2:
             tx, ty = float(tip[0]), float(tip[1])
             if v13en:
-                vec = None
-                if donor_tip_xy is not None and len(donor_tip_xy) >= 2:
-                    vx, vy = tx - float(donor_tip_xy[0]), ty - float(donor_tip_xy[1])
-                    if math.hypot(vx, vy) > 1e-9:
+                target = hs.get("d50_closest_xy_mm") or hs.get("d30_closest_xy_mm")
+                vec = None; dist_front = 0.0
+                if isinstance(target, (list, tuple)) and len(target) >= 2:
+                    vx, vy = float(target[0]) - tx, float(target[1]) - ty
+                    dist_front = math.hypot(vx, vy)
+                    if dist_front > 1.0e-12:
                         vec = [vx, vy]
                 if vec is None:
-                    # Directional headroom sector toward the hotspot's least-clear boundary direction.
-                    dx = hs.get("d50_closest_xy_mm") or hs.get("d30_closest_xy_mm")
-                    if isinstance(dx, (list, tuple)) and len(dx) >= 2:
-                        vx, vy = float(dx[0]) - tx, float(dx[1]) - ty
-                        if math.hypot(vx, vy) > 1e-9:
-                            vec = [vx, vy]
-                if vec is None:
+                    nb = _nearest_plate_boundary(tx, ty, pb_sector)
+                    vec = list(nb.get("direction_from_point_xy") or [1.0, 0.0])
+                if vec is None or math.hypot(vec[0], vec[1]) <= 1.0e-12:
                     vec = [1.0, 0.0]
                 nv = math.hypot(vec[0], vec[1])
                 ux, uy = vec[0] / nv, vec[1] / nv
-                step = extra_l0 * l0
+                d50 = hs.get("d50_min_dist_mm"); d30 = hs.get("d30_min_dist_mm")
+                hd_l0 = None
+                try:
+                    hd_l0 = (float(d50) / l0 if d50 is not None else (float(d30) / l0 if d30 is not None else None))
+                except Exception:
+                    hd_l0 = None
+                # Extend existing same-origin/same-direction sector by +2*l0; else new sector covers front +2*l0.
+                matched = None
+                for sec in sectors_cur:
+                    o = sec.get("origin_xy_mm") or [None, None]
+                    d = sec.get("direction_xy") or [0.0, 0.0]
+                    if o[0] is None or o[1] is None:
+                        continue
+                    if math.hypot(float(o[0]) - tx, float(o[1]) - ty) <= 0.25 * l0 + 1e-12:
+                        nv2 = math.hypot(float(d[0]), float(d[1]))
+                        if nv2 > 1e-12 and (float(d[0]) * ux + float(d[1]) * uy) / nv2 >= 0.95:
+                            matched = sec; break
+                if matched is not None:
+                    new_len = float(matched.get("length_mm") or 0.0) + 2.0 * l0
+                    hw = min(float(matched.get("half_width_mm") or max_lat_l0 * l0), max_lat_l0 * l0)
+                    matched.update({"length_mm": float(new_len), "length_l0": float(new_len / l0),
+                                    "half_width_mm": float(hw), "half_width_l0": float(hw / l0),
+                                    "repeat_index": int(repeat_index), "direction_xy": [ux, uy],
+                                    "target_xy_mm": (list(target) if isinstance(target, (list, tuple)) else None),
+                                    "headroom_before_l0": hd_l0,
+                                    "increment_ahead_l0_this_repeat": 2.0})
+                    sec_obj = matched
+                else:
+                    new_len = float(dist_front) + 2.0 * l0
+                    hw = max(0.0, min(float(base_lat), max_lat_l0) * l0)
+                    sec_obj = {"origin_xy_mm": [tx, ty], "direction_xy": [ux, uy],
+                               "target_xy_mm": (list(target) if isinstance(target, (list, tuple)) else None),
+                               "length_mm": float(new_len), "length_l0": float(new_len / l0),
+                               "half_width_mm": float(hw), "half_width_l0": float(hw / l0),
+                               "h_required_mm": 0.5 * l0, "repeat_index": int(repeat_index),
+                               "headroom_before_l0": hd_l0,
+                               "increment_ahead_l0_this_repeat": 2.0,
+                               "direction_reason": ("TOWARD_D50_D30_FRONT_AND_NEAREST_COARSE_H_GT_L0_HALF_BOUNDARY"
+                                                    if isinstance(target, (list, tuple)) else "TOWARD_NEAREST_PLATE_BOUNDARY")}
+                    sectors_cur.append(sec_obj)
+                step = float(sec_obj["length_mm"])
                 coords.extend([[tx, ty], [tx + ux * step, ty + uy * step]])
-                sector_dirs.append({"origin_xy_mm": [tx, ty], "direction_xy": [ux, uy],
-                                    "length_l0": float(extra_l0),
-                                    "half_width_l0": float(base_lat)})
+                sector_dirs.append(dict(sec_obj))
             else:
                 coords.extend([[tx, ty], [tx + extra_l0 * l0, ty], [tx - extra_l0 * l0, ty],
                                [tx, ty + extra_l0 * l0], [tx, ty - extra_l0 * l0],
                                [tx + extra_l0 * l0, ty + extra_l0 * l0],
                                [tx + extra_l0 * l0, ty - extra_l0 * l0]])
+    if v13en:
+        loc_cfg = dict(loc_cfg); loc_cfg["headroom_sectors"] = sectors_cur
+        loc_cfg["headroom_sector_max_lateral_l0_mult"] = float(max_lat_l0)
+        rr["locality_v1_3"] = loc_cfg
     if not coords and donor_tip_xy is not None and len(donor_tip_xy) >= 2:
         tx, ty = float(donor_tip_xy[0]), float(donor_tip_xy[1])
         coords.extend([[tx, ty], [tx + extra_l0 * l0, ty], [tx, ty + extra_l0 * l0]] if not v13en
@@ -2425,6 +2543,9 @@ def v1_1_enlarge_headroom_spec(cfg: Dict[str, Any], local_patch: Optional[Dict[s
         "whole_perimeter_enlargement": False if v13en else True,
         "lateral_unchanged_v1_3": bool(v13en and directional["lateral_l0_mult"] == base_lat),
         "sector_directions": sector_dirs,
+        "headroom_sectors": copy.deepcopy(sectors_cur) if v13en else [],
+        "sector_max_lateral_l0_mult": float(max_lat_l0),
+        "sector_ahead_increment_l0": 2.0,
         "direction": ("SECTOR_DIRECTIONAL_TO_BOUNDARY_OR_HOTSPOT" if v13en else "ALL_DIRECTIONS_LEGACY"),
     }
     return cfg_en, lp_en, rec
@@ -4959,6 +5080,20 @@ class AbaqusBackend:
                         prev_hash = mh
                         elems_before_hr = len(ref_out.get("quads") or {}) + len(ref_out.get("tris") or {})
                         area_before_hr = v1_3_mesh_area_mm2(ref_out) if v13en else None
+                        refined_area_before_hr = None
+                        if v13en:
+                            mb = build_reduced_refinement_model(donor_st, cfg_cur, cycle,
+                                                                active_secondary_hotspots=v13_active_secs,
+                                                                tip_direction_xy=v13_tip_dir)
+                            mh_b = aic.MeshModel(
+                                nodes={int(k): (float(v[0]), float(v[1])) for k, v in ref_out["nodes"].items()},
+                                quads={int(k): [int(x) for x in v] for k, v in ref_out["quads"].items()},
+                                tris={int(k): [int(x) for x in v] for k, v in ref_out["tris"].items()},
+                                n_top=set(ref_out.get("top_nids") or ()), n_bottom=set(ref_out.get("bottom_nids") or ()),
+                                n_pin=set(ref_out.get("pin_nids") or ()), elem_levels={}, parent_map={}, hanging_ties=[],
+                                slit_y=sy, slit_a0=sa)
+                            refined_area_before_hr = v1_3_refined_area_mm2(mh_b, mb)
+                        head_before_l0 = v1_3_headroom_signal_l0(aud) if v13en else None
                         cfg_en, lp_en, en_rec = v1_1_enlarge_headroom_spec(
                             cfg_cur, lp_cur, aud.get("hotspots") or [],
                             repeat_index=repeat_i + 1, donor_tip_xy=donor_tip_xy)
@@ -4978,13 +5113,52 @@ class AbaqusBackend:
                         if v13en:
                             elems_after_hr = len(ref_try.get("quads") or {}) + len(ref_try.get("tris") or {})
                             area_after_hr = v1_3_mesh_area_mm2(ref_try)
+                            ma = build_reduced_refinement_model(donor_st, cfg_en, cycle,
+                                                               active_secondary_hotspots=v13_active_secs,
+                                                               tip_direction_xy=v13_tip_dir)
+                            mh_a = aic.MeshModel(
+                                nodes={int(k): (float(v[0]), float(v[1])) for k, v in ref_try["nodes"].items()},
+                                quads={int(k): [int(x) for x in v] for k, v in ref_try["quads"].items()},
+                                tris={int(k): [int(x) for x in v] for k, v in ref_try["tris"].items()},
+                                n_top=set(ref_try.get("top_nids") or ()), n_bottom=set(ref_try.get("bottom_nids") or ()),
+                                n_pin=set(ref_try.get("pin_nids") or ()), elem_levels={}, parent_map={}, hanging_ties=[],
+                                slit_y=sy, slit_a0=sa)
+                            refined_area_after_hr = v1_3_refined_area_mm2(mh_a, ma)
+                            aud_after = v1_1_audit_start_headroom(cfg_en, ref_try, donor_st, l0_hr)
+                            head_after_l0 = v1_3_headroom_signal_l0(aud_after)
+                            area_changed = bool(refined_area_after_hr > float(refined_area_before_hr or 0.0) + 1e-12)
+                            head_changed = bool(head_before_l0 is not None and head_after_l0 is not None
+                                                and head_after_l0 > float(head_before_l0) + 1e-6)
                             en_rec.update({
                                 "elems_before": int(elems_before_hr), "elems_after": int(elems_after_hr),
                                 "elems_increased": bool(elems_after_hr > elems_before_hr),
                                 "mesh_area_before_mm2": round(float(area_before_hr), 6),
                                 "mesh_area_after_mm2": round(float(area_after_hr), 6),
                                 "mesh_area_increased": bool(area_after_hr > area_before_hr + 1e-12),
+                                "refined_area_before_mm2": round(float(refined_area_before_hr or 0.0), 8),
+                                "refined_area_after_mm2": round(float(refined_area_after_hr), 8),
+                                "refined_area_increased": area_changed,
+                                "headroom_before_l0": head_before_l0,
+                                "headroom_after_l0": head_after_l0,
+                                "headroom_increased": head_changed,
+                                "sector_count": len(en_rec.get("headroom_sectors") or []),
                             })
+                            progress_ok = bool((new_hash != mh) and area_changed and head_changed)
+                            en_rec["all_three_progress_hash_area_headroom"] = progress_ok
+                            if not progress_ok:
+                                headroom_attempts[-1]["diagnostic"] = "V1_3_HEADROOM_ENLARGEMENT_NO_PROGRESS"
+                                try:
+                                    _write_lf(adir / "v1_1_start_headroom_failure.json",
+                                              json.dumps(_json_safe({"schema": "V1_1_START_HEADROOM_FAILURE_V1",
+                                                                      "attempt_id": attempt_id, "cycle": cycle,
+                                                                      "attempts": headroom_attempts,
+                                                                      "failure": "V1_3_HEADROOM_ENLARGEMENT_NO_PROGRESS",
+                                                                      "receiver_remedy": v1_3_guard_remedy_map(["V1_3_HEADROOM_ENLARGEMENT_NO_PROGRESS"])}), indent=2) + "\n")
+                                except Exception:
+                                    pass
+                                raise RuntimeError(
+                                    "V1_3_HEADROOM_ENLARGEMENT_NO_PROGRESS: every repeat must change mesh hash, refined area and headroom; "
+                                    f"hash={new_hash != mh} area={area_changed} headroom={head_changed} rec={en_rec}")
                         headroom_attempts[-1]["enlargement"] = en_rec
                         if new_hash == mh:
                             # identical rebuild is prohibited; preserve record and fail exact diagnostic
@@ -5004,15 +5178,21 @@ class AbaqusBackend:
                             "exemption_applied": False, "attempts": headroom_attempts,
                         }
                         try:
+                            _reasons = []
+                            for att in headroom_attempts:
+                                _reasons.extend(list(att.get("insufficient_reasons") or []))
                             _write_lf(adir / "v1_1_start_headroom_failure.json",
                                       json.dumps(_json_safe({"schema": "V1_1_START_HEADROOM_FAILURE_V1",
                                                               "attempt_id": attempt_id, "cycle": cycle,
-                                                              "attempts": headroom_attempts}), indent=2) + "\n")
+                                                              "attempts": headroom_attempts,
+                                                              "rejection_reasons": _reasons,
+                                                              "receiver_remedy": v1_3_guard_remedy_map(_reasons)}), indent=2) + "\n")
                         except Exception:
                             pass
                         raise RuntimeError(
                             "V1_1_START_HEADROOM_UNSATISFIED: d50/d30 trigger headroom not >2.5*l0 or explicit "
-                            f"geometry exemption after bounded enlargement attempts={headroom_attempts}")
+                            f"geometry exemption after bounded enlargement attempts={headroom_attempts}; "
+                            f"receiver_remedy={v1_3_guard_remedy_map(['V1_1_START_HEADROOM_UNSATISFIED'])}")
                     ref_info["v1_1_start_headroom_audit"] = {
                         "schema": "V1_1_START_HEADROOM_APPROVED_V1",
                         "applied": True, "exemption_applied": bool(exemption_applied),

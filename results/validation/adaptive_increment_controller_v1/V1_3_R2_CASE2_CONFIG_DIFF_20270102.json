@@ -1,0 +1,81 @@
+{
+  "schema": "V1_3_R2_CASE2_CONFIG_DIFF_V1",
+  "base_r1": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_fresh_v1_3_locality_monitoring_accounting_r1.json",
+  "base_r1_sha256": "643C9FF1B12EFF462C23616B1B2695360D836BECBE988EADCDF2A22EBEA375C9",
+  "diffs": [
+    {
+      "path": "coarse_donor.job_base",
+      "first": "AUTOC2_V1_3_R2_RESUME_C1",
+      "second": "AUTOC2_V1_3_LOCALITY_STEP0"
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.headroom_no_progress_fails_closed",
+      "first": "<absent>",
+      "second": true
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.headroom_repeat_progress_required",
+      "first": "<absent>",
+      "second": [
+        "changed_mesh_hash",
+        "increased_refined_area",
+        "increased_headroom"
+      ]
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.headroom_sector_in_headroom_distance",
+      "first": "<absent>",
+      "second": true
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.headroom_sector_in_locality_audit",
+      "first": "<absent>",
+      "second": true
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.headroom_sector_in_required_zones",
+      "first": "<absent>",
+      "second": true
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.headroom_sector_max_lateral_l0_mult",
+      "first": "<absent>",
+      "second": 2.0
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.headroom_sectors",
+      "first": "<absent>",
+      "second": []
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.producer_python27_compatible_smoke_required",
+      "first": "<absent>",
+      "second": true
+    },
+    {
+      "path": "cycle.rollback.resume_from_accepted_cycle",
+      "first": 1,
+      "second": null
+    },
+    {
+      "path": "cycle.rollback.resume_provenance",
+      "first": "<absent>",
+      "second": "R1 job 1432726 run_dir mode1_autodrv_c2_v1_3_locality_monitoring_accounting_r1_lq64_entryq accepted cycle1 (CAP_GOVERNED 0.0009 mm; u2=0.00516514 mm; RF2=0.54693609 kN; 5324 elements; d50 headroom 1.195*l0 at cycle2 start; locality audit unexplained0). R1 stopped FAILED_PREPROCESSING cycle2 because directional enlargement was not an oriented sector and producer had Python3-only syntax. R2 resumes from accepted cycle1 in same run_dir with oriented sector h<=l0/2 toward d50/d30 front+coarse boundary, max+2*l0 ahead/repeat lateral<=2*l0, required-zone/audit/headroom-distance inclusion, progress hash+refined-area+headroom enforcement, Python2.7 producer smoke-proven. No cycle1 mesh/state altered; mixed-version lineage disclosed."
+    },
+    {
+      "path": "solver.notes",
+      "first": "V1.3 R2 resume from accepted cycle1 in inherited R1 run_dir: V1.3 mesh locality unchanged + actual oriented headroom sector toward d50/d30 front/nearest coarse boundary (h<=l0/2, max+2*l0 ahead/repeat, lateral<=2*l0; included required refinement/audit/headroom distance; every repeat must change hash, refined area and headroom); V1.2 monitoring/accounting unchanged; fixed Python2.7 producer function + smoke mode; physics/triggers/guard/healing0/force-hold/snap/rollback/large-ceiling unchanged. Mixed R1->R2 lineage disclosed.",
+      "second": "V1.3 mesh-locality + V1.2 monitoring/accounting single rank serial in 64GB/168h longq; V1.3 raw-coarse-base rebuild every cycle active-only zones; adaptive probes predicted move<0.5*l0; fastest hotspot ceiling velocity; CAP_GOVERNED CSV; corrected cost rollup; trigger/guard/healing0/force/snap/rollback/large-ceiling unchanged."
+    },
+    {
+      "path": "status",
+      "first": "CONFIGURED_V1_3_R2_HEADROOM_SECTOR_PRODUCER_RESUME_C1",
+      "second": "CONFIGURED_V1_3_LOCALITY_MONITORING_ACCOUNTING_R1"
+    },
+    {
+      "path": "title",
+      "first": "Case 2 V1.3 R2 HEADROOM-SECTOR + PRODUCER-FIX RESUME FROM ACCEPTED CYCLE 1 (V1.3 locality retained; resume lineage cleanly disclosed; cycle1 R1 accepted state reused as donor, cycles2+ use R2 fixed oriented sector + Python2.7 producer)",
+      "second": "Case 2 V1.3 MESH-LOCALITY + V1.2 MONITORING/ACCOUNTING R1 (fresh start; raw-coarse-base rebuild, active-only zones, adaptive probes, fastest hotspot, CAP CSV, corrected cost rollup)"
+    }
+  ]
+}
