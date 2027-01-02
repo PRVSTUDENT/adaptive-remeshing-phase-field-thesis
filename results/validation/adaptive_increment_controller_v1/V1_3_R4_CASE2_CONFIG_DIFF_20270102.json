@@ -1,0 +1,47 @@
+{
+  "schema": "V1_3_R4_CASE2_CONFIG_DIFF_V1",
+  "base_r3": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v1_3_r3_monotonic_sector_resume_c2.json",
+  "base_r3_sha256": "354C9A55E16411A5CE090CA074F674747A89E6FEA252B31926F3C5F799E61B96",
+  "diffs": [
+    {
+      "path": "coarse_donor.job_base",
+      "first": "AUTOC2_V1_3_R4_RESUME_C3",
+      "second": "AUTOC2_V1_3_R3_RESUME_C2"
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.local_patch_center_void_classification",
+      "first": "<absent>",
+      "second": true
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.monitoring_overhead_full_live_rollup",
+      "first": "<absent>",
+      "second": true
+    },
+    {
+      "path": "cycle.rollback.resume_from_accepted_cycle",
+      "first": 3,
+      "second": 2
+    },
+    {
+      "path": "cycle.rollback.resume_provenance",
+      "first": "R3 job 1432739 run_dir mode1_autodrv_c2_v1_3_locality_monitoring_accounting_r1_lq64_entryq accepted cycle3 (ACCEPTED/CAP_GOVERNED; advance 0.0009 mm; u2 0.0059401429->0.0068401429 mm; endpoint RF2 0.46185131 kN; complete peak 0.55246385 kN inherited cycle2; 9039 elements; locality ok unexplained0; sector union 3; headroom 0.802->1.631->2.857->2.893*l0 monotonic; healing/snaps0; producer cycle3 140 obs/274 probes/367.621871 s overhead). R3 stopped FAILED_PREPROCESSING cycle4 LOCAL_PATCH_H_GUARD_UNSATISFIED: 13 centers 11 material covered, 1 hole void exempt, 1 center [0.477132,0.499733] inside slit opening y=0.499..0.501 but nominal exemption only |y-0.5|<=1e-5. R4 resumes accepted cycle3 same run_dir with generic geometry/mesh-gap local void classification (MATERIAL/HOLE_VOID/SLIT_VOID_OPENING/EXTERNAL_BOUNDARY/INTERIOR fail-closed), center reports incl nearest material distance/h audit, and full monitoring overhead rollup from live producer feed (history/cost reconciliation + unconditional per-attempt assignment). Offline cycle3->cycle4 gate passed: 13/13 centers (11 material/1 hole/1 slit/0 interior), headroom 0.377->1.893->4.335*l0 monotonic (>3.0 preferred), locality ok unexplained0. No cycle1-3 state altered; mixed R1->R2->R3->R4 lineage disclosed.",
+      "second": "R2 job 1432737 run_dir mode1_autodrv_c2_v1_3_locality_monitoring_accounting_r1_lq64_entryq accepted cycle2 (ACCEPTED_STOP_AND_ACCEPT; advance 0.000775 mm; u2=0.00594014 mm; endpoint RF2=0.50313375 kN; peak 0.55246385 kN; 6613 elements; locality ok unexplained0; producer live 66 obs/84.189 s overhead; healing/snap0). Cycle1 inherited R1 CAP_GOVERNED. R2 stopped FAILED_PREPROCESSING cycle3 V1_3_HEADROOM_ENLARGEMENT_NO_PROGRESS because repeat3 rotated/replaced single sector and headroom decreased 2.056->1.893*l0. R3 resumes accepted cycle2 same run_dir with union-preserving sectors (prior sectors never rotated/removed), monotonic non-decreasing headroom, internal reject/rebuild with previous union + audited lateral widening when front points outside current sector, preferred start headroom >3.0*l0 minimum >2.5*l0, h<=l0/2, locality unexplained0. Offline gate on preserved R2 cycle2 snapshot passed 0.802->1.631->2.857->2.893*l0 monotonic; no cycle1/2 state altered; mixed R1->R2->R3 lineage disclosed."
+    },
+    {
+      "path": "solver.notes",
+      "first": "V1.3 R4 resume accepted cycle3 in inherited R1/R2/R3 run_dir: V1.3 locality + union-preserving monotonic sectors unchanged; local-patch center classification derived from actual mesh gap/material containment (material strict h<=l0/2; hole/slit void/external exempt; interior fail closed), full per-center nearest material distance/classification/reason/h audit; monitoring overhead history/cost corrected from live producer feeds incl prior cycle3 367.621871 s + future attempts; V1.2 triggers/guard/healing0/force-hold/snap/rollback unchanged. Mixed R1->R2->R3->R4 lineage disclosed.",
+      "second": "V1.3 R3 resume from accepted cycle2 in inherited R1/R2 run_dir: V1.3 locality unchanged + union-preserving oriented headroom sectors toward d50/d30 front/nearest coarse boundary (h<=l0/2; each repeat adds area; never rotate/remove prior sectors); headroom monotonic non-decreasing with internal reject/rebuild using prior sector retained plus audited lateral widening only for front points outside current sector; preferred >3.0*l0 minimum >2.5*l0; every repeat must change hash, refined area, sector union extent and headroom; reported direction/angular/lateral extent/area/elems/d50/d30/front coverage; V1.2 monitoring/accounting + Python2.7 producer unchanged; physics/triggers/guard/healing0/force-hold/snap/rollback/large-ceiling unchanged. Mixed R1->R2->R3 lineage disclosed."
+    },
+    {
+      "path": "status",
+      "first": "CONFIGURED_V1_3_R4_VOID_CENTER_OVERHEAD_RESUME_C3",
+      "second": "CONFIGURED_V1_3_R3_MONOTONIC_SECTOR_UNION_RESUME_C2"
+    },
+    {
+      "path": "title",
+      "first": "Case 2 V1.3 R4 VOID-CENTER CLASSIFICATION + FULL OVERHEAD ROLLUP RESUME FROM ACCEPTED CYCLE 3 (V1.3 locality/sector union/monotonic headroom retained; cycle4+ fixed; R1->R2->R4 lineage disclosed)",
+      "second": "Case 2 V1.3 R3 MONOTONIC SECTOR-UNION RESUME FROM ACCEPTED CYCLE 2 (V1.3 locality retained; sector union preserved; monotonic headroom + audited lateral widening; cycle3+ fixed; R2->R3 lineage disclosed)"
+    }
+  ]
+}

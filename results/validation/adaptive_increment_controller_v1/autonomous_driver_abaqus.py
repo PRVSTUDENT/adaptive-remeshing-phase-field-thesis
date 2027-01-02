@@ -2268,6 +2268,47 @@ def _point_to_polygon_distance(px: float, py: float, pts: Sequence[Tuple[float, 
     return 0.0 if inside else best
 
 
+def derive_slit_void_from_mesh(mesh: aic.MeshModel, slit_y: Optional[float], slit_a0: Optional[float],
+                               *, boundary_tol_mm: float = 1.0e-5,
+                               plate_bounds: Optional[Sequence[float]] = None) -> Dict[str, Any]:
+    """Derive physical slit opening from actual material mesh gaps straddling nominal slit_y."""
+    info: Dict[str, Any] = {
+        "derived": False, "slit_y_mm": slit_y, "slit_a0_mm": slit_a0,
+        "source": "mesh_material_node_extremes_x_le_slit_a0_straddling_slit_y",
+        "lower_face_y_mm": None, "upper_face_y_mm": None, "gap_mm": None,
+        "x_limit_mm": (float(slit_a0) if slit_a0 is not None else None),
+        "max_plausible_gap_mm": None,
+    }
+    if slit_y is None or slit_a0 is None:
+        return info
+    sy = float(slit_y); xlim = float(slit_a0) + float(boundary_tol_mm) + 1e-12
+    lower: List[float] = []; upper: List[float] = []
+    for _nid, xy in mesh.nodes.items():
+        x = float(xy[0]); y = float(xy[1])
+        if x > xlim:
+            continue
+        if y < sy - 1e-12:
+            lower.append(y)
+        elif y > sy + 1e-12:
+            upper.append(y)
+    if not lower or not upper:
+        return info
+    ly = max(lower); uy = min(upper); gap = uy - ly
+    if plate_bounds is not None and len(plate_bounds) >= 4:
+        h_plate = abs(float(plate_bounds[3]) - float(plate_bounds[2]))
+        w_plate = abs(float(plate_bounds[1]) - float(plate_bounds[0]))
+        scale = max(h_plate, w_plate, 1e-12)
+    else:
+        scale = 1.0
+    max_gap = max(20.0 * float(boundary_tol_mm), 0.05 * scale)
+    info.update({
+        "lower_face_y_mm": float(ly), "upper_face_y_mm": float(uy), "gap_mm": float(gap),
+        "max_plausible_gap_mm": float(max_gap),
+        "derived": bool(gap >= 0.0 and gap <= max_gap),
+    })
+    return info
+
+
 def audit_local_patch_center_coverage(
     mesh: aic.MeshModel,
     centers: Sequence[Sequence[float]],
@@ -2281,84 +2322,143 @@ def audit_local_patch_center_coverage(
     cover_tol_mm: float = 1.0e-5,
     boundary_tol_mm: float = 1.0e-5,
 ) -> Dict[str, Any]:
-    """Explicit center coverage audit with edge tolerance and geometry exemptions.
+    """Classify every local-patch center and audit material containment/exemption.
 
-    A center is COVERED when its point-to-polygon distance to at least one mesh
-    element is <= cover_tol_mm (handles centers on shared edges/nodes); the
-    minimum element h at that center is recorded. A center that cannot be
-    covered is EXPLICITLY_EXEMPT only on a geometry boundary/clearance (plate
-    boundary/outside, slit boundary, or hole rim/clearance); otherwise it is
-    UNCOVERED_NO_REMEDY and must fail closed.
+    Classes: MATERIAL (covered by material element), HOLE_VOID, SLIT_VOID_OPENING
+    (derived from actual mesh gap straddling slit_y), EXTERNAL_BOUNDARY, INTERIOR.
+    Only MATERIAL may satisfy h<=h_allowed; physical void/external centers are
+    explicit geometry exemptions. INTERIOR uncovered centers fail closed.
     """
     details: List[Dict[str, Any]] = []
-    covered = 0
-    exempt = 0
-    uncovered = 0
+    covered = 0; exempt = 0; uncovered = 0
     max_min_h: Optional[float] = None
+    class_counts: Dict[str, int] = {"MATERIAL": 0, "HOLE_VOID": 0, "SLIT_VOID_OPENING": 0, "EXTERNAL_BOUNDARY": 0, "INTERIOR": 0}
+    slit_gap_details: List[Dict[str, Any]] = []
+    elems = list(mesh.quads.items()) + list(mesh.tris.items())
     for center in centers:
         bx, by = float(center[0]), float(center[1])
         best_h: Optional[float] = None
         best_eid: Optional[int] = None
-        for eid, conn in list(mesh.quads.items()) + list(mesh.tris.items()):
+        min_dist: Optional[float] = None
+        nearest_eid: Optional[int] = None
+        for eid, conn in elems:
             pts = [mesh.nodes[int(n)] for n in conn if int(n) in mesh.nodes]
             if not pts:
                 continue
-            if _point_to_polygon_distance(bx, by, pts) <= cover_tol_mm:
-                hval = element_char_size_mm(mesh, eid)
+            dval = _point_to_polygon_distance(bx, by, pts)
+            if min_dist is None or dval < min_dist:
+                min_dist = float(dval); nearest_eid = int(eid)
+            if dval <= cover_tol_mm:
+                hval = element_char_size_mm(mesh, int(eid))
                 if best_h is None or hval < best_h:
-                    best_h = hval
-                    best_eid = int(eid)
+                    best_h = float(hval); best_eid = int(eid)
         if best_h is not None:
-            covered += 1
+            covered += 1; class_counts["MATERIAL"] += 1
             max_min_h = best_h if max_min_h is None else max(max_min_h, best_h)
+            h_ok = bool(best_h <= float(h_allowed_mm) + 1e-12)
             details.append({
-                "center": [bx, by], "status": "COVERED",
-                "min_h_mm": float(best_h), "element": best_eid,
-                "exemption": None,
+                "center": [bx, by], "classification": "MATERIAL", "status": "COVERED",
+                "nearest_material_distance_mm": float(0.0 if (min_dist is not None and min_dist <= cover_tol_mm) else (min_dist or 0.0)),
+                "min_h_mm": float(best_h), "element": best_eid, "nearest_element": nearest_eid,
+                "h_allowed_mm": float(h_allowed_mm), "h_ok": h_ok,
+                "exemption": None, "coverage_reason": "MATERIAL_ELEMENT_CONTAINED",
             })
             continue
-        reason: Optional[str] = None
+        classification = "INTERIOR"; reason: Optional[str] = None; status = "UNCOVERED_NO_REMEDY"
+        slit_for_detail: Optional[Dict[str, Any]] = None
         if plate_bounds is not None and len(plate_bounds) >= 4:
             xmin, xmax, ymin, ymax = float(plate_bounds[0]), float(plate_bounds[1]), float(plate_bounds[2]), float(plate_bounds[3])
             if bx < xmin - boundary_tol_mm or bx > xmax + boundary_tol_mm or by < ymin - boundary_tol_mm or by > ymax + boundary_tol_mm:
-                reason = "OUTSIDE_PLATE_DOMAIN"
+                classification = "EXTERNAL_BOUNDARY"; reason = "OUTSIDE_PLATE_DOMAIN"; status = "EXPLICIT_GEOMETRY_EXEMPT"
             elif (abs(bx - xmin) <= boundary_tol_mm or abs(bx - xmax) <= boundary_tol_mm
                   or abs(by - ymin) <= boundary_tol_mm or abs(by - ymax) <= boundary_tol_mm):
-                reason = "PLATE_BOUNDARY"
-        if reason is None and slit_y is not None and slit_a0 is not None:
-            if abs(by - float(slit_y)) <= boundary_tol_mm and bx <= float(slit_a0) + boundary_tol_mm:
-                reason = "SLIT_BOUNDARY"
+                classification = "EXTERNAL_BOUNDARY"; reason = "PLATE_BOUNDARY"; status = "EXPLICIT_GEOMETRY_EXEMPT"
         if reason is None and circles:
             for c in circles:
                 rr = math.hypot(bx - float(c["cx"]), by - float(c["cy"]))
                 rad = float(c["r"])
                 if rr <= rad + cover_tol_mm:
-                    reason = "HOLE_RIM_OR_INTERIOR"
-                    break
+                    classification = "HOLE_VOID"; reason = "HOLE_RIM_OR_INTERIOR"; status = "EXPLICIT_GEOMETRY_EXEMPT"; break
                 if rr <= rad + float(hole_clearance_mm) + boundary_tol_mm:
-                    reason = "HOLE_CLEARANCE"
-                    break
-        if reason is not None:
+                    classification = "HOLE_VOID"; reason = "HOLE_CLEARANCE"; status = "EXPLICIT_GEOMETRY_EXEMPT"; break
+        if reason is None and slit_y is not None and slit_a0 is not None:
+            sy = float(slit_y)
+            in_slit_x = bool(bx <= float(slit_a0) + boundary_tol_mm + 1e-12)
+            if in_slit_x:
+                below: List[float] = []; above: List[float] = []; local_eids: List[int] = []
+                for eid, conn in list(mesh.quads.items()) + list(mesh.tris.items()):
+                    pts = [mesh.nodes[int(n)] for n in conn if int(n) in mesh.nodes]
+                    if not pts:
+                        continue
+                    xs = [p[0] for p in pts]
+                    if bx < min(xs) - boundary_tol_mm or bx > max(xs) + boundary_tol_mm:
+                        continue
+                    local_eids.append(int(eid))
+                    for _px, py in pts:
+                        if py < sy - 1e-12:
+                            below.append(float(py))
+                        elif py > sy + 1e-12:
+                            above.append(float(py))
+                local_gap: Optional[Dict[str, Any]] = None
+                if below and above:
+                    ly = max(below); uy = min(above); gap = uy - ly
+                    if plate_bounds is not None and len(plate_bounds) >= 4:
+                        scale = max(abs(float(plate_bounds[3]) - float(plate_bounds[2])),
+                                    abs(float(plate_bounds[1]) - float(plate_bounds[0])), 1e-12)
+                    else:
+                        scale = 1.0
+                    max_gap = max(20.0 * float(boundary_tol_mm), 0.05 * scale)
+                    derived = bool(gap >= 0.0 and gap <= max_gap)
+                    local_gap = {
+                        "derived": derived, "derivation": "local_material_elements_straddling_center_x",
+                        "center_x_mm": bx, "x_limit_mm": float(slit_a0), "slit_y_mm": sy,
+                        "lower_face_y_mm": float(ly), "upper_face_y_mm": float(uy),
+                        "gap_mm": float(gap), "max_plausible_gap_mm": float(max_gap),
+                        "local_element_count": len(local_eids),
+                        "local_element_ids": local_eids[:16],
+                    }
+                if (local_gap is not None and local_gap["derived"]
+                        and float(local_gap["lower_face_y_mm"]) - boundary_tol_mm <= by <= float(local_gap["upper_face_y_mm"]) + boundary_tol_mm):
+                    classification = "SLIT_VOID_OPENING"; reason = "SLIT_VOID_OPENING_MESH_GAP"; status = "EXPLICIT_GEOMETRY_EXEMPT"
+                    slit_for_detail = local_gap
+                    slit_gap_details.append(local_gap)
+                elif abs(by - sy) <= boundary_tol_mm:
+                    legacy_gap = derive_slit_void_from_mesh(mesh, sy, slit_a0, boundary_tol_mm=boundary_tol_mm, plate_bounds=plate_bounds)
+                    classification = "SLIT_VOID_OPENING"; reason = "SLIT_SURFACE_NOMINAL"; status = "EXPLICIT_GEOMETRY_EXEMPT"
+                    slit_for_detail = local_gap or legacy_gap
+                    if slit_for_detail is not None:
+                        slit_gap_details.append(slit_for_detail)
+        if status == "EXPLICIT_GEOMETRY_EXEMPT":
             exempt += 1
-            details.append({
-                "center": [bx, by], "status": "EXPLICIT_GEOMETRY_EXEMPT",
-                "min_h_mm": None, "element": None, "exemption": reason,
-            })
         else:
             uncovered += 1
-            details.append({
-                "center": [bx, by], "status": "UNCOVERED_NO_REMEDY",
-                "min_h_mm": None, "element": None, "exemption": None,
-            })
+            reason = None
+        class_counts[classification] = class_counts.get(classification, 0) + 1
+        details.append({
+            "center": [bx, by], "classification": classification, "status": status,
+            "nearest_material_distance_mm": (float(min_dist) if min_dist is not None else None),
+            "min_h_mm": None, "element": None, "nearest_element": nearest_eid,
+            "h_allowed_mm": float(h_allowed_mm), "h_ok": None,
+            "exemption": reason,
+            "coverage_reason": (reason if reason is not None else "NO_MATERIAL_CONTAINMENT_NO_VOID_OR_BOUNDARY_PROOF"),
+            "slit_gap_info": (slit_for_detail if classification == "SLIT_VOID_OPENING" else None),
+        })
     h_centers_ok = bool(covered == 0 or (max_min_h is not None and max_min_h <= float(h_allowed_mm) + 1e-12))
+    top_slit_gap = (slit_gap_details[0] if slit_gap_details else
+                    derive_slit_void_from_mesh(mesh, slit_y, slit_a0, boundary_tol_mm=boundary_tol_mm, plate_bounds=plate_bounds))
     return {
         "centers_count": len(centers),
         "covered_centers": int(covered),
         "exempt_centers": int(exempt),
         "uncovered_centers": int(uncovered),
+        "material_centers_count": int(class_counts.get("MATERIAL", 0)),
+        "center_classification_counts": class_counts,
         "max_min_h_at_centers_mm": (float(max_min_h) if max_min_h is not None else None),
+        "h_allowed_mm": float(h_allowed_mm),
         "h_at_centers_ok": h_centers_ok,
         "all_covered_or_exempt": bool(uncovered == 0),
+        "slit_gap_info": top_slit_gap,
+        "slit_gap_details": slit_gap_details,
         "center_details": details,
     }
 
@@ -4295,6 +4395,10 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         local_patch_audit["h_at_centers_ok"] = bool(center_cov["h_at_centers_ok"])
         local_patch_audit["all_covered_or_exempt"] = bool(center_cov["all_covered_or_exempt"])
         local_patch_audit["center_details"] = center_cov["center_details"]
+        local_patch_audit["center_classification_counts"] = center_cov.get("center_classification_counts")
+        local_patch_audit["material_centers_count"] = center_cov.get("material_centers_count")
+        local_patch_audit["slit_gap_info"] = center_cov.get("slit_gap_info")
+        local_patch_audit["h_allowed_mm"] = center_cov.get("h_allowed_mm")
         local_patch_audit["pending_elems_final"] = len(pending_final)
         local_patch_audit["pending_max_h_final_mm"] = max((element_char_size_mm(ref_mesh, e) for e in pending_final), default=None)
         local_patch_audit["refined_h_ok"] = bool(center_cov["all_covered_or_exempt"]
@@ -4312,6 +4416,8 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             f"pending_max_h_mm={local_patch_audit.get('pending_max_h_final_mm')}, "
             f"core_incident_coarse_nodes={None if core_incident_audit is None else core_incident_audit.get('coarse_incident_nodes')}, "
             f"h_allowed_mm={h_allowed}, iterations_used={len(iterations)}, cap={iteration_cap}, "
+            f"center_classification_counts={local_patch_audit.get('center_classification_counts')}, "
+            f"slit_gap_info={local_patch_audit.get('slit_gap_info')}, "
             f"center_details={local_patch_audit.get('center_details')})")
     if reduced_enabled and not local_patch_audit.get("core_incident_h_ok"):
         raise RuntimeError(

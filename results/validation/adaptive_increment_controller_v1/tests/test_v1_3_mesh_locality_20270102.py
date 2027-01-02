@@ -427,3 +427,146 @@ def test_16_trigger_rollback_and_extent_invariant_unchanged():
         for sec in rr["sector_snapshot"]:
             assert sec["direction_xy"] and sec["angular_extent_deg"] is not None
             assert sec["lateral_extent_l0"] is not None and sec["half_width_l0"] > 0.0
+
+
+def test_17_cycle4_13_centers_classified_slit_void_hole_material_exempt():
+    import json
+    from pathlib import Path
+    h = PKG_DIR / "final_1432739_case2_v13_r3"
+    snap = json.loads((h / "c3_mesh_damage_snapshot.json").read_text())
+    fail = json.loads((h / "c4_local_patch_h_guard_failure.json").read_text())
+    nodes = {int(n[0]): (float(n[1]), float(n[2])) for n in snap["nodes"]}
+    quads = {int(q[0]): [int(x) for x in q[1:]] for q in snap["quads"]}
+    tris = {int(t[0]): [int(x) for x in t[1:]] for t in snap["tris"]}
+    mesh = aic.MeshModel(nodes=nodes, quads=quads, tris=tris, n_top=set(), n_bottom=set(), n_pin=set(),
+                         elem_levels={}, parent_map={}, hanging_ties=[], slit_y=0.5, slit_a0=0.5)
+    centers = [cd["center"] for cd in fail["center_details"]]
+    aud = ab.audit_local_patch_center_coverage(
+        mesh, centers, 0.00375, plate_bounds=[0.0, 1.0, 0.0, 1.0],
+        circles=[{"cx": 0.65, "cy": 0.65, "r": 0.1}], hole_clearance_mm=0.03,
+        slit_y=0.5, slit_a0=0.5)
+    assert aud["centers_count"] == 13
+    assert aud["covered_centers"] == 11 and aud["exempt_centers"] == 2 and aud["uncovered_centers"] == 0
+    assert aud["all_covered_or_exempt"] is True and isinstance(aud["h_at_centers_ok"], bool)
+    assert aud["slit_gap_info"]["derived"] is True
+    assert math.isclose(aud["slit_gap_info"]["lower_face_y_mm"], 0.499, abs_tol=1e-9)
+    assert math.isclose(aud["slit_gap_info"]["upper_face_y_mm"], 0.501, abs_tol=1e-9)
+    assert math.isclose(aud["slit_gap_info"]["gap_mm"], 0.002, abs_tol=1e-9)
+    counts = aud["center_classification_counts"]
+    assert counts == {"MATERIAL": 11, "HOLE_VOID": 1, "SLIT_VOID_OPENING": 1,
+                      "EXTERNAL_BOUNDARY": 0, "INTERIOR": 0}
+    slit_cd = next(c for c in aud["center_details"] if c["classification"] == "SLIT_VOID_OPENING")
+    assert slit_cd["exemption"] == "SLIT_VOID_OPENING_MESH_GAP"
+    assert math.isclose(slit_cd["center"][0], 0.477132353983317, abs_tol=1e-12)
+    assert math.isclose(slit_cd["center"][1], 0.49973290902642703, abs_tol=1e-12)
+    assert 0.0007 < slit_cd["nearest_material_distance_mm"] < 0.0008
+    hole_cd = next(c for c in aud["center_details"] if c["classification"] == "HOLE_VOID")
+    assert hole_cd["exemption"] in ("HOLE_RIM_OR_INTERIOR", "HOLE_CLEARANCE")
+    mat = [c for c in aud["center_details"] if c["classification"] == "MATERIAL"]
+    assert all(c["status"] == "COVERED" and c["h_ok"] == (c["min_h_mm"] <= 0.00375)
+               and c["coverage_reason"] == "MATERIAL_ELEMENT_CONTAINED" for c in mat)
+
+
+def test_18_material_uncovered_and_h_exceedance_still_fail_closed():
+    import json
+    h = PKG_DIR / "final_1432739_case2_v13_r3"
+    snap = json.loads((h / "c3_mesh_damage_snapshot.json").read_text())
+    nodes = {int(n[0]): (float(n[1]), float(n[2])) for n in snap["nodes"]}
+    quads = {int(q[0]): [int(x) for x in q[1:]] for q in snap["quads"]}
+    tris = {int(t[0]): [int(x) for x in t[1:]] for t in snap["tris"]}
+    mesh = aic.MeshModel(nodes=nodes, quads=quads, tris=tris, n_top=set(), n_bottom=set(), n_pin=set(),
+                         elem_levels={}, parent_map={}, hanging_ties=[], slit_y=0.5, slit_a0=0.5)
+    # Same gap point, but with no slit-void geometry proof: must be INTERIOR uncovered -> fail closed.
+    aud = ab.audit_local_patch_center_coverage(
+        mesh, [[0.477132353983317, 0.49973290902642703]], 0.00375,
+        plate_bounds=[0.0, 1.0, 0.0, 1.0], circles=[], slit_y=None, slit_a0=None)
+    cd = aud["center_details"][0]
+    assert cd["classification"] == "INTERIOR"
+    assert cd["status"] == "UNCOVERED_NO_REMEDY" and cd["exemption"] is None
+    assert aud["uncovered_centers"] == 1 and aud["all_covered_or_exempt"] is False
+    # A material-covered center with h above allowed must still fail h_at_centers_ok.
+    mat_center = next(c["center"] for c in json.loads((h / "c4_local_patch_h_guard_failure.json").read_text())["center_details"]
+                      if c["status"] == "COVERED")
+    aud2 = ab.audit_local_patch_center_coverage(
+        mesh, [mat_center], 1.0e-9, plate_bounds=[0.0, 1.0, 0.0, 1.0], slit_y=0.5, slit_a0=0.5)
+    assert aud2["center_details"][0]["classification"] == "MATERIAL"
+    assert aud2["center_details"][0]["h_ok"] is False
+    assert aud2["h_at_centers_ok"] is False and aud2["all_covered_or_exempt"] is True
+
+
+def test_19_monitoring_overhead_rollup_reconciles_full_live_producer_feed(tmp_path):
+    import types
+    obj = object.__new__(core.AutonomousDriver)
+    obj.case_id = "case2"; obj.mode = "real"; obj.run_dir = tmp_path
+    obj.cfg = {"cycle": {"stop_and_accept": {"feed_filename": "v1_1_stop_and_accept_live_metrics.json"}}}
+    events = []
+    obj.logger = types.SimpleNamespace(event=lambda ev, **kw: events.append((ev, kw)))
+    for rel, mon, probes in [("attempts/cycle02_att01_h0_r1", 84.18855, 85),
+                             ("attempts/cycle03_att01_h0_r2", 367.621871, 274)]:
+        d = tmp_path / rel; d.mkdir(parents=True)
+        (d / "v1_1_stop_and_accept_live_metrics.json").write_text(json.dumps({
+            "monitoring_overhead_sec": mon, "probe_count": probes, "observations": []}), encoding="utf-8")
+    obj.history = [
+        {"seq": 1, "kind": "COARSE_DONOR", "cycle": 0, "attempt_dir_rel": "donor/coarse_donor",
+         "accepted": True, "status": "ACCEPTED", "solver_wall_sec": 733.674, "driver_wall_sec": 782.262,
+         "monitoring_overhead_sec": 0.0},
+        {"seq": 2, "kind": "CYCLE_ATTEMPT", "cycle": 2, "attempt_id": "cycle02_att01_h0_r1",
+         "attempt_dir_rel": "attempts/cycle02_att01_h0_r1", "accepted": True,
+         "status": "ACCEPTED_STOP_AND_ACCEPT", "solver_wall_sec": 1154.75, "driver_wall_sec": 1278.78,
+         "monitoring_overhead_sec": 0.0},
+        {"seq": 3, "kind": "CYCLE_ATTEMPT", "cycle": 3, "attempt_id": "cycle03_att01_h0_r2",
+         "attempt_dir_rel": "attempts/cycle03_att01_h0_r2", "accepted": True,
+         "status": "ACCEPTED", "solver_wall_sec": 1787.947, "driver_wall_sec": 2001.671},
+    ]
+    corr = obj._reconcile_monitoring_overhead_from_live_feeds()
+    assert len(corr) == 2
+    r2, r3 = obj.history[1], obj.history[2]
+    assert math.isclose(r2["monitoring_overhead_sec"], 84.18855, abs_tol=1e-9)
+    assert math.isclose(r3["monitoring_overhead_sec"], 367.621871, abs_tol=1e-9)
+    assert r3["monitoring_overhead_sec_before_reconcile"] == 0.0
+    assert r3["monitoring_probe_count"] == 274 and r3["monitoring_overhead_sec_source"] == "live_producer_feed_reconciled"
+    assert events and events[-1][0] == "monitoring_overhead_reconciled"
+    ca = obj._build_cost_accounting()
+    cb = obj._build_cycle_cost_breakdown()
+    expected_mon = 84.18855 + 367.621871
+    assert math.isclose(ca["totals"]["monitoring_overhead_sec_total"], round(expected_mon, 3), abs_tol=1e-6)
+    assert math.isclose(cb["totals"]["monitoring_overhead_sec_total"], round(expected_mon, 3), abs_tol=1e-6)
+    assert math.isclose(ca["totals"]["total_solver_plus_monitoring_sec"],
+                        round(ca["totals"]["total_solver_wall_sec_incl_rejected"] + expected_mon, 3), abs_tol=1e-3)
+    assert obj._row_csv(r3)["monitoring_overhead_sec"] == 367.621871
+
+
+def test_20_cycle4_offline_gate_resolves_13_centers_monotonic_headroom_locality_producer():
+    rep = json.loads((PKG_DIR / "V1_3_R4_CYCLE4_OFFLINE_GATE_20270102" / "V1_3_R4_CYCLE4_OFFLINE_GATE_20270102.json").read_text())
+    assert rep["gate_pass"] is True
+    assert rep["cycle4_centers_13_resolved"] is True
+    assert rep["cycle4_center_audit"]["centers_count"] == 13
+    assert rep["cycle4_center_audit"]["covered_centers"] == 11
+    assert rep["cycle4_center_audit"]["exempt_centers"] == 2
+    assert rep["cycle4_center_audit"]["uncovered_centers"] == 0
+    assert rep["cycle4_center_audit"]["all_covered_or_exempt"] is True
+    assert rep["cycle4_center_audit"]["h_at_centers_ok"] is True
+    assert rep["cycle4_center_audit"]["refined_h_ok"] is True
+    assert rep["cycle4_center_audit"]["center_classification_counts"] == {
+        "MATERIAL": 11, "HOLE_VOID": 1, "SLIT_VOID_OPENING": 1,
+        "EXTERNAL_BOUNDARY": 0, "INTERIOR": 0}
+    assert rep["monotonic_nondecreasing"] is True
+    assert rep["headroom_gt_2p5_l0"] is True and rep["headroom_gt_3p0_l0"] is True
+    assert rep["final_d50_headroom_l0"] > 3.0
+    reps = rep["repeats"]
+    assert len(reps) >= 3
+    for prev, cur in zip(reps, reps[1:]):
+        assert cur["mesh_hash"] != prev["mesh_hash"]
+        assert cur["refined_area_mm2"] > prev["refined_area_mm2"]
+        assert cur["sector_union"]["union_box_area_mm2"] > prev["sector_union"]["union_box_area_mm2"]
+        assert cur["headroom_nondecreasing"] is True and cur["headroom_changed"] is True
+        assert cur["progress_hash_area_extent_headroom"] is True
+    for rr in reps[1:]:
+        assert rr["local_patch"]["uncovered_centers"] == 0
+        assert rr["local_patch"]["all_covered_or_exempt"] is True
+    assert rep["final_locality_audit"]["locality_ok"] is True
+    assert rep["final_locality_audit"]["unexplained_fine_elements_count"] == 0
+    assert (PKG_DIR.parent.parent.parent / rep["old_new_image"]).is_file()
+    prod = rep["producer_py27_smoke"]
+    assert prod.get("passed") is True and prod.get("monitoring_overhead_recorded") is True
+    assert "producer_source_unchanged_r2_r4" in prod

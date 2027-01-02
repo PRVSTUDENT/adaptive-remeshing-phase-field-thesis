@@ -3647,6 +3647,43 @@ class AutonomousDriver:
         self.termination_reason = cp.get("termination_reason")
         return cp
 
+    def _reconcile_monitoring_overhead_from_live_feeds(self) -> List[Dict[str, Any]]:
+        """Ensure history/cost monitoring_overhead_sec includes full live producer overhead."""
+        feed_name = str(_stop_and_accept_cfg(self.cfg).get("feed_filename", "v1_1_stop_and_accept_live_metrics.json"))
+        corrections: List[Dict[str, Any]] = []
+        for row in self.history:
+            if row.get("kind") not in ("CYCLE_ATTEMPT", "COARSE_DONOR"):
+                continue
+            rel = row.get("attempt_dir_rel")
+            if not rel:
+                continue
+            fp = self.run_dir / str(rel) / feed_name
+            if not fp.is_file():
+                continue
+            try:
+                data = json.loads(fp.read_text(encoding="utf-8"))
+                feed_mon = float(data.get("monitoring_overhead_sec") or 0.0)
+            except Exception:
+                continue
+            stored = float(row.get("monitoring_overhead_sec") or 0.0)
+            if feed_mon > stored + 1e-9:
+                row["monitoring_overhead_sec_before_reconcile"] = stored
+                row["monitoring_overhead_sec"] = float(feed_mon)
+                row["monitoring_overhead_sec_source"] = "live_producer_feed_reconciled"
+                row["monitoring_probe_count"] = int(data.get("probe_count") or 0)
+                corrections.append({
+                    "seq": row.get("seq"), "cycle": row.get("cycle"), "attempt_id": row.get("attempt_id"),
+                    "stored_sec": stored, "live_feed_sec": float(feed_mon),
+                    "probe_count": int(row.get("monitoring_probe_count") or 0),
+                })
+        if corrections:
+            self.logger.event(
+                "monitoring_overhead_reconciled",
+                corrections=corrections,
+                total_monitoring_overhead_sec=round(sum(float(r.get("monitoring_overhead_sec") or 0.0) for r in self.history), 6),
+            )
+        return corrections
+
     def _apply_explicit_checkpoint_resume(self, target_cycle: int, rb_cfg: Dict[str, Any]) -> None:
         """Formal checkpoint-resume: rebuild donor/history from a chosen accepted cycle (all cases)."""
         matches = [(i, r) for i, r in enumerate(self.history)
@@ -3671,6 +3708,7 @@ class AutonomousDriver:
         prefix = self.history[:idx + 1]
         self.history = prefix
         self.history_seq = len(prefix)
+        self._reconcile_monitoring_overhead_from_live_feeds()
         self._write_history_and_cost()
         peaks = [p for p in (_clean_float(r.get("peak_rf2_kN")) for r in prefix) if p is not None]
         retained_peak_override = _clean_float((self.cfg.get("cycle") or {}).get("retained_peak_rf2_kN"))
@@ -4615,6 +4653,12 @@ class AutonomousDriver:
             request=request, result=result, decision=decision,
             driver_wall_sec=driver_wall, resume_epoch=self.resume_epoch,
         )
+        _mon_val = metrics.get("monitoring_overhead_sec")
+        if _mon_val is None:
+            _mon_val = result.get("monitoring_overhead_sec")
+        row["monitoring_overhead_sec"] = float(_mon_val or 0.0)
+        if metrics.get("probe_count") is not None:
+            row["monitoring_probe_count"] = int(metrics.get("probe_count") or 0)
         self._attach_solver_complete_peak(row)
         if pguard["enabled"]:
             row["path_ahead_guard_passed"] = bool(pguard["passed"])
@@ -4651,8 +4695,6 @@ class AutonomousDriver:
                 round(e_u2_end - d_u2_base, 8)
                 if d_u2_base is not None and e_u2_end is not None else None
             )
-            row["monitoring_overhead_sec"] = metrics.get(
-                "monitoring_overhead_sec", result.get("monitoring_overhead_sec"))
         if v1_1_step is not None:
             row["fine_stepping_active"] = bool(v1_1_step.get("fine_active", False))
             row["fine_stepping_triggers"] = list(v1_1_step.get("triggers") or [])
@@ -5194,6 +5236,7 @@ class AutonomousDriver:
             if self.history_json_path.is_file():
                 self.history = list(json.loads(self.history_json_path.read_text(encoding="utf-8")).get("rows", []))
                 self.history_seq = len(self.history)
+                self._reconcile_monitoring_overhead_from_live_feeds()
             self.logger.event("driver_resumed", case_id=self.case_id, mode=self.mode,
                               status=self.status, phase=self.phase,
                               accepted_cycles=self.accepted_cycles,
