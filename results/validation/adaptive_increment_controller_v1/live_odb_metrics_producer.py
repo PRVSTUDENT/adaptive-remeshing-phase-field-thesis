@@ -506,6 +506,77 @@ def _extract_odb_frame(odb_path, l0, threshold, v1_1_mode=False,
             pass
 
 
+def compute_adaptive_probe_interval(*, tip_speed_mm_per_sec, headroom_mm, l0_mm,
+                                    min_interval_sec=2.0, max_interval_sec=20.0,
+                                    movement_l0_mult=0.5, headroom_large_l0_mult=4.0,
+                                    trigger_margin_l0_mult=1.5):
+    """Choose next probe sleep interval so predicted front movement stays < movement_l0_mult*l0.
+
+    Frequent only when the damage front is close (headroom <= headroom_large_l0_mult*l0)
+    or moving fast; sparse (max_interval) when headroom is large and front is slow/stationary.
+    """
+    l0 = max(1e-12, float(l0_mm))
+    lo = max(0.5, float(min_interval_sec))
+    hi = max(lo, float(max_interval_sec))
+    limit_mm = max(1e-12, float(movement_l0_mult) * l0)
+    goal_mm = 0.95 * limit_mm
+    speed = max(0.0, float(tip_speed_mm_per_sec or 0.0))
+    hd = None if headroom_mm is None else float(headroom_mm)
+    near = bool(hd is not None and hd <= float(headroom_large_l0_mult) * l0)
+    if speed > 1e-12:
+        feasible = goal_mm / speed
+        chosen = min(hi, max(lo, feasible))
+        mode = "FAST_FRONT_FEASIBLE_INTERVAL"
+    else:
+        chosen = lo if near else hi
+        mode = "CLOSE_FRONT_FREQUENT" if near else "LARGE_HEADROOM_OR_NO_FRONT_SPARSE"
+    predicted = speed * chosen
+    if predicted >= limit_mm - 1e-15 and speed > 1e-12:
+        chosen = max(0.5, min(chosen, goal_mm / speed))
+        predicted = speed * chosen
+    return {
+        "interval_sec": float(chosen),
+        "mode": mode,
+        "near_front": bool(near),
+        "headroom_mm": hd,
+        "headroom_l0": (hd / l0 if hd is not None else None),
+        "tip_speed_mm_per_sec": float(speed),
+        "movement_limit_mm": float(limit_mm),
+        "movement_limit_l0": float(movement_l0_mult),
+        "predicted_front_movement_mm": float(predicted),
+        "predicted_front_movement_l0": float(predicted / l0),
+        "predicted_below_limit": bool(predicted < float(movement_l0_mult) * l0),
+        "min_interval_sec": float(lo),
+        "max_interval_sec": float(hi),
+        "trigger_margin_l0_mult": float(trigger_margin_l0_mult),
+    }
+
+
+def _obs_component_tips(o):
+    out = {}
+    for hs in (o.get("hotspots") or []):
+        tip = hs.get("tip_xy_mm")
+        if isinstance(tip, (list, tuple)) and len(tip) >= 2:
+            out[int(hs.get("component_id", 0))] = [float(tip[0]), float(tip[1])]
+    if not out and isinstance(o.get("tip_xy_mm"), (list, tuple)) and len(o.get("tip_xy_mm")) >= 2:
+        out[0] = [float(o["tip_xy_mm"][0]), float(o["tip_xy_mm"][1])]
+    return out
+
+
+def _obs_headroom_mm(o):
+    vals = []
+    for hs in (o.get("hotspots") or []):
+        d50 = hs.get("d50_min_dist_to_gt_half_mm")
+        d30 = hs.get("d30_min_dist_to_gt_half_mm")
+        hd = d50 if d50 is not None else d30
+        if hd is not None:
+            try:
+                vals.append(float(hd))
+            except (TypeError, ValueError):
+                pass
+    return min(vals) if vals else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--odb", required=True)
@@ -519,6 +590,12 @@ def main():
     ap.add_argument("--fine-h-over-l0", type=float, default=0.5)
     ap.add_argument("--ring1-h-over-l0", type=float, default=1.0)
     ap.add_argument("--mature-threshold", type=float, default=0.50)
+    ap.add_argument("--adaptive-monitoring", action="store_true", default=False)
+    ap.add_argument("--min-interval", type=float, default=2.0)
+    ap.add_argument("--max-interval", type=float, default=20.0)
+    ap.add_argument("--probe-movement-l0-mult", type=float, default=0.5)
+    ap.add_argument("--headroom-large-l0-mult", type=float, default=4.0)
+    ap.add_argument("--trigger-margin-l0-mult", type=float, default=1.5)
     a = ap.parse_args()
     out = a.out
     stop = a.stop_file if a.stop_file else None
@@ -529,13 +606,21 @@ def main():
     prev_check_t = None
     total_probe_sec = 0.0
     probe_count = 0
+    interval_cur = max(0.5, float(a.min_interval if a.adaptive_monitoring else a.interval))
+    adaptive_state = None
     schema = "V1_1_STOP_AND_ACCEPT_LIVE_FEED_V1" if a.v1_1_mode else "V4_LIVE_METRICS_FEED_V1"
     producer_name = "automatic_odb_live_metrics_v1_1" if a.v1_1_mode else "automatic_odb_live_metrics_v4"
     _atomic_write(out, {"schema": schema,
                         "observations": observations,
                         "monitoring_overhead_sec": 0.0,
                         "probe_count": 0,
-                        "producer": producer_name})
+                        "producer": producer_name,
+                        "adaptive_monitoring": bool(a.adaptive_monitoring),
+                        "adaptive_monitoring_config": {
+                            "min_interval_sec": float(a.min_interval), "max_interval_sec": float(a.max_interval),
+                            "probe_movement_l0_mult": float(a.probe_movement_l0_mult),
+                            "headroom_large_l0_mult": float(a.headroom_large_l0_mult),
+                            "trigger_margin_l0_mult": float(a.trigger_margin_l0_mult)} if a.adaptive_monitoring else None})
     while time.time() - t0 < a.max_seconds:
         if stop and os.path.exists(stop):
             break
@@ -549,7 +634,7 @@ def main():
                     ring1_h_over_l0=float(a.ring1_h_over_l0),
                     mature_threshold=float(a.mature_threshold),
                     prev_tip_xy=prev_tip,
-                    check_interval_sec=float(a.interval),
+                    check_interval_sec=float(interval_cur),
                     prev_check_time=prev_check_t,
                     cur_time=now_t,
                 )
@@ -562,20 +647,46 @@ def main():
                         if o.get("tip_xy_mm") is not None:
                             prev_tip = list(o.get("tip_xy_mm"))
                         prev_check_t = now_t
+                        o["probe_time_unix"] = float(now_t)
+                        if a.adaptive_monitoring:
+                            speed = 0.0
+                            if observations:
+                                prev_o = observations[-1]
+                                cur_tips = _obs_component_tips(o); prev_tips = _obs_component_tips(prev_o)
+                                dt = max(1e-6, float(now_t) - float(prev_o.get("probe_time_unix") or now_t))
+                                for cid, xy in cur_tips.items():
+                                    if cid in prev_tips:
+                                        pxy0 = prev_tips[cid]
+                                        speed = max(speed, math.hypot(xy[0] - pxy0[0], xy[1] - pxy0[1]) / dt)
+                            hd = _obs_headroom_mm(o)
+                            adaptive_state = compute_adaptive_probe_interval(
+                                tip_speed_mm_per_sec=speed, headroom_mm=hd, l0_mm=float(a.l0),
+                                min_interval_sec=float(a.min_interval), max_interval_sec=float(a.max_interval),
+                                movement_l0_mult=float(a.probe_movement_l0_mult),
+                                headroom_large_l0_mult=float(a.headroom_large_l0_mult),
+                                trigger_margin_l0_mult=float(a.trigger_margin_l0_mult))
+                            interval_cur = float(adaptive_state["interval_sec"])
+                            o["adaptive_probe_interval"] = adaptive_state
+                            o["next_probe_interval_sec"] = float(interval_cur)
                         observations.append(o)
                         _atomic_write(out, {"schema": schema,
                                             "observations": observations,
                                             "monitoring_overhead_sec": round(total_probe_sec, 6),
                                             "probe_count": int(probe_count),
-                                            "producer": producer_name})
+                                            "producer": producer_name,
+                                            "adaptive_monitoring": bool(a.adaptive_monitoring),
+                                            "last_adaptive_interval": adaptive_state,
+                                            "current_interval_sec": float(interval_cur)})
         except Exception as exc:
             _atomic_write(out, {"schema": schema,
                                 "observations": observations,
                                 "monitoring_overhead_sec": round(total_probe_sec, 6),
                                 "probe_count": int(probe_count),
                                 "producer": producer_name,
-                                "last_probe_error": "%s:%s" % (type(exc).__name__, exc)})
-        time.sleep(max(1.0, float(a.interval)))
+                                "last_probe_error": "%s:%s" % (type(exc).__name__, exc),
+                                "adaptive_monitoring": bool(a.adaptive_monitoring),
+                                "last_adaptive_interval": adaptive_state})
+        time.sleep(max(0.5, float(interval_cur)))
 
 
 if __name__ == "__main__":

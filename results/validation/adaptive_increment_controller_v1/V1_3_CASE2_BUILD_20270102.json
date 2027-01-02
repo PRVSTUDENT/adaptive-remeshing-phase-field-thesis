@@ -1,0 +1,100 @@
+{
+  "schema": "V1_3_CASE2_BUILD_20270102_V1",
+  "source_shas": {
+    "autonomous_driver_v1.py": "2D1FDD7B7253B71BEB69525AF5FBE8C6FADEDCA400D789BFF3835DA15F07C5D2",
+    "autonomous_driver_abaqus.py": "8C336329E7BE922E4F65C4CCE46E6F3112DB770D70DD89AC80CEFAED7C8007EC",
+    "live_odb_metrics_producer.py": "60D37A32176EC3E385295F048A3EF28E6A7F0BF049277C1E4C884A5EDEEFE353"
+  },
+  "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_fresh_v1_3_locality_monitoring_accounting_r1.json",
+  "config_sha256": "643C9FF1B12EFF462C23616B1B2695360D836BECBE988EADCDF2A22EBEA375C9",
+  "config_diff": "results/validation/adaptive_increment_controller_v1/V1_3_CASE2_CONFIG_DIFF_20270102.json",
+  "config_diff_sha256": "C9D9611EC1787C2B7713314A681C1FFCC2F7C6B264B55F351A61F61C98403D8D",
+  "job_name": "PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_LOCALITY_MON_ACCT_R1",
+  "contract_id": "AUTODRV_V1_CASE2_SINGLEJOB_EXACT_BINDING_V1_3_LOCALITY_MON_ACCT_R1",
+  "run_dir": "/scratchtemp/pr21vyci/runs/mode1_autodrv_c2_v1_3_locality_monitoring_accounting_r1_lq64_entryq",
+  "out_dir": "P1_case2_singlejob_v1_3_locality_monitoring_accounting_r1_lq64_entryq",
+  "manifest_name": "M1_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_LOCALITY_MON_ACCT_R1_MANIFEST.json",
+  "manifest_sha256": "ACB3C958DBFE0E1DF6CE5090C70FF8DAA1A76100B0A8EF1D1DE402084C07B72C",
+  "pbs_name": "submit_PK_AUTODRV_C2_SINGLEJOB_EQ_V1_3_LOCALITY_MON_ACCT_R1.pbs",
+  "pbs_sha256": "9519CFC0D4DF48CC89A9B3A65EB9CE9BC0CCFE6BC1552F8BB1E9BE8223C2F099",
+  "bundle_name": "AUTODRV_C2_V1_3_LOCALITY_MON_ACCT_R1_BUNDLE.tar.gz",
+  "bundle_sha256": "5EA2FC77565CC249AD0C30EF3EA3B6CD973A8016BC77B1B48EE91132B4815ADA",
+  "command_sha256": "70082EC6A1A11002F81F505728325BE0F4D6C83D854569E90D028E478C38A157",
+  "notif_sha256": "41A1D403B0356B55EFA3BB1E67B4DD678E74664D501D838D9C01952C0C641F11",
+  "step0": {
+    "audit_path": "results/validation/adaptive_increment_controller_v1/V1_3_CASE2_STEP0_PREVIEW_20270102/C2_V1_3_LOCALITY_STEP0_AUDIT.json",
+    "audit_sha256": "1388C286F53AD9D03BE5BB6BF6B7DFF73D3E3B0FBAF1779F0BA7F119CC41AB56",
+    "base_nphys": 2906,
+    "nphys": 6371,
+    "q4": 4995,
+    "t3": 1376,
+    "nodes": 5956,
+    "disc_elems": 1489,
+    "annulus_elems": 441,
+    "outside_union_refined_elems_count": 1118,
+    "hole_checks": [
+      {
+        "cx": 0.65,
+        "cy": 0.65,
+        "r": 0.1,
+        "min_node_r": 0.09999996492254654,
+        "untouched": true
+      }
+    ],
+    "images": {
+      "mesh_only": {
+        "path": "results/validation/adaptive_increment_controller_v1/V1_3_CASE2_STEP0_PREVIEW_20270102/C2_V1_3_STEP0_mesh_only.png",
+        "sha256": "3A70E5C2194A6F1986F0855B9A79ED88855079597E98FB8313FD9DC5979A2E35",
+        "bytes": 150319
+      },
+      "damage_only": {
+        "path": "results/validation/adaptive_increment_controller_v1/V1_3_CASE2_STEP0_PREVIEW_20270102/C2_V1_3_STEP0_damage_only.png",
+        "sha256": "7831C99949EEF652946A0D0CE17D44930886BFB30799618801664543B922B636",
+        "bytes": 80212
+      }
+    }
+  },
+  "offline_gate": {
+    "preview_report": "results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_LOCALITY_PREVIEW_20270102.json",
+    "preview_report_sha256": "D9A2670EAC1519F4C28078C613D31C5560862F29BDF12794D34B316C5C70AC28",
+    "tests": "V1.3/V1.2/V1.1 23/23 pass",
+    "status": "PASSED",
+    "preview_images_manifest": "results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_IMAGES_MANIFEST_20270102.json",
+    "cases": {
+      "C2_V12_1432721_CYCLE19": {
+        "old_elems": 18923,
+        "v13_elems": 7436,
+        "reduction_pct": 60.7,
+        "v13_locality_ok": true,
+        "unexplained_fine": 0
+      },
+      "C2_V12_1432721_CYCLE25": {
+        "old_elems": 21492,
+        "v13_elems": 16241,
+        "reduction_pct": 24.43,
+        "v13_locality_ok": true,
+        "unexplained_fine": 0
+      },
+      "C3_SURROGATE_1432720_CYCLE39": {
+        "old_elems": 44878,
+        "v13_elems": 21357,
+        "reduction_pct": 52.41,
+        "v13_locality_ok": true,
+        "unexplained_fine": 0
+      },
+      "C4_REDUCED_1432672_CYCLE11": {
+        "old_elems": 13442,
+        "v13_elems": 8590,
+        "reduction_pct": 36.1,
+        "v13_locality_ok": true,
+        "unexplained_fine": 0
+      }
+    }
+  },
+  "submission_status": "NOT_SUBMITTED_PENDING_GATE_REVIEW",
+  "verify_only": {
+    "result": "PASS_BOTH",
+    "report": "models/pandey_kumar_mode1/336_autonomous_driver_v1/P1_case2_singlejob_v1_3_locality_monitoring_accounting_r1_lq64_entryq/PREFLIGHT_VERIFY_V1_3_LOCALITY_C2_R1_20270102.json",
+    "active_jobs": 0
+  }
+}

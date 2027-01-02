@@ -1068,13 +1068,52 @@ def detect_damage_hotspots(donor_st: aic.CommittedState, cfg: Dict[str, Any], cy
     return out
 
 
+def v1_3_locality_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    rr = (((cfg.get("cycle") or {}).get("refinement") or {}).get("reduced_refinement") or {})
+    return rr.get("locality_v1_3") or {}
+
+
+def v1_3_locality_enabled(cfg: Dict[str, Any]) -> bool:
+    return bool(v1_3_locality_cfg(cfg).get("enabled", False))
+
+
+def v1_3_mesh_area_mm2(ref_out: Dict[str, Any]) -> float:
+    nodes = ref_out.get("nodes") or {}
+    total = 0.0
+    for conn in list((ref_out.get("quads") or {}).values()) + list((ref_out.get("tris") or {}).values()):
+        pts = [nodes[int(n)] for n in conn if int(n) in nodes]
+        if len(pts) >= 3:
+            total += abs(sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1]
+                             for i in range(len(pts)))) / 2.0
+    return float(total)
+
+
+def build_v1_3_raw_coarse_base_mesh(cfg: Dict[str, Any], src_deck: Path) -> aic.MeshModel:
+    """Rebuild every V1.3 cycle from the raw coarse deck mesh (not the cumulative donor mesh)."""
+    nodes, quads, tris, nsets = fresh_step0.parse_coarse_deck(Path(src_deck))
+    geom = cfg.get("geometry") or {}
+    top = {int(n) for n in nsets.get("N_TOP", []) if int(n) in nodes}
+    bot = {int(n) for n in nsets.get("N_BOTTOM", []) if int(n) in nodes}
+    pin = {int(n) for n in nsets.get("N_PIN", []) if int(n) in nodes}
+    return aic.MeshModel(
+        nodes={int(k): (float(v[0]), float(v[1])) for k, v in nodes.items()},
+        quads={int(k): [int(x) for x in v] for k, v in quads.items()},
+        tris={int(k): [int(x) for x in v] for k, v in tris.items()},
+        n_top=top, n_bottom=bot, n_pin=pin, elem_levels={}, parent_map={}, hanging_ties=[],
+        slit_y=float(geom.get("slit_y", 0.0)), slit_a0=float(geom.get("slit_a0", 0.0)))
+
+
 def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, Any], cycle: int,
                                    predictive_context: Optional[Dict[str, Any]] = None,
-                                   v2_width_scale: float = 1.0) -> Dict[str, Any]:
+                                   v2_width_scale: float = 1.0,
+                                   active_secondary_hotspots: Optional[Sequence[Dict[str, Any]]] = None,
+                                   tip_direction_xy: Optional[Sequence[float]] = None) -> Dict[str, Any]:
     """Build generic directional/graded/narrow-wake/thin-annulus/separate-hotspot target model."""
     rr = (((cfg.get("cycle") or {}).get("refinement") or {}).get("reduced_refinement") or {})
     if not bool(rr.get("enabled", False)):
         return {"enabled": False, "cycle": int(cycle)}
+    loc = rr.get("locality_v1_3") or {}
+    v13en = bool(loc.get("enabled", False))
     v2en = bool(core._predictive_v2_enabled(cfg))
     v2c = core._predictive_v2_cfg(cfg) if v2en else {}
     v4en = bool(core._predictive_v4_enabled(cfg))
@@ -1112,26 +1151,95 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
             x, y = m.nodes[int(n)]
             core_rows.append((float(x), float(y), float(donor_st.d_node[int(n)]), int(cid)))
     if not core_rows:
-        return {"enabled": True, "cycle": int(cycle), "l0_mm": l0, "empty": True,
-                "zone_core": "directional_core", "separate_hotspot_components": 0,
-                "dir_cfg": dir_cfg, "graded": graded, "wake": wake, "ann": ann,
-                "pockets": [], "core_pts": np.zeros((0, 2)), "core_meta": np.zeros((0, 3)),
-                "mature_pts": np.zeros((0, 2)), "tip_x_mm": None, "tip_y_mm": None,
-                "predictive_context": predictive_context or {"enabled": False}}
-    mature_nodes = [int(n) for n, d in donor_st.d_node.items()
-                    if float(d) >= mature_d and int(n) in m.nodes]
-    if mature_nodes:
-        tip_n = max(mature_nodes, key=lambda n: (m.nodes[n][0], donor_st.d_node[n]))
+        if not v13en:
+            return {"enabled": True, "cycle": int(cycle), "l0_mm": l0, "empty": True,
+                    "zone_core": "directional_core", "separate_hotspot_components": 0,
+                    "dir_cfg": dir_cfg, "graded": graded, "wake": wake, "ann": ann,
+                    "pockets": [], "core_pts": np.zeros((0, 2)), "core_meta": np.zeros((0, 3)),
+                    "mature_pts": np.zeros((0, 2)), "tip_x_mm": None, "tip_y_mm": None,
+                    "predictive_context": predictive_context or {"enabled": False}}
+        # V1.3 initiation/empty-damage cycle: geometric notch-tip/core initiation zone only.
+        geo = geom or {}
+        sx, sy = geo.get("notch_root_x_mm"), geo.get("slit_y")
+        if sx is None:
+            sx = geo.get("slit_a0")
+        try:
+            sx, sy = float(sx), float(sy)
+        except (TypeError, ValueError):
+            sx = sy = None
+        if sx is None or sy is None or sx < 0.0 or sy < 0.0:
+            fs0 = (((cfg.get("coarse_donor") or {}).get("fresh_start_step0") or {}).get("disc_center_xy_mm"))
+            if isinstance(fs0, (list, tuple)) and len(fs0) >= 2:
+                sx, sy = float(fs0[0]), float(fs0[1])
+        if sx is None or sy is None or sx < 0.0 or sy < 0.0:
+            pbb = geo.get("plate_bounds") or [0.0, 1.0, 0.0, 1.0]
+            sx, sy = 0.5 * (float(pbb[0]) + float(pbb[1])), 0.5 * (float(pbb[2]) + float(pbb[3]))
+        core_rows = []
+        mature_rows = []
+        tip_n = None
+        tip_x, tip_y = float(sx), float(sy)
     else:
-        tip_n = max(good, key=lambda n: (donor_st.d_node[n], m.nodes[n][0]))
-    tip_x, tip_y = m.nodes[int(tip_n)]
-    mature_rows = [(float(m.nodes[int(n)][0]), float(m.nodes[int(n)][1]), float(donor_st.d_node[int(n)]))
-                   for n in mature_nodes]
-    if not mature_rows:
-        mature_rows = [(float(r[0]), float(r[1]), float(r[2])) for r in core_rows]
-    core_pts = np.asarray([[r[0], r[1]] for r in core_rows], float)
-    core_meta = np.asarray([[r[2], r[3]] for r in core_rows], float)
-    mature_pts = np.asarray([[r[0], r[1]] for r in mature_rows], float)
+        mature_nodes = [int(n) for n, d in donor_st.d_node.items()
+                        if float(d) >= mature_d and int(n) in m.nodes]
+        if mature_nodes:
+            tip_n = max(mature_nodes, key=lambda n: (m.nodes[n][0], donor_st.d_node[n]))
+        else:
+            tip_n = max(good, key=lambda n: (donor_st.d_node[n], m.nodes[n][0]))
+        tip_x, tip_y = m.nodes[int(tip_n)]
+        mature_rows = [(float(m.nodes[int(n)][0]), float(m.nodes[int(n)][1]), float(donor_st.d_node[int(n)]))
+                       for n in mature_nodes]
+        if not mature_rows:
+            mature_rows = [(float(r[0]), float(r[1]), float(r[2])) for r in core_rows]
+    core_pts = np.asarray([[r[0], r[1]] for r in core_rows], float).reshape((-1, 2))
+    core_meta = np.asarray([[r[2], r[3]] for r in core_rows], float).reshape((-1, 2))
+    mature_pts = np.asarray([[r[0], r[1]] for r in mature_rows], float).reshape((-1, 2))
+    v13_active_secs: List[Dict[str, Any]] = []
+    v13_tip_dir = None
+    primary_comp_id = None
+    v13_comps: Sequence[Sequence[int]] = comps
+    if v13en:
+        for k, item in enumerate(active_secondary_hotspots or []):
+            if isinstance(item, dict):
+                tip = item.get("tip_xy_mm") or item.get("tip_xy")
+                cidx = item.get("component_index")
+                if isinstance(tip, (list, tuple)) and len(tip) >= 2:
+                    v13_active_secs.append({"component_index": (int(cidx) if cidx is not None else None),
+                                            "tip_xy_mm": [float(tip[0]), float(tip[1])],
+                                            "activity_reason": str(item.get("activity_reason") or "ACTIVE")})
+            elif isinstance(item, (list, tuple)) and len(item) >= 2:
+                v13_active_secs.append({"component_index": None, "tip_xy_mm": [float(item[0]), float(item[1])],
+                                        "activity_reason": "ACTIVE"})
+        if isinstance(tip_direction_xy, (list, tuple)) and len(tip_direction_xy) >= 2:
+            vx, vy = float(tip_direction_xy[0]), float(tip_direction_xy[1])
+            n = math.hypot(vx, vy)
+            if n > 1.0e-12:
+                v13_tip_dir = [vx / n, vy / n]
+        if v13_tip_dir is None and len(mature_pts) >= 2:
+            order = np.argsort(mature_pts[:, 0])
+            k_behind = max(1, len(order) // 5)
+            cbehind = mature_pts[order[:k_behind]].mean(axis=0)
+            vx, vy = float(tip_x) - float(cbehind[0]), float(tip_y) - float(cbehind[1])
+            n = math.hypot(vx, vy)
+            if n > 1.0e-12:
+                v13_tip_dir = [vx / n, vy / n]
+        if v13_tip_dir is None and geom.get("slit_a0") is not None and float(geom.get("slit_a0") or -1.0) >= 0.0:
+            vx, vy = float(tip_x) - float(geom["slit_a0"]), float(tip_y) - float(geom.get("slit_y") or 0.0)
+            n = math.hypot(vx, vy)
+            if n > 1.0e-12:
+                v13_tip_dir = [vx / n, vy / n]
+        if v13_tip_dir is None:
+            v13_tip_dir = [1.0, 0.0] if (float(geom.get("plate_bounds", [0, 1, 0, 1])[1])
+                                         - float(geom.get("plate_bounds", [0, 1, 0, 1])[0])) >= (
+                float(geom.get("plate_bounds", [0, 1, 0, 1])[3]) - float(geom.get("plate_bounds", [0, 1, 0, 1])[2])) else [0.0, 1.0]
+        primary_comp_id = next((cid for cid, comp in enumerate(comps) if int(tip_n) in comp), None)
+        if primary_comp_id is None and comps:
+            primary_comp_id = max(range(len(comps)),
+                                  key=lambda cid: max(float(m.nodes[int(n)][0]) for n in comps[cid] if int(n) in m.nodes))
+        active_ids = {int(x["component_index"]) for x in v13_active_secs if x.get("component_index") is not None}
+        keep_ids = set(active_ids)
+        if primary_comp_id is not None:
+            keep_ids.add(int(primary_comp_id))
+        v13_comps = [comp for cid, comp in enumerate(comps) if cid in keep_ids] if keep_ids else comps
     pockets = []
     for v in geom.get("voids") or []:
         pockets.append({"x": float(v["x"]), "y": float(v["y"]), "r": float(v["r"]), "active": True})
@@ -1177,8 +1285,38 @@ def build_reduced_refinement_model(donor_st: aic.CommittedState, cfg: Dict[str, 
         "zone_core": "directional_core",
         "predictive_context": predictive_context or {"enabled": False},
         "boundary_bands": _build_boundary_bands(
-            rr=rr, geom=geom, l0=l0, comps=comps, m=m, tip_x=float(tip_x), tip_y=float(tip_y)
+            rr=rr, geom=geom, l0=l0, comps=(v13_comps if v13en else comps), m=m, tip_x=float(tip_x), tip_y=float(tip_y)
         ),
+        "v1_3_enabled": bool(v13en),
+        "v1_3": ({
+            "enabled": True,
+            "l0_mm": float(l0),
+            "tip_xy_mm": [float(tip_x), float(tip_y)],
+            "tip_direction_xy": list(v13_tip_dir or [1.0, 0.0]),
+            "ahead_l0_mult": float(dir_cfg.get("ahead_l0_mult", 6.0)),
+            "lateral_l0_mult": float(dir_cfg.get("lateral_l0_mult", 2.0)),
+            "behind_l0_mult": float(dir_cfg.get("behind_l0_mult", 1.0)),
+            "core_h_over_l0": float(dir_cfg.get("core_h_over_l0", 0.5)),
+            "wake_margin_l0_mult": min(float(wake.get("fine_margin_l0_mult", 1.5)),
+                                       float(loc.get("wake_margin_max_l0_mult", 1.5))),
+            "annulus_width_l0_mult": float(ann.get("width_l0_mult", 0.5)),
+            "annulus_h_over_l0": float(ann.get("core_h_over_l0", 0.5)),
+            "ring1_h_over_l0": min(float(graded.get("ring1_h_over_l0", 1.0)), 1.0),
+            "ring2_h_over_l0": min(float(graded.get("ring2_h_over_l0", 2.0)), 2.0),
+            "ring1_width_l0_mult": min(float(graded.get("ring1_width_l0_mult", 1.0)),
+                                       float(loc.get("ring1_max_width_l0_mult", 2.0))),
+            "ring2_width_l0_mult": min(float(graded.get("ring2_width_l0_mult", 2.0)),
+                                       float(loc.get("ring2_max_width_l0_mult", 2.0))),
+            "mature_pts": mature_pts,
+            "mature_tree": cKDTree(mature_pts),
+            "active_secondary_hotspots": v13_active_secs,
+            "primary_component_index": primary_comp_id,
+            "boundary_core_half_width_max_l0_mult": float(loc.get("boundary_core_half_width_max_l0_mult", 2.0)),
+            "boundary_ring1_width_max_l0_mult": float(loc.get("boundary_ring1_width_max_l0_mult", 2.0)),
+            "boundary_ring2_width_max_l0_mult": float(loc.get("boundary_ring2_width_max_l0_mult", 2.0)),
+            "coarsen_obsolete_regions": bool(loc.get("rebuild_from_raw_coarse_base", True)),
+            "policy": "v1_3_rebuild_from_raw_coarse_base_active_only_required_zones_plus_max2l0_rings",
+        } if v13en else {"enabled": False}),
         "dir_cfg": {
             "ahead_l0_mult": float(dir_cfg.get("ahead_l0_mult", 4.0)),
             "lateral_l0_mult": float(dir_cfg.get("lateral_l0_mult", 2.0)),
@@ -1365,8 +1503,326 @@ def _reduced_refinement_query_v2(model: Dict[str, Any], x: float, y: float) -> D
     return {"target_h_mm": target, "zone": zone, "core": bool(is_core), "wake": bool(is_wake), "annulus": bool(is_annulus)}
 
 
+def _v1_3_box_distance(x: float, y: float, ox: float, oy: float,
+                       ux: float, uy: float, ahead: float, behind: float, lateral: float) -> float:
+    dx, dy = float(x) - float(ox), float(y) - float(oy)
+    s = dx * ux + dy * uy
+    t = abs(-dx * uy + dy * ux)
+    ex = max(0.0, s - ahead, -behind - s)
+    ey = max(0.0, t - lateral)
+    return math.hypot(ex, ey)
+
+
+def _reduced_refinement_query_v1_3(model: Dict[str, Any], x: float, y: float) -> Dict[str, Any]:
+    """V1.3 active-only locality query: tip core + narrow mature wake + hole annuli +
+    active secondary hotspot cores + max-2l0 graded rings + narrow final band."""
+    if not isinstance(model, dict) or not model.get("enabled") or model.get("empty"):
+        return {"target_h_mm": None, "zone": None, "core": False, "wake": False,
+                "annulus": False, "secondary": False, "required": False,
+                "distance_to_required_mm": None}
+    v = model.get("v1_3") or {}
+    if not v.get("enabled"):
+        return {"target_h_mm": None, "zone": None, "core": False, "wake": False,
+                "annulus": False, "secondary": False, "required": False,
+                "distance_to_required_mm": None}
+    l0 = float(model.get("l0_mm", v.get("l0_mm")))
+    h_core = float(v.get("core_h_over_l0", 0.5)) * l0
+    h_r1 = float(v.get("ring1_h_over_l0", 1.0)) * l0
+    h_r2 = float(v.get("ring2_h_over_l0", 2.0)) * l0
+    ahead = float(v.get("ahead_l0_mult", 6.0)) * l0
+    lateral = float(v.get("lateral_l0_mult", 2.0)) * l0
+    behind = float(v.get("behind_l0_mult", 1.0)) * l0
+    ux, uy = [float(z) for z in (v.get("tip_direction_xy") or [1.0, 0.0])][:2]
+    tip = v.get("tip_xy_mm") or model.get("tip_x_mm")
+    if isinstance(tip, dict):
+        tip = [tip.get("x"), tip.get("y")]
+    tx, ty = float(tip[0]), float(tip[1])
+    dist_tip = _v1_3_box_distance(x, y, tx, ty, ux, uy, ahead, behind, lateral)
+    mature_tree = v.get("mature_tree")
+    mature_pts = v.get("mature_pts")
+    wake_margin_mm = float(v.get("wake_margin_l0_mult", 1.5)) * l0
+    if mature_tree is not None and mature_pts is not None and len(mature_pts) > 0:
+        dist_wake = max(0.0, float(mature_tree.query([float(x), float(y)], k=1)[0]) - wake_margin_mm)
+    else:
+        dist_wake = float("inf")
+    aw = float(v.get("annulus_width_l0_mult", 0.5)) * l0
+    dist_ann = float("inf")
+    for p in model.get("pockets") or []:
+        rp = math.hypot(float(x) - float(p["x"]), float(y) - float(p["y"])) - float(p["r"])
+        if rp < -1e-9:
+            continue
+        dist_ann = min(dist_ann, max(0.0, rp - aw))
+    dist_sec = float("inf")
+    active_secs = list(v.get("active_secondary_hotspots") or [])
+    for hs in active_secs:
+        hx, hy = hs.get("tip_xy_mm") or [None, None]
+        if hx is None or hy is None:
+            continue
+        dist_sec = min(dist_sec, _v1_3_box_distance(x, y, float(hx), float(hy), ux, uy, ahead, behind, lateral))
+    # Narrow final-stage boundary bands (only bands already triggered near boundary).
+    band_core_max = float(v.get("boundary_core_half_width_max_l0_mult", 2.0)) * l0
+    band_r1_max = float(v.get("boundary_ring1_width_max_l0_mult", 2.0)) * l0
+    band_r2_max = float(v.get("boundary_ring2_width_max_l0_mult", 2.0)) * l0
+    dist_band = float("inf")
+    band_ring1_dist = float("inf"); band_ring2_dist = float("inf")
+    for band in model.get("boundary_bands") or []:
+        ox, oy = [float(z) for z in band["origin_xy_mm"]][:2]
+        bux, buy = [float(z) for z in band["direction_xy"]][:2]
+        L = float(band["length_to_boundary_mm"]); beh = float(band.get("behind_mm", 1.0) * l0)
+        core_half = min(float(band["core_half_width_mm"]), band_core_max)
+        r1w = min(float(band["ring1_width_mm"]), band_r1_max)
+        r2w = min(float(band["ring2_width_mm"]), band_r2_max)
+        db = _v1_3_box_distance(x, y, ox, oy, bux, buy, L, beh, core_half)
+        dist_band = min(dist_band, db)
+        if db > 0.0:
+            if db <= r1w + 1e-12:
+                band_ring1_dist = min(band_ring1_dist, db)
+            elif db <= r1w + r2w + 1e-12:
+                band_ring2_dist = min(band_ring2_dist, db)
+    nonband_dist = min(dist_tip, dist_wake, dist_ann, dist_sec)
+    min_dist = min(nonband_dist, dist_band)
+    core_tol = 1e-10
+    if min_dist <= core_tol:
+        if dist_tip <= core_tol:
+            z, core_f, wake_f, ann_f, sec_f = "tip_core", True, False, False, False
+        elif dist_wake <= core_tol:
+            z, core_f, wake_f, ann_f, sec_f = "narrow_wake", False, True, False, False
+        elif dist_ann <= core_tol:
+            z, core_f, wake_f, ann_f, sec_f = "hole_annulus", False, False, True, False
+        elif dist_sec <= core_tol:
+            z, core_f, wake_f, ann_f, sec_f = "secondary_hotspot_core", False, False, False, True
+        else:
+            z, core_f, wake_f, ann_f, sec_f = "final_band_core", True, False, False, False
+        return {"target_h_mm": float(h_core), "zone": z, "core": bool(core_f or wake_f),
+                "tip_core": bool(z == "tip_core"), "wake": bool(wake_f),
+                "annulus": bool(ann_f), "secondary": bool(sec_f), "required": True,
+                "distance_to_required_mm": 0.0, "final_band": bool(z == "final_band_core")}
+    r1w = float(v.get("ring1_width_l0_mult", 1.0)) * l0
+    r2w = float(v.get("ring2_width_l0_mult", 2.0)) * l0
+    ring_h = None; ring_zone = None
+    if nonband_dist <= r1w + 1e-12:
+        ring_h = h_r1; ring_zone = "ring1"
+    elif nonband_dist <= r1w + r2w + 1e-12:
+        ring_h = h_r2; ring_zone = "ring2"
+    if band_ring1_dist < float("inf"):
+        if ring_h is None or h_r1 < ring_h - 1e-15:
+            ring_h = h_r1; ring_zone = "final_band_ring1"
+    elif band_ring2_dist < float("inf"):
+        if ring_h is None or h_r2 < ring_h - 1e-15:
+            ring_h = h_r2; ring_zone = "final_band_ring2"
+    return {"target_h_mm": (float(ring_h) if ring_h is not None else None),
+            "zone": ring_zone, "core": False, "tip_core": False, "wake": False,
+            "annulus": False, "secondary": False, "required": False,
+            "distance_to_required_mm": float(min_dist),
+            "final_band": bool(ring_zone and ring_zone.startswith("final_band"))}
+
+
+def v1_3_locality_audit(mesh: aic.MeshModel, model: Dict[str, Any], cfg: Dict[str, Any], *,
+                        previous_total_elems: Optional[int] = None,
+                        growth_evidence: Optional[Dict[str, Any]] = None,
+                        allowed_unexplained_fine: int = 0,
+                        base_mesh: Optional[aic.MeshModel] = None) -> Dict[str, Any]:
+    """Per-cycle V1.3 locality audit: zone counts, refined area fraction, fine-element
+    containment/distance from required zones, and growth explanation."""
+    l0 = float(cfg.get("l0_mm") or 0.0)
+    geom = cfg.get("geometry") or {}
+    pb = [float(x) for x in (geom.get("plate_bounds") or [0.0, 1.0, 0.0, 1.0])]
+    plate_area = max(1e-15, (pb[1] - pb[0]) * (pb[3] - pb[2]))
+    requested_zones = ["tip_core", "narrow_wake", "hole_annulus", "secondary_hotspot_core",
+                       "ring1", "ring2", "coarse"]
+    zone_counts = {z: 0 for z in requested_zones}
+    raw_zone_counts: Dict[str, int] = {}
+    total_area = 0.0
+    refined_area = 0.0
+    fine_area = 0.0
+    fine_total = 0
+    fine_inside = 0
+    fine_dists: List[float] = []
+    unexplained: List[Dict[str, Any]] = []
+    fine_elem_info: Dict[int, Dict[str, Any]] = {}
+    elem_zone_cat: Dict[int, Tuple[str, str, bool]] = {}
+    elem_centroid_h: Dict[int, Tuple[float, float, float]] = {}
+    node_to_fine: Dict[int, List[int]] = {}
+    h_fine = 0.5 * l0
+    for eid in list(mesh.quads) + list(mesh.tris):
+        cx, cy = _elem_centroid(mesh, eid)
+        h = element_char_size_mm(mesh, eid)
+        area = _elem_area(mesh, eid)
+        elem_centroid_h[int(eid)] = (float(cx), float(cy), float(h))
+        q = reduced_refinement_query(model, cx, cy)
+        rz = str(q.get("zone") or "coarse")
+        raw_zone_counts[rz] = raw_zone_counts.get(rz, 0) + 1
+        if rz in ("tip_core", "final_band_core"):
+            cat = "tip_core"
+        elif rz in ("narrow_wake", "wake_core"):
+            cat = "narrow_wake"
+        elif rz == "hole_annulus":
+            cat = "hole_annulus"
+        elif rz == "secondary_hotspot_core":
+            cat = "secondary_hotspot_core"
+        elif rz in ("ring1", "final_band_ring1"):
+            cat = "ring1"
+        elif rz in ("ring2", "final_band_ring2"):
+            cat = "ring2"
+        else:
+            cat = "coarse"
+        zone_counts[cat] = zone_counts.get(cat, 0) + 1
+        total_area += area
+        if q.get("target_h_mm") is not None:
+            refined_area += area
+        req = bool(q.get("required"))
+        elem_zone_cat[int(eid)] = (rz, cat, req)
+        is_fine = h <= h_fine + 1e-9
+        if is_fine:
+            fine_total += 1; fine_area += area
+            dist = q.get("distance_to_required_mm")
+            dist = float(dist) if dist is not None and math.isfinite(float(dist)) else 0.0
+            fine_dists.append(0.0 if req else dist)
+            fine_elem_info[int(eid)] = {"required": req, "zone": rz, "cat": cat, "cx": cx, "cy": cy,
+                                        "h_mm": h, "distance_to_required_mm": (0.0 if req else dist)}
+            if req:
+                fine_inside += 1
+            else:
+                unexplained.append({"eid": int(eid), "cx": round(cx, 6), "cy": round(cy, 6),
+                                    "h_mm": round(h, 7), "zone": rz,
+                                    "distance_to_required_mm": round(dist, 7)})
+            conn = mesh.quads.get(int(eid)) or mesh.tris.get(int(eid)) or ()
+            for n in conn:
+                node_to_fine.setdefault(int(n), []).append(int(eid))
+    # Classify outside-required fine elements: transition-ring overshoot and conforming
+    # closure attached (through the refined closure graph: red-promoted quads + green T3)
+    # to required/transition elements are explained; orphaned refined elements fail.
+    base_h0_elem: Dict[int, float] = {}
+    base_h0_nearest: Dict[int, float] = {}
+    if base_mesh is not None:
+        bkeys = list(base_mesh.quads) + list(base_mesh.tris)
+        bcen = []; bh = []
+        for eid in bkeys:
+            bx, by = _elem_centroid(base_mesh, eid)
+            bcen.append([float(bx), float(by)]); bh.append(float(element_char_size_mm(base_mesh, eid)))
+        btree = cKDTree(np.asarray(bcen, float)) if bcen else None
+        bh_arr = np.asarray(bh, float)
+        refined_ids = set()
+        for eid, (cx, cy, h) in elem_centroid_h.items():
+            if btree is None:
+                refined_ids.add(int(eid)); continue
+            kq = min(4, len(bh_arr))
+            dists0, idx0 = btree.query([cx, cy], k=kq)
+            idx0 = np.atleast_1d(idx0); dists0 = np.atleast_1d(dists0)
+            base_h0_nearest[int(eid)] = float(bh_arr[int(idx0[0])])
+            h0 = float(max(bh_arr[int(j)] for j in idx0))
+            base_h0_elem[int(eid)] = h0
+            if h <= 0.70 * h0 + 1e-12:
+                refined_ids.add(int(eid))
+        for eid, (_rz, cat, req) in elem_zone_cat.items():
+            if req or cat in ("ring1", "ring2"):
+                refined_ids.add(int(eid))
+        for eid in refined_ids:
+            conn = mesh.quads.get(int(eid)) or mesh.tris.get(int(eid)) or ()
+            for n in conn:
+                node_to_fine.setdefault(int(n), []).append(int(eid))
+    else:
+        for teid, tconn in mesh.tris.items():
+            for n in tconn:
+                node_to_fine.setdefault(int(n), []).append(int(teid))
+    transition_ring_fine = 0
+    seeds = set()
+    for eid, (rz, cat, req) in elem_zone_cat.items():
+        if req or cat in ("ring1", "ring2"):
+            seeds.add(eid)
+    for eid, info in fine_elem_info.items():
+        if not info["required"] and info["cat"] in ("ring1", "ring2"):
+            transition_ring_fine += 1
+    visited = set(seeds); stack = list(seeds)
+    while stack:
+        e0 = stack.pop()
+        conn = mesh.quads.get(e0) or mesh.tris.get(e0) or ()
+        for n in conn:
+            for e1 in node_to_fine.get(int(n), []):
+                if e1 not in visited:
+                    visited.add(e1); stack.append(e1)
+    unexplained_final = []
+    closure_explained = 0
+    base_inherent_fine = 0
+    for item in unexplained:
+        eid = int(item["eid"])
+        info = fine_elem_info.get(eid) or {}
+        if info.get("required"):
+            continue
+        if info.get("cat") in ("ring1", "ring2"):
+            continue
+        if eid in visited:
+            closure_explained += 1
+            continue
+        h0e = base_h0_nearest.get(eid, base_h0_elem.get(eid))
+        if h0e is not None and float(info.get("h_mm") or 0.0) >= 0.90 * float(h0e):
+            base_inherent_fine += 1
+            continue
+        unexplained_final.append(item)
+    total_elems = len(mesh.quads) + len(mesh.tris)
+    prev = int(previous_total_elems) if previous_total_elems is not None else None
+    delta = (total_elems - prev) if prev is not None else None
+    ev = dict(growth_evidence or {})
+    crack_adv = bool(ev.get("crack_or_hotspot_advance_evidence") or ev.get("new_secondary_or_hotspot")
+                     or ev.get("initial_cycle_or_no_previous"))
+    enlarge_repeat = int(ev.get("headroom_enlargement_repeat") or 0)
+    growth_explained = bool(delta is None or delta <= 0 or crack_adv or enlarge_repeat > 0)
+    if delta is None:
+        growth_reason = "NO_PREVIOUS_CYCLE_REFERENCE"
+    elif delta <= 0:
+        growth_reason = "NO_GROWTH_OR_COARSENED"
+    elif crack_adv:
+        growth_reason = "CRACK_OR_HOTSPOT_ADVANCE"
+    elif enlarge_repeat > 0:
+        growth_reason = "HEADROOM_ENLARGEMENT"
+    else:
+        growth_reason = "UNEXPLAINED_GROWTH_WITHOUT_ADVANCE_OR_ENLARGEMENT"
+    dmax = max(fine_dists) if fine_dists else 0.0
+    p95 = float(np.percentile(fine_dists, 95)) if fine_dists else 0.0
+    unexplained_growth = bool(delta is not None and delta > 0 and not (crack_adv or enlarge_repeat > 0))
+    # Prune detailed unexplained list to bounded output while retaining full count/first examples.
+    locality_ok = bool(len(unexplained_final) <= int(allowed_unexplained_fine) and not unexplained_growth)
+    reasons = []
+    if len(unexplained_final) > int(allowed_unexplained_fine):
+        reasons.append(f"UNEXPLAINED_FINE_ELEMENTS_{len(unexplained_final)}_OUTSIDE_REQUIRED_AND_CONFORMING_TRANSITION_CLOSURE")
+    if unexplained_growth:
+        reasons.append("UNEXPLAINED_ELEMENT_GROWTH_WITHOUT_CRACK_HOTSPOT_ADVANCE_OR_ENLARGEMENT")
+    return {
+        "schema": "V1_3_MESH_LOCALITY_AUDIT_V1",
+        "cycle": int(model.get("cycle") or 0),
+        "enabled": bool(model.get("v1_3_enabled")),
+        "total_elements": int(total_elems),
+        "elements_by_zone": zone_counts,
+        "raw_query_zone_counts": raw_zone_counts,
+        "refined_area_fraction": round(refined_area / plate_area, 6),
+        "fine_area_fraction": round(fine_area / plate_area, 6),
+        "fine_h_le_l0_half_elements": int(fine_total),
+        "fine_inside_required_elements": int(fine_inside),
+        "fine_inside_required_pct": round(100.0 * fine_inside / max(1, fine_total), 3),
+        "fine_distance_to_required_mm": {"max": round(float(dmax), 7), "p95": round(float(p95), 7),
+                                         "max_l0": round(float(dmax) / l0, 5) if l0 > 0 else None,
+                                         "p95_l0": round(float(p95) / l0, 5) if l0 > 0 else None},
+        "outside_required_fine_elements_count": int(len(unexplained)),
+        "transition_ring_fine_elements_count": int(transition_ring_fine),
+        "conforming_closure_explained_fine_elements_count": int(closure_explained),
+        "base_mesh_inherent_fine_elements_count": int(base_inherent_fine),
+        "unexplained_fine_elements_count": int(len(unexplained_final)),
+        "unexplained_fine_examples": unexplained_final[:24],
+        "previous_total_elems": prev,
+        "element_growth": delta,
+        "element_growth_reason": growth_reason,
+        "growth_evidence": ev,
+        "growth_explained": bool(growth_explained),
+        "allowed_unexplained_fine": int(allowed_unexplained_fine),
+        "locality_ok": bool(locality_ok),
+        "failure_reasons": reasons,
+    }
+
+
 def reduced_refinement_query(model: Dict[str, Any], x: float, y: float) -> Dict[str, Any]:
     """Pure point query for the generic reduced-refinement target h and zone."""
+    if isinstance(model, dict) and model.get("v1_3_enabled"):
+        return _reduced_refinement_query_v1_3(model, x, y)
     if isinstance(model, dict) and model.get("v2_enabled"):
         return _reduced_refinement_query_v2(model, x, y)
     if not isinstance(model, dict) or not model.get("enabled") or model.get("empty"):
@@ -1880,33 +2336,64 @@ def v1_1_enlarge_headroom_spec(cfg: Dict[str, Any], local_patch: Optional[Dict[s
     extra_l0 = 2.0 * float(max(1, int(repeat_index)))
     cfg_en = copy.deepcopy(cfg)
     rr = (((cfg_en.get("cycle") or {}).get("refinement") or {}).get("reduced_refinement") or {})
+    v13en = v1_3_locality_enabled(cfg_en)
+    loc_cfg = v1_3_locality_cfg(cfg_en)
     directional = rr.get("directional") if isinstance(rr.get("directional"), dict) else {}
     base_ahead = float(directional.get("ahead_l0_mult", 4.0))
     base_lat = float(directional.get("lateral_l0_mult", 2.0))
     directional["ahead_l0_mult"] = base_ahead + extra_l0
-    directional["lateral_l0_mult"] = base_lat + extra_l0
     directional["behind_l0_mult"] = float(directional.get("behind_l0_mult", 1.0))
+    if not v13en:
+        directional["lateral_l0_mult"] = base_lat + extra_l0
+    else:
+        directional["lateral_l0_mult"] = base_lat
     rr["directional"] = directional
     cg = cfg_en.get("coverage_guard") or (cfg_en.get("cycle") or {}).get("coverage_guard") or {}
     lp_cfg = cg.get("local_patch") if isinstance(cg.get("local_patch"), dict) else {}
     base_radius_l0 = float(lp_cfg.get("radius_l0_mult", 1.0))
-    lp_cfg["radius_l0_mult"] = base_radius_l0 + extra_l0
+    if not v13en:
+        lp_cfg["radius_l0_mult"] = base_radius_l0 + extra_l0
     if cg:
         cg["local_patch"] = lp_cfg
     coords: List[List[float]] = []
+    sector_dirs: List[Dict[str, Any]] = []
     for hs in hotspots or []:
         if not isinstance(hs, dict):
             continue
         tip = hs.get("tip_xy_mm")
         if isinstance(tip, (list, tuple)) and len(tip) >= 2:
             tx, ty = float(tip[0]), float(tip[1])
-            coords.extend([[tx, ty], [tx + extra_l0 * l0, ty], [tx - extra_l0 * l0, ty],
-                           [tx, ty + extra_l0 * l0], [tx, ty - extra_l0 * l0],
-                           [tx + extra_l0 * l0, ty + extra_l0 * l0],
-                           [tx + extra_l0 * l0, ty - extra_l0 * l0]])
+            if v13en:
+                vec = None
+                if donor_tip_xy is not None and len(donor_tip_xy) >= 2:
+                    vx, vy = tx - float(donor_tip_xy[0]), ty - float(donor_tip_xy[1])
+                    if math.hypot(vx, vy) > 1e-9:
+                        vec = [vx, vy]
+                if vec is None:
+                    # Directional headroom sector toward the hotspot's least-clear boundary direction.
+                    dx = hs.get("d50_closest_xy_mm") or hs.get("d30_closest_xy_mm")
+                    if isinstance(dx, (list, tuple)) and len(dx) >= 2:
+                        vx, vy = float(dx[0]) - tx, float(dx[1]) - ty
+                        if math.hypot(vx, vy) > 1e-9:
+                            vec = [vx, vy]
+                if vec is None:
+                    vec = [1.0, 0.0]
+                nv = math.hypot(vec[0], vec[1])
+                ux, uy = vec[0] / nv, vec[1] / nv
+                step = extra_l0 * l0
+                coords.extend([[tx, ty], [tx + ux * step, ty + uy * step]])
+                sector_dirs.append({"origin_xy_mm": [tx, ty], "direction_xy": [ux, uy],
+                                    "length_l0": float(extra_l0),
+                                    "half_width_l0": float(base_lat)})
+            else:
+                coords.extend([[tx, ty], [tx + extra_l0 * l0, ty], [tx - extra_l0 * l0, ty],
+                               [tx, ty + extra_l0 * l0], [tx, ty - extra_l0 * l0],
+                               [tx + extra_l0 * l0, ty + extra_l0 * l0],
+                               [tx + extra_l0 * l0, ty - extra_l0 * l0]])
     if not coords and donor_tip_xy is not None and len(donor_tip_xy) >= 2:
         tx, ty = float(donor_tip_xy[0]), float(donor_tip_xy[1])
-        coords.extend([[tx, ty], [tx + extra_l0 * l0, ty], [tx, ty + extra_l0 * l0]])
+        coords.extend([[tx, ty], [tx + extra_l0 * l0, ty], [tx, ty + extra_l0 * l0]] if not v13en
+                      else [[tx, ty], [tx + extra_l0 * l0, ty]])
     old_level = int((local_patch or {}).get("patch_level") or 0) if isinstance(local_patch, dict) else 0
     new_spec = None
     if coords:
@@ -1915,12 +2402,16 @@ def v1_1_enlarge_headroom_spec(cfg: Dict[str, Any], local_patch: Optional[Dict[s
             patch_level=old_level + int(repeat_index), shift_l0_mult=extra_l0)
     lp_en = core.merge_coverage_local_patch_specs(local_patch, new_spec,
                                                   patch_level=old_level + int(repeat_index))
-    if lp_en is not None:
+    if lp_en is not None and not v13en:
         lp_radius_l0 = float(lp_en.get("radius_l0_mult") or base_radius_l0)
         lp_en = dict(lp_en)
         lp_en["radius_l0_mult"] = lp_radius_l0 + extra_l0
         lp_en["radius_mm"] = float(lp_en["radius_l0_mult"]) * l0
         lp_en["patch_level"] = old_level + int(repeat_index)
+    if v13en and lp_en is not None:
+        lp_en = dict(lp_en)
+        lp_en["radius_l0_mult"] = float(loc_cfg.get("headroom_sector_patch_radius_l0_mult", 1.0))
+        lp_en["radius_mm"] = float(lp_en["radius_l0_mult"]) * l0
     rec = {
         "repeat_index": int(repeat_index),
         "extra_l0": float(extra_l0),
@@ -1930,6 +2421,11 @@ def v1_1_enlarge_headroom_spec(cfg: Dict[str, Any], local_patch: Optional[Dict[s
         "patch_centers": int((lp_en or {}).get("centers_count") or 0),
         "patch_level": int((lp_en or {}).get("patch_level") or 0),
         "candidate_coords": len(coords),
+        "v1_3_sector_based": bool(v13en),
+        "whole_perimeter_enlargement": False if v13en else True,
+        "lateral_unchanged_v1_3": bool(v13en and directional["lateral_l0_mult"] == base_lat),
+        "sector_directions": sector_dirs,
+        "direction": ("SECTOR_DIRECTIONAL_TO_BOUNDARY_OR_HOTSPOT" if v13en else "ALL_DIRECTIONS_LEGACY"),
     }
     return cfg_en, lp_en, rec
 
@@ -2025,6 +2521,8 @@ def v1_1_audit_start_headroom(cfg: Dict[str, Any], ref_out: Dict[str, Any],
         hs_out.append({
             "component_id": int(hs.get("component_id", k)),
             "tip_xy_mm": list(tip) if isinstance(tip, (list, tuple)) else None,
+            "d50_closest_xy_mm": hs.get("d50_closest_xy_mm"),
+            "d30_closest_xy_mm": hs.get("d30_closest_xy_mm"),
             "d50_min_dist_mm": d50, "d50_l0": (d50 / l0 if d50 is not None else None),
             "d30_min_dist_mm": d30, "d30_l0": (d30 / l0 if d30 is not None else None),
             "d30_reaches": bool(d30_reach),
@@ -2670,7 +3168,10 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                              predictive_context: Optional[Dict[str, Any]] = None,
                              rebuild_base_st: Optional[aic.CommittedState] = None,
                              v2_width_scale: float = 1.0,
-                             wedge_narrowing_level: Optional[Dict[str, Any]] = None
+                             wedge_narrowing_level: Optional[Dict[str, Any]] = None,
+                             rebuild_base_mesh: Optional[aic.MeshModel] = None,
+                             active_secondary_hotspots: Optional[Sequence[Dict[str, Any]]] = None,
+                             tip_direction_xy: Optional[Sequence[float]] = None
                              ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """Conforming red-green receiver with path-ahead guard, ZZ proxy, and capped h<=l0/2 iterations."""
     cfg, coverage_enlarge_info = coverage_guard_enlarged_cfg(cfg, coverage_enlarge_level)
@@ -2693,12 +3194,34 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     slit_t = float(geom.get("slit_thickness_mm", 0.0))
     pb = tuple(float(x) for x in geom.get("plate_bounds", [0.0, 1.0, 0.0, 1.0]))
     tol = float(geom.get("hole_radius_check_tol_mm", 1.5e-5))
-    cinfo = donor_damage_corridor(donor_st, cfg, cycle)
-    hotspot_info = detect_damage_hotspots(donor_st, cfg, cycle)
+    v13en = v1_3_locality_enabled(cfg)
+    if v13en:
+        rp_pockets = [{"x": float(v["x"]), "y": float(v["y"]), "r": float(v["r"]), "active": True}
+                      for v in (geom.get("voids") or [])]
+        if not rp_pockets and geom.get("hole_center") is not None:
+            rp_pockets.append({"x": float(geom["hole_center"][0]), "y": float(geom["hole_center"][1]),
+                               "r": float(geom["hole_radius"]), "active": True})
+        _tx0, _ty0, _md0 = _state_tip(donor_st)
+        tip0 = [float(_tx0 if _tx0 is not None else 0.5 * (pb[0] + pb[1])),
+                float(_ty0 if _ty0 is not None else 0.5 * (pb[2] + pb[3]))]
+        cinfo = {"corridor_bounds_mm": {"x_lo": pb[0], "x_hi": pb[1], "y_lo": pb[2], "y_hi": pb[3]},
+                 "_pockets": rp_pockets, "hole_clearance_mm": float(geom.get("hole_clearance_mm", 0.03)),
+                 "path_ahead_guard": {"enabled": False}, "tip_xy_mm": tip0,
+                 "front_x_mm": float(tip0[0])}
+        hotspot_info = {}
+    else:
+        cinfo = donor_damage_corridor(donor_st, cfg, cycle)
+        hotspot_info = detect_damage_hotspots(donor_st, cfg, cycle)
     v2en = bool(core._predictive_v2_enabled(cfg))
     v2c = core._predictive_v2_cfg(cfg) if v2en else {}
     rebuild_v2 = bool(v2en and rebuild_base_st is not None and bool(v2c.get("rebuild_from_base_mesh", True)))
-    start_mesh = rebuild_base_st.mesh if rebuild_v2 else donor_st.mesh
+    rebuild_v13 = bool(v13en and bool(v1_3_locality_cfg(cfg).get("rebuild_from_raw_coarse_base", True)))
+    if rebuild_v13 and rebuild_base_mesh is not None:
+        start_mesh = rebuild_base_mesh
+    elif rebuild_v2:
+        start_mesh = rebuild_base_st.mesh
+    else:
+        start_mesh = donor_st.mesh
     if v2en and isinstance(predictive_context, dict):
         if wedge_narrowing_level is not None:
             predictive_context = apply_v42_wedge_narrowing(predictive_context, wedge_narrowing_level)
@@ -2713,7 +3236,9 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                     cap["wedge_ring1_width_scale"] = float(v2_width_scale)
                     cap["wedge_ring2_width_scale"] = float(v2_width_scale)
     red_model = build_reduced_refinement_model(donor_st, cfg, cycle, predictive_context=predictive_context,
-                                                v2_width_scale=v2_width_scale)
+                                                v2_width_scale=v2_width_scale,
+                                                active_secondary_hotspots=active_secondary_hotspots,
+                                                tip_direction_xy=tip_direction_xy)
     reduced_enabled = bool(red_model.get("enabled", False))
     hotspot_centers = list(hotspot_info.get("_node_centers") or [])
     hotspot_radius = float(hotspot_info.get("disc_radius_mm", 0.0) or 0.0)
@@ -2728,13 +3253,17 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     holes = [(p["x"], p["y"], p["r"]) for p in pockets]
     hole_clear = float(cinfo["hole_clearance_mm"])
 
-    marked, branch, sel_info = pilot.select_driver_marked_eids(
-        donor_st, allowed_max_level=int(rg.get("allowed_max_level", 1)),
-        zz_top_frac=float(rg.get("zz_top_frac", 0.02)),
-    )
-    zz_err = pilot.compute_offline_zz_mises_error_proxy(donor_st.mesh, donor_st.u_disp, donor_st.d_elem)
-    n_top_zz = int(rg.get("zz_top_count", 150))
-    top_zz = set(sorted(zz_err, key=lambda e: zz_err[e], reverse=True)[:n_top_zz])
+    if v13en:
+        marked, branch, sel_info, top_zz, zz_err = set(), {}, {}, set(), {}
+        n_top_zz = int(rg.get("zz_top_count", 150))
+    else:
+        marked, branch, sel_info = pilot.select_driver_marked_eids(
+            donor_st, allowed_max_level=int(rg.get("allowed_max_level", 1)),
+            zz_top_frac=float(rg.get("zz_top_frac", 0.02)),
+        )
+        zz_err = pilot.compute_offline_zz_mises_error_proxy(donor_st.mesh, donor_st.u_disp, donor_st.d_elem)
+        n_top_zz = int(rg.get("zz_top_count", 150))
+        top_zz = set(sorted(zz_err, key=lambda e: zz_err[e], reverse=True)[:n_top_zz])
     max_d_el = float(rg.get("max_elem_d_elem", 0.60))
     amin = float(rg.get("min_elem_area_mm2", 0.0))
     hg = cfg.get("donor_h_guard") or {}
@@ -2746,11 +3275,14 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                                  hg.get("tip_radius_l0_mult", 3.0))) * float(cfg["l0_mm"])
     cg_band_cfg = cfg.get("coverage_guard") or (cfg.get("cycle") or {}).get("coverage_guard") or {}
     band_damage_thr = cg_band_cfg.get("band_include_damage_threshold")
-    band_centers = h_guard_band_centers(
-        donor_st, cinfo["tip_xy_mm"],
-        damage_node_threshold=(float(band_damage_thr) if band_damage_thr is not None else 0.5),
-    )
-    if bool(cg_band_cfg.get("band_include_plate_boundary_nodes", False)):
+    if v13en:
+        band_centers = []
+    else:
+        band_centers = h_guard_band_centers(
+            donor_st, cinfo["tip_xy_mm"],
+            damage_node_threshold=(float(band_damage_thr) if band_damage_thr is not None else 0.5),
+        )
+    if not v13en and bool(cg_band_cfg.get("band_include_plate_boundary_nodes", False)):
         pb_band = tuple(float(x) for x in (geom.get("plate_bounds") or [0.0, 1.0, 0.0, 1.0]))
         btol = 1.0e-7
         for _bn, (_bx, _by) in donor_st.mesh.nodes.items():
@@ -2992,14 +3524,22 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             slit_y=sy, slit_a0=sa,
         )
         cur_slit_ids = _slit_node_ids(cur_mesh.nodes)
-        core_incident_cur = _core_incident_eids(cur_mesh)
+        core_incident_cur = set() if v13en else _core_incident_eids(cur_mesh)
         h_target_cur: set = set()
         if h_enabled:
             for eid in list(cur_mesh.quads) + list(cur_mesh.tris):
                 cx, cy = _elem_centroid(cur_mesh, eid)
                 in_local = _in_local_patch_elem(cur_mesh, eid)
                 if reduced_enabled:
-                    if in_local or eid in core_incident_cur:
+                    if v13en:
+                        if in_local:
+                            local_h_allowed = h_allowed
+                        else:
+                            qred = reduced_refinement_query(red_model, cx, cy)
+                            if qred.get("target_h_mm") is None:
+                                continue
+                            local_h_allowed = float(qred["target_h_mm"])
+                    elif in_local or eid in core_incident_cur:
                         local_h_allowed = h_allowed
                     else:
                         qred = reduced_refinement_query(red_model, cx, cy)
@@ -3075,8 +3615,10 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             n_pin=set(cur["pin_nids"]), elem_levels={}, parent_map={}, hanging_ties=[],
             slit_y=sy, slit_a0=sa,
         )
-        if reduced_enabled:
+        if reduced_enabled and not v13en:
             hg_it = reduced_refinement_h_guard_eval(it_mesh, red_model, cfg, pockets=pockets, hole_clearance=hole_clear)
+        elif v13en:
+            hg_it = {"h_max_mm": None, "note": "V1.3 per-iteration full guard deferred to final audit"}
         else:
             hg_it = donor_h_guard_eval(
                 it_mesh, cfg, cycle, bounds, tip_xy_mm=tuple(cinfo["tip_xy_mm"]),
@@ -3084,7 +3626,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
                 hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius, final_rect=final_rect)
         lp_pending_it = _local_patch_pending_elems(it_mesh) if lp_enabled else []
         lp_pending_max_h = max((element_char_size_mm(it_mesh, e) for e in lp_pending_it), default=None)
-        core_pending_it = _core_incident_pending_elems(it_mesh) if reduced_enabled else []
+        core_pending_it = (_core_incident_pending_elems(it_mesh) if reduced_enabled and not v13en else [])
         core_pending_max_h = max((element_char_size_mm(it_mesh, e) for e in core_pending_it), default=None)
         iterations.append({
             "iteration": int(it),
@@ -3149,7 +3691,7 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             pockets=pockets, hole_clearance=hole_clear, band_centers=band_centers,
             hotspot_centers=hot_xy, hotspot_radius_mm=hotspot_radius, final_rect=final_rect)
     post_repair_passes: List[Dict[str, Any]] = []
-    core_pending_after = _core_incident_pending_elems(ref_mesh) if reduced_enabled else []
+    core_pending_after = (_core_incident_pending_elems(ref_mesh) if reduced_enabled and not v13en else [])
     while (h_enabled and bool(rg.get("enforce_donor_h_le_l0_half", True))
            and (not h_guard_after["passed"] or bool(core_pending_after)) and len(iterations) < iteration_cap):
         post_mesh = aic.MeshModel(
@@ -3159,13 +3701,21 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
             slit_y=sy, slit_a0=sa,
         )
         post_slit_ids = _slit_node_ids(post_mesh.nodes)
-        post_core_incident = _core_incident_eids(post_mesh)
+        post_core_incident = set() if v13en else _core_incident_eids(post_mesh)
         post_seeds = set()
         for eid in list(post_mesh.quads) + list(post_mesh.tris):
             cx, cy = _elem_centroid(post_mesh, eid)
             in_local = _in_local_patch_elem(post_mesh, eid)
             if reduced_enabled:
-                if in_local or eid in post_core_incident:
+                if v13en:
+                    if in_local:
+                        local_h_allowed = h_allowed
+                    else:
+                        qred = reduced_refinement_query(red_model, cx, cy)
+                        if qred.get("target_h_mm") is None:
+                            continue
+                        local_h_allowed = float(qred["target_h_mm"])
+                elif in_local or eid in post_core_incident:
                     local_h_allowed = h_allowed
                 else:
                     qred = reduced_refinement_query(red_model, cx, cy)
@@ -3218,12 +3768,12 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
         post_repair_passes.append({
             "iteration": len(iterations) + 1,
             "post_repair_seeds": len(post_seeds),
-            "core_incident_pending_elems": len(_core_incident_pending_elems(ref_mesh)) if reduced_enabled else 0,
+            "core_incident_pending_elems": (len(_core_incident_pending_elems(ref_mesh)) if reduced_enabled and not v13en else 0),
             "elems_after": len(ref_out["quads"]) + len(ref_out["tris"]),
             "h_max_after_mm": h_guard_after.get("h_max_mm"),
             "h_guard_passed": bool(h_guard_after.get("passed")),
         })
-        core_pending_after = _core_incident_pending_elems(ref_mesh) if reduced_enabled else []
+        core_pending_after = (_core_incident_pending_elems(ref_mesh) if reduced_enabled and not v13en else [])
         iterations.append(post_repair_passes[-1])
     conf = cgr.verify_mesh_strictly_conforming(
         ref_out["nodes"], ref_out["quads"], ref_out["tris"],
@@ -3249,7 +3799,13 @@ def build_red_green_receiver(donor_st: aic.CommittedState, cfg: Dict[str, Any],
     }
     core_incident_audit = (audit_core_node_incident_h(
         ref_mesh, donor_st.d_node, h_allowed, damage_threshold=0.30, plate_bounds=pb)
-        if (reduced_enabled and not rebuild_v2) else None)
+        if (reduced_enabled and not rebuild_v2 and not v13en) else None)
+    if reduced_enabled and v13en:
+        core_incident_audit = {
+            "passed": True, "audit_mode": "V1_3_ACTIVE_LOCALITY_ONLY_NOT_GLOBAL_DONOR_INCIDENT",
+            "note": "V1.3 replaces global donor d>=0.30 incident forcing with active required zones + locality audit + graded safety guard; exact local patch remains enforced separately.",
+            "h_allowed_mm": float(h_allowed),
+        }
     if reduced_enabled and rebuild_v2:
         spatial_pending = _core_incident_pending_elems(ref_mesh)
         core_incident_audit = {
@@ -3811,6 +4367,16 @@ class AbaqusBackend:
                                     "--ring1-h-over-l0", str(float(gs_cfg.get("ring1_h_over_l0", 1.0))),
                                     "--mature-threshold", str(float(sa_cfg.get("mature_threshold", 0.50))),
                                 ])
+                                am_cfg = sa_cfg.get("adaptive_monitoring") or {}
+                                if bool(am_cfg.get("enabled", False)):
+                                    pcmd.extend([
+                                        "--adaptive-monitoring",
+                                        "--min-interval", str(float(am_cfg.get("min_interval_sec", 2.0))),
+                                        "--max-interval", str(float(am_cfg.get("max_interval_sec", 20.0))),
+                                        "--probe-movement-l0-mult", str(float(am_cfg.get("probe_movement_l0_mult", 0.5))),
+                                        "--headroom-large-l0-mult", str(float(am_cfg.get("headroom_large_l0_mult", 4.0))),
+                                        "--trigger-margin-l0-mult", str(float(am_cfg.get("trigger_margin_l0_mult", 1.5))),
+                                    ])
                             producer = subprocess.Popen(pcmd, cwd=str(adir), stdout=plog, stderr=subprocess.STDOUT)
                             producer_started = True
                         except Exception as exc:
@@ -4156,6 +4722,17 @@ class AbaqusBackend:
         donor_st, donor_meta = self._get_committed_state(run_dir, donor_summary, cfg)
         base_st, base_meta = self._get_committed_state(run_dir, base_summary, cfg)
         effective_donor_summary = donor_summary
+        v13en = v1_3_locality_enabled(cfg)
+        v13loc = v1_3_locality_cfg(cfg)
+        v13_raw_base_mesh = None
+        if v13en:
+            fs0 = (cfg.get("coarse_donor") or {}).get("fresh_start_step0") or {}
+            src_deck_rel = fs0.get("initial_coarse_deck_rel") or (cfg.get("coarse_donor") or {}).get("deck_rel")
+            if not src_deck_rel:
+                raise RuntimeError("V1_3_RAW_COARSE_BASE_DECK_MISSING")
+            v13_raw_base_mesh = build_v1_3_raw_coarse_base_mesh(cfg, self._resolve_repo(src_deck_rel))
+        v13_active_secs = request.get("v1_3_active_secondary_hotspots")
+        v13_tip_dir = request.get("v1_3_tip_direction_xy")
 
         ref_cfg = cfg["cycle"]["refinement"]
         geom = cfg["geometry"]
@@ -4320,7 +4897,13 @@ class AbaqusBackend:
                     donor_st, cfg, cycle,
                     coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
                     local_patch=request.get("coverage_local_patch"),
-                    predictive_context=request.get("predictive_context"))
+                    predictive_context=request.get("predictive_context"),
+                    rebuild_base_st=base_st,
+                    rebuild_base_mesh=v13_raw_base_mesh,
+                    active_secondary_hotspots=v13_active_secs,
+                    tip_direction_xy=v13_tip_dir)
+                cfg_cur = copy.deepcopy(cfg)
+                lp_cur = copy.deepcopy(request.get("coverage_local_patch"))
                 if core._stop_and_accept_enabled(cfg):
                     l0_hr = float(cfg.get("l0_mm") or 0.0)
                     donor_tip_xy = None
@@ -4374,6 +4957,8 @@ class AbaqusBackend:
                         if prev_hash is not None and mh == prev_hash and repeat_i > 0:
                             headroom_attempts[-1]["diagnostic"] = "IDENTICAL_MESH_AFTER_ENLARGEMENT"
                         prev_hash = mh
+                        elems_before_hr = len(ref_out.get("quads") or {}) + len(ref_out.get("tris") or {})
+                        area_before_hr = v1_3_mesh_area_mm2(ref_out) if v13en else None
                         cfg_en, lp_en, en_rec = v1_1_enlarge_headroom_spec(
                             cfg_cur, lp_cur, aud.get("hotspots") or [],
                             repeat_index=repeat_i + 1, donor_tip_xy=donor_tip_xy)
@@ -4381,11 +4966,25 @@ class AbaqusBackend:
                             donor_st, cfg_en, cycle,
                             coverage_enlarge_level=int(request.get("coverage_enlarge_level") or 0),
                             local_patch=lp_en,
-                            predictive_context=request.get("predictive_context"))
+                            predictive_context=request.get("predictive_context"),
+                            rebuild_base_st=base_st,
+                            rebuild_base_mesh=v13_raw_base_mesh,
+                            active_secondary_hotspots=v13_active_secs,
+                            tip_direction_xy=v13_tip_dir)
                         new_hash = _mesh_dict_content_hash(ref_try)
                         en_rec["mesh_hash_before"] = mh
                         en_rec["mesh_hash_after"] = new_hash
                         en_rec["mesh_hash_changed"] = bool(new_hash != mh)
+                        if v13en:
+                            elems_after_hr = len(ref_try.get("quads") or {}) + len(ref_try.get("tris") or {})
+                            area_after_hr = v1_3_mesh_area_mm2(ref_try)
+                            en_rec.update({
+                                "elems_before": int(elems_before_hr), "elems_after": int(elems_after_hr),
+                                "elems_increased": bool(elems_after_hr > elems_before_hr),
+                                "mesh_area_before_mm2": round(float(area_before_hr), 6),
+                                "mesh_area_after_mm2": round(float(area_after_hr), 6),
+                                "mesh_area_increased": bool(area_after_hr > area_before_hr + 1e-12),
+                            })
                         headroom_attempts[-1]["enlargement"] = en_rec
                         if new_hash == mh:
                             # identical rebuild is prohibited; preserve record and fail exact diagnostic
@@ -4421,6 +5020,38 @@ class AbaqusBackend:
                     }
         else:
             raise ValueError(f"Unknown refinement strategy {strategy!r}")
+
+        if v13en:
+            v13_growth = dict(request.get("v1_3_growth_evidence") or {})
+            hr_aud = (ref_info.get("v1_1_start_headroom_audit") or {})
+            hr_attempts = list(hr_aud.get("attempts") or [])
+            v13_growth["headroom_enlargement_repeat"] = max(0, len(hr_attempts) - 1) if len(hr_attempts) > 1 else 0
+            loc_model = build_reduced_refinement_model(
+                donor_st, cfg_cur, cycle,
+                active_secondary_hotspots=v13_active_secs, tip_direction_xy=v13_tip_dir)
+            loc_mesh = aic.MeshModel(
+                nodes={int(k): (float(v[0]), float(v[1])) for k, v in ref_out["nodes"].items()},
+                quads={int(k): [int(x) for x in v] for k, v in ref_out["quads"].items()},
+                tris={int(k): [int(x) for x in v] for k, v in ref_out["tris"].items()},
+                n_top=set(ref_out.get("top_nids") or ()), n_bottom=set(ref_out.get("bottom_nids") or ()),
+                n_pin=set(ref_out.get("pin_nids") or ()), elem_levels={}, parent_map={}, hanging_ties=[],
+                slit_y=sy, slit_a0=sa)
+            allowed_uf = int(v13loc.get("allowed_unexplained_fine_elements", 0) or 0)
+            loc_audit = v1_3_locality_audit(
+                loc_mesh, loc_model, cfg_cur,
+                previous_total_elems=v13_growth.get("previous_total_elems"),
+                growth_evidence=v13_growth, allowed_unexplained_fine=allowed_uf,
+                base_mesh=v13_raw_base_mesh)
+            ref_info["v1_3_locality_audit"] = loc_audit
+            try:
+                _write_lf(adir / "v1_3_locality_audit.json", json.dumps(_json_safe(loc_audit), indent=2) + "\n")
+            except Exception:
+                pass
+            if bool(v13loc.get("fail_on_locality_audit", True)) and not loc_audit.get("locality_ok"):
+                raise RuntimeError(
+                    "V1_3_LOCALITY_AUDIT_FAILED: " + ",".join(loc_audit.get("failure_reasons") or [])
+                    + f"; unexplained_fine={loc_audit.get('unexplained_fine_elements_count')}"
+                    + f"; growth={loc_audit.get('element_growth')}; reason={loc_audit.get('element_growth_reason')}")
 
         circles = hsm.detect_circular_hole_boundaries(
             ref_out["nodes"], ref_out["quads"], ref_out["tris"], plate_bounds=pb, slit_y=sy, slit_a0=sa)

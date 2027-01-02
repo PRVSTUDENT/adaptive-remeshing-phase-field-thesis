@@ -1,0 +1,121 @@
+{
+  "schema": "V1_3_CASE2_CONFIG_DIFF_V1",
+  "base": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_reduced_v1_1_stop_accept_r2.json",
+  "base_sha256": "1FEBF605B808FFE657E12CFDE9B7E4A3ADF2741045B77AEED3770F5D6F798709",
+  "diffs": [
+    {
+      "path": "coarse_donor.job_base",
+      "first": "AUTOC2_V1_3_LOCALITY_STEP0",
+      "second": "AUTOC2_V1_1_STOP_ACCEPT_STEP0"
+    },
+    {
+      "path": "cycle.large_advance_v1_2",
+      "first": "<absent>",
+      "second": {
+        "enabled": true,
+        "old_nominal_cap_mm": 0.0003,
+        "min_ceiling_over_old_cap": 3.0,
+        "max_ceiling_over_old_cap": 20.0,
+        "target_headroom_fraction": 0.6,
+        "min_target_headroom_fraction": 0.5,
+        "max_target_headroom_fraction": 0.7,
+        "headroom_trigger_l0_mult": 1.5,
+        "predictive_probe_movement_l0_mult": 0.5,
+        "probe_interval_sec": 2.0,
+        "fallback_headroom_l0_mult": 2.5,
+        "velocity_floor_mm_per_u2": 0.0001,
+        "large_ceiling_reached_policy": "CAP_GOVERNED",
+        "fine_stepping_keeps_large_total_advance": true,
+        "keep_solver_max_increment_unchanged": true,
+        "notes": "Generic V1.2 trigger-governed larger advance; no hard-coded Case2 path/coordinates/hole/exit. Displacement cap is safety ceiling only; live trigger hard stop. Old cap 0.0003 was V1.1 fine-stepping effective cap; nominal cfg u2_advance_mm remains 0.0006 and solver step2_max_u2_increment_mm remains 1e-5 (larger advance handled by step2 subdivisions, never larger solver increments). | V1.3 monitoring/accounting revision: adaptive probe interval min2/max20 limited predicted front movement<0.5*l0; fastest relevant hotspot velocity (not primary preference); CAP_GOVERNED/cycle_cap_reason exported to CSV; corrected cost rollup accepted bool count + donor/rejected/monitoring overhead. Ceiling/trigger/guard/healing/force/snap/rollback/large-ceiling logic unchanged."
+      }
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3",
+      "first": "<absent>",
+      "second": {
+        "enabled": true,
+        "rebuild_from_raw_coarse_base": true,
+        "wake_margin_max_l0_mult": 1.5,
+        "ring1_max_width_l0_mult": 2.0,
+        "ring2_max_width_l0_mult": 2.0,
+        "ring1_h_over_l0": 1.0,
+        "ring2_h_over_l0": 2.0,
+        "boundary_core_half_width_max_l0_mult": 2.0,
+        "boundary_ring1_width_max_l0_mult": 2.0,
+        "boundary_ring2_width_max_l0_mult": 2.0,
+        "headroom_sector_patch_radius_l0_mult": 1.0,
+        "allowed_unexplained_fine_elements": 0,
+        "fail_on_locality_audit": true,
+        "policy": "V1.3 generic mesh locality: every cycle rebuilt from raw coarse deck base + current required zones only (tip core 6/2/1*l0, narrow mature wake <=1.5*l0, thin hole annuli r+0.5*l0, active secondary hotspot core only while active); transition ring1 h<=l0 max2*l0, ring2 h<=2*l0 max2*l0; elsewhere coarse; obsolete cores/enlargements/rings removed; directional sector enlargement max+2*l0/repeat with changed-hash+area/elems reporting; local patch/gates/physics unchanged"
+      }
+    },
+    {
+      "path": "cycle.stop_and_accept.adaptive_monitoring",
+      "first": "<absent>",
+      "second": {
+        "enabled": true,
+        "min_interval_sec": 2.0,
+        "max_interval_sec": 20.0,
+        "probe_movement_l0_mult": 0.5,
+        "headroom_large_l0_mult": 4.0,
+        "trigger_margin_l0_mult": 1.5,
+        "note": "frequent only when damage front close/fast or moving fast; sparse max interval when headroom large and front slow; predicted front movement between probes <0.5*l0; monitoring overhead reported separately"
+      }
+    },
+    {
+      "path": "cycle.stop_and_accept.notes",
+      "first": "REDUCED V1.1 stop-and-accept (HND-106): clean equilibrium stop-frame accept when d>=0.50 front within max(1.5*l0, expected+0.5*l0) of h>l0/2 boundary OR d>=0.30 front reaches boundary (every hotspot incl. hole re-nucleation). Linear hold, nominal advance cap, fine stepping 0.5x near initiation/peak/new hotspot/6*l0 hole-boundary/2nd RF rise, exact shifted pre-patch. | R2 fix (from 1432695 cycle07): Step-1-Hold never triggers stop-and-accept; INCOMPLETE_TWO_STEP_OUTPUT routes to graded safety local_patch_retry; pre_patch_shift_l0_mult=2.5. | R4 (HND-114): resume from R2 1432697 accepted cycle9 (cycle09_att01_h0); generic local-patch center coverage tolerance/geometry-exemption audit fixes c10 LOCAL_PATCH_H_GUARD_UNSATISFIED; cost accounting counts ACCEPTED_STOP_AND_ACCEPT as accepted and records monitoring overhead separately; physics/mesh/gates unchanged from R2. | R5 (HND-117): resume from R4 1432707 accepted cycle17 (cycle17_att01_h0_r2, u2=0.00605764, RF2=0.41642238=75.53% peak) after c10-c17 identical-7408 tiny stop-and-accept loop; generic pre-solve headroom audit and bounded +2*l0 ahead/lateral local-patch/core enlargement with changed-mesh-hash requirement prevents tiny loop; no blind trigger suppression; gates/healing/force-hold/document-snap unchanged. | V1.2 R1 (owner directive 2027-01-01): remove old 0.0003 mm effective cap as normal stopping condition; trigger governs normal cycle length and large safety ceiling (>=3x old cap=0.0009) is adapted from latest accepted hotspot headroom (d50/d30 to h>l0/2 boundary) and recent primary/secondary tip velocity; target ~50-70% available headroom; live stop-and-accept remains hard stop; predictive margin max(1.5l0, expected tip advance before next probe+0.5l0) with 5 s live probes; if ceiling reached without trigger accept and report CAP_GOVERNED then adapt next ceiling; solver max increment unchanged 1e-5; fine stepping retains fine solver increments/triggers but does not restore tiny total-advance cap; arrested primary uses secondary-hotspot/damage-front velocity or large ceiling; rejection/rollback safety net retained (return previous accepted state, exact patch and/or halve planned advance 1/2->1/4->1/8); headroom audit/enlargement, graded guard, healing0, force-hold, documented-snap unchanged; no hard-coded path/hole/coordinates. | V1.3 (2027-01-02): mesh locality rebuild from raw coarse base + active required zones only; V1.2 monitoring/accounting revision: adaptive probe interval (min2/max20, predicted move<0.5*l0), fastest relevant hotspot velocity, CAP_GOVERNED/cycle_cap_reason CSV fields, corrected accepted-bool cost rollup incl donor/rejected/monitoring overhead. Physics/trigger distances/graded guard/healing0/force-hold/document-snap/rejection-rollback/large-ceiling logic unchanged. No hard-coded crack path/corridor/hole/exit.",
+      "second": "REDUCED V1.1 stop-and-accept (HND-106): clean equilibrium stop-frame accept when d>=0.50 front within max(1.5*l0, expected+0.5*l0) of h>l0/2 boundary OR d>=0.30 front reaches boundary (every hotspot incl. hole re-nucleation). Linear hold, nominal advance cap, fine stepping 0.5x near initiation/peak/new hotspot/6*l0 hole-boundary/2nd RF rise, exact shifted pre-patch. | R2 fix (from 1432695 cycle07): Step-1-Hold never triggers stop-and-accept; INCOMPLETE_TWO_STEP_OUTPUT routes to graded safety local_patch_retry; pre_patch_shift_l0_mult=2.5."
+    },
+    {
+      "path": "cycle.stop_and_accept.poll_interval_sec",
+      "first": 2.0,
+      "second": 15.0
+    },
+    {
+      "path": "cycle.stop_and_accept.producer_interval_sec",
+      "first": 2.0,
+      "second": 15.0
+    },
+    {
+      "path": "framework_version",
+      "first": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_V1_2_TRIGGER_GOVERNED_V1_3_MESH_LOCALITY_MONITORING_ACCOUNTING",
+      "second": "CONSOLIDATED_GUARD_RECEIVER_V2_ALIGNED_D030_PB_LOCAL_PATCH_COMPLETE_REDUCED_V1_1_STOP_ACCEPT"
+    },
+    {
+      "path": "lineage_provenance",
+      "first": "<absent>",
+      "second": {
+        "schema": "V1_3_FRESH_CASE2_R1_PROVENANCE_V1",
+        "date": "2027-01-02",
+        "source_fresh_config": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_reduced_v1_1_stop_accept_r2.json",
+        "source_v1_2_config": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_reduced_v1_2_trigger_governed_r1_resume_c19.json",
+        "v1_2_reference_job": "1432721.mmaster02",
+        "v1_2_final_elements": 21492,
+        "v1_3_scope": "mesh locality rebuild + adaptive monitoring + fastest-hotspot ceiling velocity + CAP CSV + corrected cost rollup only; no physics/gate changes; fresh start Step0 from raw coarse deck; no hard-coded path/corridor",
+        "offline_gate_status": "PENDING_PREVIEW_AND_TESTS"
+      }
+    },
+    {
+      "path": "solver.notes",
+      "first": "V1.3 mesh-locality + V1.2 monitoring/accounting single rank serial in 64GB/168h longq; V1.3 raw-coarse-base rebuild every cycle active-only zones; adaptive probes predicted move<0.5*l0; fastest hotspot ceiling velocity; CAP_GOVERNED CSV; corrected cost rollup; trigger/guard/healing0/force/snap/rollback/large-ceiling unchanged.",
+      "second": "REDUCED V1.1 STOP-AND-ACCEPT single rank serial in 64GB/168h longq (HND-106); ahead6/lat2/beh1 h<=l0/2, ring1 h<=l0, ring2 h<=2*l0, narrow wake, thin annuli, separate hotspots, wake coarsening OFF, linear_hold, graded safety + rejection/rollback kept."
+    },
+    {
+      "path": "status",
+      "first": "CONFIGURED_V1_3_LOCALITY_MONITORING_ACCOUNTING_R1",
+      "second": "CONFIGURED_V1_1_STOP_ACCEPT_R2"
+    },
+    {
+      "path": "title",
+      "first": "Case 2 V1.3 MESH-LOCALITY + V1.2 MONITORING/ACCOUNTING R1 (fresh start; raw-coarse-base rebuild, active-only zones, adaptive probes, fastest hotspot, CAP CSV, corrected cost rollup)",
+      "second": "Case 2 REDUCED V1.1 STOP-AND-ACCEPT R2 (Step-1-Hold guard fix + pre_patch_shift 2.5*l0)"
+    },
+    {
+      "path": "variant",
+      "first": "CASE2_V1_3_LOCALITY_MONITORING_ACCOUNTING_R1",
+      "second": "CASE2_REDUCED_V1_1_STOP_ACCEPT_R2"
+    }
+  ]
+}

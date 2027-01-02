@@ -180,6 +180,7 @@ CSV_COLUMNS = [
     "cutoff_step", "cutoff_inc", "cutoff_t", "cutoff_rule",
     "cutoff_max_d", "cutoff_trigger_value", "terminal_step", "terminal_inc",
     "path_ahead_guard_passed", "path_ahead_mm",
+    "cap_governed", "cycle_cap_reason", "monitoring_overhead_sec",
     "interrupted", "resume_epoch",
 ]
 
@@ -2395,6 +2396,140 @@ def _large_advance_v1_2_enabled(cfg: Dict[str, Any]) -> bool:
     return bool(_large_advance_v1_2_cfg(cfg).get("enabled", False))
 
 
+def _v1_3_locality_cfg(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    rr = (((cfg.get("cycle") or {}).get("refinement") or {}).get("reduced_refinement") or {})
+    return rr.get("locality_v1_3") or {}
+
+
+def _v1_3_locality_enabled(cfg: Dict[str, Any]) -> bool:
+    return bool(_v1_3_locality_cfg(cfg).get("enabled", False))
+
+
+def _v1_3_comp_bbox_row(r: Dict[str, Any]) -> Dict[str, Any]:
+    bb = r.get("bbox_mm") or [0, 0, 0, 0]
+    if len(bb) >= 4:
+        x0, x1, y0, y1 = [float(x) for x in bb[:4]]
+        if x1 < x0:
+            x0, x1 = x1, x0
+        if y1 < y0:
+            y0, y1 = y1, y0
+        cx, cy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
+    else:
+        x0 = x1 = y0 = y1 = cx = cy = 0.0
+    tip = r.get("max_x_tip_xy_mm")
+    if isinstance(tip, (list, tuple)) and len(tip) >= 2:
+        tx, ty = float(tip[0]), float(tip[1])
+    else:
+        tx, ty = x1, cy
+    return {"bbox_mm": [x0, x1, y0, y1], "center_xy": [cx, cy],
+            "tip_xy": [tx, ty], "node_count": int(r.get("node_count") or 0),
+            "peak_d": float(r.get("peak_d") or 0.0)}
+
+
+def compute_v1_3_active_secondary_and_direction(cfg: Dict[str, Any],
+                                                history: Sequence[Dict[str, Any]],
+                                                donor_state: Optional[Dict[str, Any]],
+                                                *,
+                                                cycle: Optional[int] = None) -> Dict[str, Any]:
+    """Generic V1.3 helper: active secondary hotspot tips + tip direction from accepted history."""
+    acc = [r for r in (history or []) if r.get("kind") == "CYCLE_ATTEMPT" and r.get("accepted") is True]
+    target_cycle = int(cycle) if cycle is not None else (int(acc[-1].get("cycle")) if acc and acc[-1].get("cycle") is not None else None)
+    if target_cycle is not None:
+        idx = None
+        for i in range(len(acc) - 1, -1, -1):
+            if acc[i].get("cycle") == target_cycle:
+                idx = i; break
+        cur_row = acc[idx] if idx is not None else (acc[-1] if acc else {})
+        prev_row = acc[idx - 1] if (idx is not None and idx > 0) else (acc[-2] if len(acc) >= 2 and idx is None else {})
+    else:
+        cur_row = acc[-1] if acc else {}
+        prev_row = acc[-2] if len(acc) >= 2 else {}
+    cur_comps = [_v1_3_comp_bbox_row(x) for x in (cur_row.get("damage_components") or []) if isinstance(x, dict)]
+    prev_comps = [_v1_3_comp_bbox_row(x) for x in (prev_row.get("damage_components") or []) if isinstance(x, dict)]
+    ds = donor_state or {}
+    tip = None
+    if ds.get("tip_x_mm") is not None and ds.get("tip_y_mm") is not None:
+        tip = [float(ds["tip_x_mm"]), float(ds["tip_y_mm"])]
+    elif cur_row.get("primary_tip_x_mm") is not None:
+        tip = [float(cur_row.get("primary_tip_x_mm")), float(cur_row.get("primary_tip_y_mm") or 0.0)]
+    primary_idx = None
+    if cur_comps:
+        if tip is not None:
+            def _dbox(c):
+                x0, x1, y0, y1 = c["bbox_mm"]
+                dx = max(x0 - tip[0], 0.0, tip[0] - x1); dy = max(y0 - tip[1], 0.0, tip[1] - y1)
+                return math.hypot(dx, dy)
+            primary_idx = min(range(len(cur_comps)), key=lambda i: _dbox(cur_comps[i]))
+        else:
+            primary_idx = max(range(len(cur_comps)), key=lambda i: cur_comps[i]["tip_xy"][0])
+    l0 = float(cfg.get("l0_mm") or 0.0)
+    active = []
+    for i, c in enumerate(cur_comps):
+        if i == primary_idx:
+            continue
+        matched = None; md = None
+        for j, p in enumerate(prev_comps):
+            dd = math.hypot(c["center_xy"][0] - p["center_xy"][0], c["center_xy"][1] - p["center_xy"][1])
+            if md is None or dd < md:
+                md = dd; matched = p
+        active_comp = False
+        reason = "NEW_SECONDARY_HOTSPOT"
+        if matched is not None and md <= max(3.0 * l0, 0.05):
+            grew_count = c["node_count"] > matched["node_count"] + max(1, int(0.02 * max(1, matched["node_count"])))
+            grew_tip = (c["tip_xy"][0] - matched["tip_xy"][0]) > 0.25 * l0 or abs(c["tip_xy"][1] - matched["tip_xy"][1]) > 0.25 * l0
+            grew_d = c["peak_d"] > matched["peak_d"] + 1.0e-3
+            active_comp = bool(grew_count or grew_tip or grew_d)
+            reason = "ACTIVE_GROWTH" if active_comp else "INACTIVE_STAGNANT_SECONDARY_HOTSPOT"
+        if active_comp:
+            active.append({"component_index": i, "tip_xy_mm": c["tip_xy"], "bbox_mm": c["bbox_mm"],
+                           "center_xy_mm": c["center_xy"], "node_count": c["node_count"],
+                           "peak_d": c["peak_d"], "activity_reason": reason})
+    # Direction: recent primary tip velocity; else mature component bbox direction; else generic plate orientation.
+    direction = None
+    if cur_row.get("primary_tip_x_mm") is not None and prev_row.get("primary_tip_x_mm") is not None:
+        vx = float(cur_row["primary_tip_x_mm"]) - float(prev_row["primary_tip_x_mm"])
+        vy = float(cur_row.get("primary_tip_y_mm") or 0.0) - float(prev_row.get("primary_tip_y_mm") or 0.0)
+        if math.hypot(vx, vy) > 1.0e-9:
+            direction = [vx, vy]
+    if direction is None and tip is not None and cur_comps and primary_idx is not None:
+        c = cur_comps[primary_idx]
+        vx = c["tip_xy"][0] - c["bbox_mm"][0]; vy = c["tip_xy"][1] - c["center_xy"][1]
+        if math.hypot(vx, vy) > 1.0e-9:
+            direction = [vx, vy]
+    if direction is None and tip is not None:
+        g = cfg.get("geometry") or {}
+        if g.get("slit_a0") is not None and g.get("slit_y") is not None and float(g.get("slit_a0") or -1.0) >= 0.0:
+            direction = [tip[0] - float(g["slit_a0"]), tip[1] - float(g["slit_y"])]
+        if direction is None or math.hypot(direction[0], direction[1]) <= 1.0e-9:
+            pb = g.get("plate_bounds") or [0.0, 1.0, 0.0, 1.0]
+            direction = [1.0, 0.0] if (float(pb[1]) - float(pb[0])) >= (float(pb[3]) - float(pb[2])) else [0.0, 1.0]
+    if direction is not None:
+        n = math.hypot(direction[0], direction[1])
+        direction = [float(direction[0]) / n, float(direction[1]) / n] if n > 1.0e-15 else None
+    # Growth evidence for locality audit.
+    tip_move = 0.0
+    if cur_row.get("primary_tip_x_mm") is not None and prev_row.get("primary_tip_x_mm") is not None:
+        tip_move = math.hypot(float(cur_row.get("primary_tip_x_mm") or 0.0) - float(prev_row.get("primary_tip_x_mm") or 0.0),
+                              float(cur_row.get("primary_tip_y_mm") or 0.0) - float(prev_row.get("primary_tip_y_mm") or 0.0))
+    growth = {
+        "previous_total_elems": (int(prev_row.get("elems")) if prev_row.get("elems") is not None else None),
+        "current_donor_total_elems": (int(cur_row.get("elems")) if cur_row.get("elems") is not None else None),
+        "previous_accepted_cycle": prev_row.get("cycle"),
+        "current_accepted_cycle": cur_row.get("cycle"),
+        "tip_move_from_previous_l0": (float(tip_move) / l0 if l0 > 0 else None),
+        "tip_move_from_previous_mm": float(tip_move),
+        "secondary_component_count_previous": len(prev_comps),
+        "secondary_component_count_current": len(cur_comps),
+        "active_secondary_count": len(active),
+        "new_secondary_or_hotspot": bool(len(cur_comps) > len(prev_comps) or len(active) > 0),
+        "crack_or_hotspot_advance_evidence": bool((tip_move > 0.05 * l0) or len(active) > 0 or len(cur_comps) > len(prev_comps)),
+        "initial_cycle_or_no_previous": (not prev_row),
+    }
+    return {"active_secondary_hotspots": active, "tip_direction_xy": direction,
+            "growth_evidence": growth, "primary_component_index": primary_idx,
+            "current_component_count": len(cur_comps), "previous_component_count": len(prev_comps)}
+
+
 def v1_2_halved_advance_mm(planned_advance_mm: float) -> float:
     """V1.2 rollback: halve planned advance from previous accepted state (divisor 2)."""
     return float(planned_advance_mm) / float(ROLLBACK_ADVANCE_DIVISOR)
@@ -2516,13 +2651,19 @@ def evaluate_v1_2_large_advance(cfg: Dict[str, Any],
     primary_v = comp_velocity.get(0)
     secondary_v = max((v for cid, v in comp_velocity.items() if cid != 0 and v is not None), default=None)
     effective_v = None
+    fastest_cid = None
     reason = "NO_RECENT_FEED_LARGE_CEILING"
-    if primary_v is not None and primary_v > velocity_floor:
-        effective_v = primary_v
-        reason = "PRIMARY_VELOCITY_HEADROOM_TARGET"
-    elif secondary_v is not None and secondary_v > velocity_floor:
-        effective_v = secondary_v
-        reason = "ARRESTED_PRIMARY_SECONDARY_VELOCITY_HEADROOM_TARGET"
+    vel_candidates = [(float(v), int(cid)) for cid, v in comp_velocity.items()
+                      if v is not None and float(v) > velocity_floor]
+    if vel_candidates:
+        effective_v, fastest_cid = max(vel_candidates, key=lambda t: (t[0], -t[1]))
+        cand_cids = {cid for _v, cid in vel_candidates}
+        if cand_cids == {0}:
+            reason = "PRIMARY_VELOCITY_HEADROOM_TARGET"
+        elif primary_v is None or primary_v <= velocity_floor:
+            reason = "ARRESTED_PRIMARY_SECONDARY_VELOCITY_HEADROOM_TARGET"
+        else:
+            reason = "FASTEST_RELEVANT_HOTSPOT_VELOCITY_HEADROOM_TARGET"
     elif latest_hs:
         reason = "ARRESTED_OR_ZERO_VELOCITY_LARGE_CEILING"
     if effective_v is not None and effective_v > 0.0:
@@ -2547,6 +2688,9 @@ def evaluate_v1_2_large_advance(cfg: Dict[str, Any],
         "primary_velocity_mm_per_u2": primary_v,
         "secondary_velocity_mm_per_u2": secondary_v,
         "effective_velocity_mm_per_u2": effective_v,
+        "fastest_relevant_hotspot_component_id": fastest_cid,
+        "fastest_relevant_velocity_mm_per_u2": effective_v,
+        "velocity_selection_policy": "FASTEST_RELEVANT_HOTSPOT_NOT_PRIMARY_PREFERENCE",
         "secondary_hotspot_present": bool(any(cid != 0 for cid in latest_hs)),
         "hotspots": hotspot_rows,
         "reason": reason,
@@ -3698,20 +3842,24 @@ class AutonomousDriver:
         acc_post = rej_post = intr_post = coarse_post = 0.0
         total_cycle = total_rejected_cycle = 0.0
         total_incs = total_iters = total_cuts = 0
+        total_monitoring = 0.0
         has_incs = has_iters = has_cuts = False
         for r in rows:
             sw = float(r.get("solver_wall_sec") or 0.0)
             pw = float(r.get("preprocessing_wall_sec") or 0.0)
             qw = float(r.get("postprocess_wall_sec") or 0.0)
             dw = float(r.get("driver_wall_sec") or 0.0)
+            mon = float(r.get("monitoring_overhead_sec") or 0.0)
+            total_monitoring += mon
             if dw <= 0.0 and (sw > 0.0 or pw > 0.0 or qw > 0.0):
                 dw = sw + pw + qw
             status = r.get("status")
             is_coarse = (r.get("kind") == "COARSE_DONOR")
             total_cycle += dw
+            is_accepted = bool(r.get("accepted") is True)
             if is_coarse:
                 coarse_solve += sw; coarse_prep += pw; coarse_post += qw
-            elif status in ACCEPTED_STATUSES:
+            elif is_accepted:
                 acc_solve += sw; acc_prep += pw; acc_post += qw
             elif status == INTERRUPTED_STATUS:
                 intr_solve += sw; intr_prep += pw; intr_post += qw
@@ -3775,6 +3923,8 @@ class AutonomousDriver:
                 "total_preprocessing_sec": round(total_prep, 3),
                 "total_postprocess_sec": round(total_post, 3),
                 "total_rejected_cycle_sec": round(total_rejected_cycle, 3),
+                "monitoring_overhead_sec_total": round(total_monitoring, 3),
+                "total_solver_plus_monitoring_sec": round(total_solve + total_monitoring, 3),
                 "total_cycle_sec": round(total_cycle, 3),
                 "total_increments": total_incs if has_incs else None,
                 "total_iterations": total_iters if has_iters else None,
@@ -3800,7 +3950,7 @@ class AutonomousDriver:
             status = r.get("status")
             if r.get("kind") == "COARSE_DONOR":
                 coarse_solver += sw
-            elif status in ACCEPTED_STATUSES:
+            elif r.get("accepted") is True:
                 accepted_solver += sw
             elif status == INTERRUPTED_STATUS:
                 interrupted_solver += sw
@@ -3826,7 +3976,7 @@ class AutonomousDriver:
             "rows": cost_rows,
             "totals": {
                 "coarse_donor_count": sum(1 for r in rows if r.get("kind") == "COARSE_DONOR"),
-                "accepted_cycle_attempts_count": sum(1 for r in rows if r.get("kind") != "COARSE_DONOR" and r.get("status") in ACCEPTED_STATUSES),
+                "accepted_cycle_attempts_count": sum(1 for r in rows if r.get("kind") != "COARSE_DONOR" and r.get("accepted") is True),
                 "rejected_attempts_count": sum(1 for r in rows if r.get("kind") != "COARSE_DONOR" and r.get("status") in REJECTED_STATUSES),
                 "rejected_gate_breach_count": sum(1 for r in rows if r.get("status") == REJECTED_GATE_BREACH),
                 "rejected_nonconvergence_count": sum(1 for r in rows if r.get("status") == REJECTED_NONCONVERGENCE),
@@ -3838,7 +3988,9 @@ class AutonomousDriver:
                 "interrupted_solver_wall_sec": round(interrupted_solver, 3),
                 "monitoring_overhead_sec_total": round(total_monitoring, 3),
                 "total_solver_wall_sec_incl_rejected": round(total_solver, 3),
+                "total_solver_plus_monitoring_sec": round(total_solver + total_monitoring, 3),
                 "total_solver_wall_min_incl_rejected": round(total_solver / 60.0, 2),
+                "total_solver_plus_monitoring_min": round((total_solver + total_monitoring) / 60.0, 2),
                 "total_driver_wall_sec": total_driver,
                 "total_driver_wall_min": round(total_driver / 60.0, 2),
             },
@@ -4274,6 +4426,19 @@ class AutonomousDriver:
                 request["step2_max_u2_increment_mm"] = float(v1_1_step["max_u2_increment_mm"])
         if v1_2_plan is not None:
             request["v1_2_large_advance"] = v1_2_plan
+        v1_3_info = None
+        if _v1_3_locality_enabled(self.cfg):
+            v1_3_info = compute_v1_3_active_secondary_and_direction(
+                self.cfg, self.history, self.donor, cycle=int(c))
+            request["v1_3_active_secondary_hotspots"] = list(v1_3_info.get("active_secondary_hotspots") or [])
+            request["v1_3_tip_direction_xy"] = v1_3_info.get("tip_direction_xy")
+            request["v1_3_growth_evidence"] = dict(v1_3_info.get("growth_evidence") or {})
+            self.logger.event(
+                "v1_3_locality_selection", attempt_id=attempt_id, cycle=c,
+                active_secondary_hotspots=request["v1_3_active_secondary_hotspots"],
+                tip_direction_xy=request["v1_3_tip_direction_xy"],
+                growth_evidence=request["v1_3_growth_evidence"],
+                locality_cfg=_v1_3_locality_cfg(self.cfg))
         cg_req = self.cfg.get("coverage_guard") or (self.cfg.get("cycle") or {}).get("coverage_guard") or {}
         wr_req = cg_req.get("wedge_widen_remedy") or {}
         request["coverage_wedge_remedy"] = None
