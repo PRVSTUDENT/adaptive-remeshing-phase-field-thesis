@@ -306,3 +306,124 @@ def test_12_guard_rejection_remedy_invariant_and_sector_remedy():
     assert all(x["capable"] is True for x in mp)
     assert "SECTOR_ENLARGEMENT" in mp[0]["receiver_remedy"]
     assert "NO_BLIND_REPEAT" in mp[1]["receiver_remedy"]
+
+
+def test_13_sector_union_preserved_and_direction_never_rotated():
+    cfg = _base_cfg(l0=0.01)
+    hs_x = [{"component_id": 0, "tip_xy_mm": [0.2, 0.5],
+             "d50_closest_xy_mm": [0.5, 0.5], "d30_closest_xy_mm": [0.5, 0.5],
+             "d50_min_dist_mm": 0.01195, "d30_min_dist_mm": 0.008}]
+    hs_y = [{"component_id": 0, "tip_xy_mm": [0.2, 0.5],
+             "d50_closest_xy_mm": [0.2, 0.8], "d30_closest_xy_mm": [0.2, 0.8],
+             "d50_min_dist_mm": 0.01195, "d30_min_dist_mm": 0.008}]
+    c1, l1, r1 = ab.v1_1_enlarge_headroom_spec(cfg, None, hs_x, repeat_index=1)
+    s1 = c1["cycle"]["refinement"]["reduced_refinement"]["locality_v1_3"]["headroom_sectors"]
+    assert len(s1) == 1 and math.isclose(s1[0]["direction_xy"][0], 1.0, abs_tol=1e-9)
+    old_dir = list(s1[0]["direction_xy"]); old_len = s1[0]["length_mm"]
+    # same direction repeat extends only length, never rotates
+    c1b, l1b, r1b = ab.v1_1_enlarge_headroom_spec(c1, l1, hs_x, repeat_index=2)
+    s1b = c1b["cycle"]["refinement"]["reduced_refinement"]["locality_v1_3"]["headroom_sectors"]
+    assert len(s1b) == 1 and s1b[0]["direction_xy"] == old_dir
+    assert s1b[0]["length_mm"] > old_len and r1b["sector_union_preserved"] is True
+    # different direction adds a sector; prior sector remains byte-identical in direction/length/width
+    c2, l2, r2 = ab.v1_1_enlarge_headroom_spec(c1, l1, hs_y, repeat_index=2)
+    s2 = c2["cycle"]["refinement"]["reduced_refinement"]["locality_v1_3"]["headroom_sectors"]
+    assert len(s2) == 2
+    assert s2[0]["direction_xy"] == old_dir and math.isclose(s2[0]["length_mm"], old_len, abs_tol=1e-12)
+    assert s2[1]["direction_xy"][0] == 0.0 and math.isclose(s2[1]["direction_xy"][1], 1.0, abs_tol=1e-9)
+    assert r2["sector_union_count"] == 2
+    assert r2["sector_union_extent"]["union_box_area_mm2"] > r1["sector_union_extent"]["union_box_area_mm2"]
+
+
+def test_14_lateral_widening_only_when_audited_front_points_outside_current_sector():
+    l0 = 0.01
+    cfg = _base_cfg(l0=l0)
+    # seed one sector
+    hs = [{"component_id": 0, "tip_xy_mm": [0.2, 0.5],
+           "d50_closest_xy_mm": [0.5, 0.5], "d30_closest_xy_mm": [0.5, 0.5],
+           "d50_min_dist_mm": 0.01195, "d30_min_dist_mm": 0.008}]
+    c1, l1, r1 = ab.v1_1_enlarge_headroom_spec(cfg, None, hs, repeat_index=1)
+    sec0 = c1["cycle"]["refinement"]["reduced_refinement"]["locality_v1_3"]["headroom_sectors"][0]
+    assert math.isclose(sec0["half_width_l0"], 2.0, abs_tol=1e-9)
+    inside_pt = {"xy": [0.45, 0.5 + 1.0 * l0], "dist_mm": 2.6 * l0, "dist_l0": 2.6}
+    fa_in = {"extent_front_points": [inside_pt], "front_points_all": [inside_pt]}
+    c_in, l_in, r_in = ab.v1_1_enlarge_headroom_spec(c1, l1, hs, repeat_index=2, front_audit=fa_in)
+    sec_in = c_in["cycle"]["refinement"]["reduced_refinement"]["locality_v1_3"]["headroom_sectors"][0]
+    assert math.isclose(sec_in["half_width_mm"], 2.0 * l0, abs_tol=1e-12)
+    assert r_in["sector_directions"][0]["width_from_front_extent"] is False
+    out_pt = {"xy": [0.45, 0.5 + 3.0 * l0], "dist_mm": 1.4 * l0, "dist_l0": 1.4}
+    fa_out = {"extent_front_points": [inside_pt, out_pt], "front_points_all": [inside_pt, out_pt]}
+    c_out, l_out, r_out = ab.v1_1_enlarge_headroom_spec(c1, l1, hs, repeat_index=2, front_audit=fa_out)
+    sec_out = c_out["cycle"]["refinement"]["reduced_refinement"]["locality_v1_3"]["headroom_sectors"][0]
+    assert sec_out["half_width_mm"] > 2.0 * l0
+    assert math.isclose(sec_out["half_width_l0"], 3.0 + 2.0, abs_tol=1e-9)
+    assert r_out["sector_directions"][0]["width_from_front_extent"] is True
+    assert r_out["sector_directions"][0]["lateral_widening_proof"]["front_points_outside_current"] == 1
+    assert math.isclose(r_out["sector_directions"][0]["lateral_widening_proof"]["lateral_extent_l0"], 3.0, abs_tol=1e-9)
+    # monotonic remedy helper: no widening without outside points, widening with outside points, union never shrinks
+    aud_in = {"front_extent": {"front_points_all": [inside_pt]}, "hotspots": hs}
+    cw0, wa0 = ab.v1_3_widen_sectors_for_monotonic(c1, aud_in, l0)
+    assert wa0["widened_triggered"] is False
+    assert cw0["cycle"]["refinement"]["reduced_refinement"]["locality_v1_3"]["headroom_sectors"][0]["half_width_mm"] == sec0["half_width_mm"]
+    aud_out = {"front_extent": {"front_points_all": [inside_pt, out_pt]}, "hotspots": hs}
+    cw1, wa1 = ab.v1_3_widen_sectors_for_monotonic(c1, aud_out, l0)
+    assert wa1["widened_triggered"] is True and wa1["union_preserved"] is True
+    secw = cw1["cycle"]["refinement"]["reduced_refinement"]["locality_v1_3"]["headroom_sectors"][0]
+    assert secw["half_width_l0"] > sec_in["half_width_l0"] - 1e-12
+    assert len(cw1["cycle"]["refinement"]["reduced_refinement"]["locality_v1_3"]["headroom_sectors"]) == 1
+
+
+def test_15_offline_cycle3_gate_monotonic_union_headroom_locality_producer_retained():
+    rep = json.loads((PKG_DIR / "V1_3_R3_CYCLE3_OFFLINE_GATE_20270102" / "V1_3_R3_CYCLE3_OFFLINE_GATE_20270102.json").read_text())
+    assert rep["gate_pass"] is True
+    assert rep["preferred_target_headroom_l0_mult"] == 3.0 and rep["minimum_headroom_l0_mult"] == 2.5
+    assert rep["monotonic_nondecreasing"] is True and rep["headroom_gt_2p5_l0"] is True
+    assert rep["final_d50_headroom_l0"] > 2.5
+    reps = rep["repeats"]
+    assert len(reps) >= 4
+    assert abs(reps[0]["d50_headroom_l0"] - 0.8023251297432223) < 1e-9
+    for prev, cur in zip(reps, reps[1:]):
+        assert cur["mesh_hash"] != prev["mesh_hash"]
+        assert cur["refined_area_mm2"] > prev["refined_area_mm2"]
+        assert cur["d50_headroom_l0"] >= prev["d50_headroom_l0"] - 1e-9
+        assert cur["progress_hash_area_extent_headroom"] is True
+        assert cur["sector_union"]["union_box_area_mm2"] > prev["sector_union"]["union_box_area_mm2"]
+        assert cur["sector_union"]["sector_count"] == prev["sector_union"]["sector_count"] + 1
+        assert cur["headroom_nondecreasing"] is True
+        assert "sector_snapshot" in cur and len(cur["sector_snapshot"]) == cur["sector_union"]["sector_count"]
+    assert len(reps[-1]["sector_snapshot"]) >= 3
+    assert rep["final_locality_audit"]["locality_ok"] is True
+    assert rep["final_locality_audit"]["unexplained_fine_elements_count"] == 0
+    assert (PKG_DIR.parent.parent.parent / rep["old_new_image"]).is_file()
+    prod = rep["producer_py27_smoke"]
+    assert prod.get("passed") is True and prod.get("observations_update_verified") is True
+    assert prod.get("adaptive_interval_changed") is True and prod.get("monitoring_overhead_recorded") is True
+    assert "producer_source_unchanged_r2_r3" in prod
+
+
+def test_16_trigger_rollback_and_extent_invariant_unchanged():
+    cfg = _base_cfg(l0=0.01)
+    l0 = 0.01
+    obs = [{"step": "Step-2-Advance", "increment": 1, "u2_mm": 0.005,
+            "expected_tip_advance_before_next_check_mm": 0.0,
+            "hotspots": [{"component_id": 0, "tip_xy_mm": [0.6, 0.5],
+                          "d50_min_dist_to_gt_half_mm": 1.4 * l0,
+                          "d30_min_dist_to_gt_half_mm": 0.4 * l0}]}]
+    r = core.evaluate_stop_and_accept_monitor(cfg, obs)
+    assert r["stop_and_accept"] is True and math.isclose(r["predictive_margin_mm"], 1.5 * l0, rel_tol=1e-9)
+    assert core.v1_2_halved_advance_mm(0.0009) == 0.00045
+    assert core.v1_2_halved_advance_mm(core.v1_2_halved_advance_mm(0.0009)) == 0.000225
+    assert core.ROLLBACK_ADVANCE_DIVISOR == 2
+    rep = json.loads((PKG_DIR / "V1_3_R3_CYCLE3_OFFLINE_GATE_20270102" / "V1_3_R3_CYCLE3_OFFLINE_GATE_20270102.json").read_text())
+    reps = rep["repeats"]
+    for prev, rr in zip(reps, reps[1:]):
+        assert rr["progress_hash_area_extent_headroom"] is True
+        assert rr["headroom_nondecreasing"] is True and rr["headroom_changed"] is True
+        assert rr["refined_area_mm2"] > prev["refined_area_mm2"]
+        assert rr["sector_union"]["union_box_area_mm2"] > prev["sector_union"]["union_box_area_mm2"]
+        en = rr["enlargement_report"]
+        assert en["sector_union_extent"]["sector_count"] >= 1
+        assert len(rr["sector_snapshot"]) >= 1
+        for sec in rr["sector_snapshot"]:
+            assert sec["direction_xy"] and sec["angular_extent_deg"] is not None
+            assert sec["lateral_extent_l0"] is not None and sec["half_width_l0"] > 0.0

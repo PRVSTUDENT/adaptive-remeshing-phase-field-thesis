@@ -1,0 +1,76 @@
+{
+  "schema": "V1_3_R3_CASE2_CONFIG_DIFF_V1",
+  "base_r2": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_v1_3_r2_headroom_producer_resume_c1.json",
+  "base_r2_sha256": "F0BC91E7DBC5DF68D30FDFB7535A419C19C8498576614667BC8555D72DAE1352",
+  "diffs": [
+    {
+      "path": "coarse_donor.job_base",
+      "first": "AUTOC2_V1_3_R3_RESUME_C2",
+      "second": "AUTOC2_V1_3_R2_RESUME_C1"
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.audit_proven_lateral_widening_only",
+      "first": "<absent>",
+      "second": true
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.headroom_repeat_progress_required",
+      "first": [
+        "changed_mesh_hash",
+        "increased_refined_area",
+        "increased_sector_union_extent",
+        "monotonic_changed_headroom"
+      ],
+      "second": [
+        "changed_mesh_hash",
+        "increased_refined_area",
+        "increased_headroom"
+      ]
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.minimum_headroom_l0_mult",
+      "first": "<absent>",
+      "second": 2.5
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.monotonic_headroom_required",
+      "first": "<absent>",
+      "second": true
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.preserve_sector_union",
+      "first": "<absent>",
+      "second": true
+    },
+    {
+      "path": "cycle.refinement.reduced_refinement.locality_v1_3.target_headroom_l0_mult",
+      "first": "<absent>",
+      "second": 3.0
+    },
+    {
+      "path": "cycle.rollback.resume_from_accepted_cycle",
+      "first": 2,
+      "second": 1
+    },
+    {
+      "path": "cycle.rollback.resume_provenance",
+      "first": "R2 job 1432737 run_dir mode1_autodrv_c2_v1_3_locality_monitoring_accounting_r1_lq64_entryq accepted cycle2 (ACCEPTED_STOP_AND_ACCEPT; advance 0.000775 mm; u2=0.00594014 mm; endpoint RF2=0.50313375 kN; peak 0.55246385 kN; 6613 elements; locality ok unexplained0; producer live 66 obs/84.189 s overhead; healing/snap0). Cycle1 inherited R1 CAP_GOVERNED. R2 stopped FAILED_PREPROCESSING cycle3 V1_3_HEADROOM_ENLARGEMENT_NO_PROGRESS because repeat3 rotated/replaced single sector and headroom decreased 2.056->1.893*l0. R3 resumes accepted cycle2 same run_dir with union-preserving sectors (prior sectors never rotated/removed), monotonic non-decreasing headroom, internal reject/rebuild with previous union + audited lateral widening when front points outside current sector, preferred start headroom >3.0*l0 minimum >2.5*l0, h<=l0/2, locality unexplained0. Offline gate on preserved R2 cycle2 snapshot passed 0.802->1.631->2.857->2.893*l0 monotonic; no cycle1/2 state altered; mixed R1->R2->R3 lineage disclosed.",
+      "second": "R1 job 1432726 run_dir mode1_autodrv_c2_v1_3_locality_monitoring_accounting_r1_lq64_entryq accepted cycle1 (CAP_GOVERNED 0.0009 mm; u2=0.00516514 mm; RF2=0.54693609 kN; 5324 elements; d50 headroom 1.195*l0 at cycle2 start; locality audit unexplained0). R1 stopped FAILED_PREPROCESSING cycle2 because directional enlargement was not an oriented sector and producer had Python3-only syntax. R2 resumes from accepted cycle1 in same run_dir with oriented sector h<=l0/2 toward d50/d30 front+coarse boundary, max+2*l0 ahead/repeat lateral<=2*l0, required-zone/audit/headroom-distance inclusion, progress hash+refined-area+headroom enforcement, Python2.7 producer smoke-proven. No cycle1 mesh/state altered; mixed-version lineage disclosed."
+    },
+    {
+      "path": "solver.notes",
+      "first": "V1.3 R3 resume from accepted cycle2 in inherited R1/R2 run_dir: V1.3 locality unchanged + union-preserving oriented headroom sectors toward d50/d30 front/nearest coarse boundary (h<=l0/2; each repeat adds area; never rotate/remove prior sectors); headroom monotonic non-decreasing with internal reject/rebuild using prior sector retained plus audited lateral widening only for front points outside current sector; preferred >3.0*l0 minimum >2.5*l0; every repeat must change hash, refined area, sector union extent and headroom; reported direction/angular/lateral extent/area/elems/d50/d30/front coverage; V1.2 monitoring/accounting + Python2.7 producer unchanged; physics/triggers/guard/healing0/force-hold/snap/rollback/large-ceiling unchanged. Mixed R1->R2->R3 lineage disclosed.",
+      "second": "V1.3 R2 resume from accepted cycle1 in inherited R1 run_dir: V1.3 mesh locality unchanged + actual oriented headroom sector toward d50/d30 front/nearest coarse boundary (h<=l0/2, max+2*l0 ahead/repeat, lateral<=2*l0; included required refinement/audit/headroom distance; every repeat must change hash, refined area and headroom); V1.2 monitoring/accounting unchanged; fixed Python2.7 producer function + smoke mode; physics/triggers/guard/healing0/force-hold/snap/rollback/large-ceiling unchanged. Mixed R1->R2 lineage disclosed."
+    },
+    {
+      "path": "status",
+      "first": "CONFIGURED_V1_3_R3_MONOTONIC_SECTOR_UNION_RESUME_C2",
+      "second": "CONFIGURED_V1_3_R2_HEADROOM_SECTOR_PRODUCER_RESUME_C1"
+    },
+    {
+      "path": "title",
+      "first": "Case 2 V1.3 R3 MONOTONIC SECTOR-UNION RESUME FROM ACCEPTED CYCLE 2 (V1.3 locality retained; sector union preserved; monotonic headroom + audited lateral widening; cycle3+ fixed; R2->R3 lineage disclosed)",
+      "second": "Case 2 V1.3 R2 HEADROOM-SECTOR + PRODUCER-FIX RESUME FROM ACCEPTED CYCLE 1 (V1.3 locality retained; resume lineage cleanly disclosed; cycle1 R1 accepted state reused as donor, cycles2+ use R2 fixed oriented sector + Python2.7 producer)"
+    }
+  ]
+}
