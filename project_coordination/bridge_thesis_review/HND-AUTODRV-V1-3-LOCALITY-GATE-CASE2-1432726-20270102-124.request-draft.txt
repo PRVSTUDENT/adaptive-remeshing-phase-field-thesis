@@ -1,0 +1,423 @@
+[BRIDGE_HANDOFF_ID=HND-AUTODRV-V1-3-LOCALITY-GATE-CASE2-1432726-20270102-124]
+CHATGPT_SUPERVISOR_V1
+{
+  "protocol": "CHATGPT_SUPERVISOR_V1",
+  "correlation_id": "HND-AUTODRV-V1-3-LOCALITY-GATE-CASE2-1432726-20270102-124",
+  "task_id": "AUTODRV_V1_3_LOCALITY_GATE_CASE2_1432726_20270102_124",
+  "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+  "canonical_rules_sha256": "7106BF82AF869213177C40A1AACDF3336BB43DBFCA05CC1EDEBAFFD6A1444AE7",
+  "canonical_policy_sha256": "0192DC119F1908067935F4C8C62FBFCC4B6ED49384112076BB4FC8BFBB2C8C24",
+  "title": "V1.3 mesh locality gate PASSED all 4 previews; fresh Case2 V1.3 1432726 submitted once; V1.2 adaptive monitoring/accounting fixes included; images verified; monitor trial",
+  "timestamp_local": "2027-01-02T08:23:00+01:00",
+  "commit_sha": "b76e644b2cba73dc4984132ef3d60f92053eadcb",
+  "code_preview_commit_sha": "5f2ff634c0594f7bcf249b94eec7c73516bccee2",
+  "branch": "exp/autonomous-driver-v1",
+  "offline_gate": {
+    "status": "PASSED",
+    "tests": "V1.3+V1.2+V1.1 23/23 pass, pyflakes no new undefined",
+    "cases": {
+      "C2_V12_1432721_CYCLE19": {
+        "old_elems": 18923,
+        "v13_elems": 7436,
+        "reduction_pct": 60.7,
+        "zones": {
+          "tip_core": 59,
+          "narrow_wake": 1226,
+          "hole_annulus": 381,
+          "secondary_hotspot_core": 0,
+          "ring1": 961,
+          "ring2": 1021,
+          "coarse": 3788
+        },
+        "refined_area_fraction": 0.029312,
+        "fine_inside_required_pct": 44.25,
+        "fine_distance_max_l0": 8.93785,
+        "fine_distance_p95_l0": 4.14144,
+        "outside_required_fine": 2099,
+        "transition_ring_fine": 1622,
+        "closure_explained": 477,
+        "base_inherent_fine": 0,
+        "unexplained_fine": 0,
+        "locality_ok": true,
+        "growth": -11487,
+        "growth_reason": "NO_GROWTH_OR_COARSENED",
+        "transfer_check": {
+          "attempted": true,
+          "ok": true,
+          "method": "fast_idw_diagnostic_only",
+          "transferred_elems": 7436,
+          "transferred_nodes": 7121,
+          "transferred_d_min": 0.0,
+          "transferred_d_max": 1.0,
+          "transferred_d_mean": 0.13946316344828863,
+          "near_donor_d_negative_delta_gt_0p05_count": 46,
+          "d_lb_floor_ok": true,
+          "donor_rf2_kN": 0.450461,
+          "rf2_value_preserved_by_transfer": "runtime_gate_required",
+          "note": "offline geometric nodal interpolation/diagnostic only (snapshot d_node, placeholder u_disp=0/gp_h=0); no solver healing0 or force-hold pass claimed; runtime gates mandatory; accepted-history force/healing metrics shown separately"
+        },
+        "accepted_history_force_healing": {
+          "cycle": 19,
+          "attempt_id": "cycle19_att01_h0_r3",
+          "status": "ACCEPTED",
+          "rf2_hold_end_jump_pct": -0.0215,
+          "e_el_hold_end_jump_pct": -0.0125,
+          "e_fr_hold_end_jump_pct": 0.031,
+          "d_healing_count": 0,
+          "h_healing_count": 0,
+          "min_dd": -2.9103830456733704e-11,
+          "min_dh": 0.0,
+          "snap_exception_applied": false,
+          "rf2_end_kN": 0.4504613,
+          "u2_end_mm": 0.00665764,
+          "elems": 18923,
+          "severance_reached": false,
+          "coverage_guard_passed": true,
+          "path_ahead_guard_passed": true
+        }
+      },
+      "C2_V12_1432721_CYCLE25": {
+        "old_elems": 21492,
+        "v13_elems": 16241,
+        "reduction_pct": 24.43,
+        "zones": {
+          "tip_core": 33,
+          "narrow_wake": 3382,
+          "hole_annulus": 364,
+          "secondary_hotspot_core": 0,
+          "ring1": 1665,
+          "ring2": 2534,
+          "coarse": 8263
+        },
+        "refined_area_fraction": 0.051458,
+        "fine_inside_required_pct": 29.667,
+        "fine_distance_max_l0": 16.34084,
+        "fine_distance_p95_l0": 9.97368,
+        "outside_required_fine": 8959,
+        "transition_ring_fine": 3945,
+        "closure_explained": 5014,
+        "base_inherent_fine": 0,
+        "unexplained_fine": 0,
+        "locality_ok": true,
+        "growth": -5251,
+        "growth_reason": "NO_GROWTH_OR_COARSENED",
+        "transfer_check": {
+          "attempted": true,
+          "ok": true,
+          "method": "fast_idw_diagnostic_only",
+          "transferred_elems": 16241,
+          "transferred_nodes": 15865,
+          "transferred_d_min": 0.0,
+          "transferred_d_max": 1.0,
+          "transferred_d_mean": 0.188285962762674,
+          "near_donor_d_negative_delta_gt_0p05_count": 89,
+          "d_lb_floor_ok": true,
+          "donor_rf2_kN": 4e-05,
+          "rf2_value_preserved_by_transfer": "runtime_gate_required",
+          "note": "offline geometric nodal interpolation/diagnostic only (snapshot d_node, placeholder u_disp=0/gp_h=0); no solver healing0 or force-hold pass claimed; runtime gates mandatory; accepted-history force/healing metrics shown separately"
+        },
+        "accepted_history_force_healing": {
+          "cycle": 25,
+          "attempt_id": "cycle25_att01_h0_r4",
+          "status": "ACCEPTED_SNAP_EXCEPTION",
+          "rf2_hold_end_jump_pct": -99.9185,
+          "e_el_hold_end_jump_pct": -99.9424,
+          "e_fr_hold_end_jump_pct": 6.7787,
+          "d_healing_count": 0,
+          "h_healing_count": 0,
+          "min_dd": -2.9802322387695312e-08,
+          "min_dh": 0.0,
+          "snap_exception_applied": true,
+          "rf2_end_kN": 4.0387831e-05,
+          "u2_end_mm": 0.00894264,
+          "elems": 21492,
+          "severance_reached": true,
+          "coverage_guard_passed": true,
+          "path_ahead_guard_passed": true
+        }
+      },
+      "C3_SURROGATE_1432720_CYCLE39": {
+        "old_elems": 44878,
+        "v13_elems": 21357,
+        "reduction_pct": 52.41,
+        "zones": {
+          "tip_core": 44,
+          "narrow_wake": 5455,
+          "hole_annulus": 823,
+          "secondary_hotspot_core": 0,
+          "ring1": 3338,
+          "ring2": 4382,
+          "coarse": 7315
+        },
+        "refined_area_fraction": 0.076678,
+        "fine_inside_required_pct": 37.316,
+        "fine_distance_max_l0": 15.78676,
+        "fine_distance_p95_l0": 7.67199,
+        "outside_required_fine": 10620,
+        "transition_ring_fine": 6653,
+        "closure_explained": 3961,
+        "base_inherent_fine": 6,
+        "unexplained_fine": 0,
+        "locality_ok": true,
+        "growth": -23521,
+        "growth_reason": "NO_GROWTH_OR_COARSENED",
+        "transfer_check": {
+          "attempted": true,
+          "ok": true,
+          "method": "fast_idw_diagnostic_only",
+          "transferred_elems": 21357,
+          "transferred_nodes": 20269,
+          "transferred_d_min": 0.0,
+          "transferred_d_max": 1.0,
+          "transferred_d_mean": 0.21551949535434117,
+          "near_donor_d_negative_delta_gt_0p05_count": 257,
+          "d_lb_floor_ok": true,
+          "donor_rf2_kN": 0.000214,
+          "rf2_value_preserved_by_transfer": "runtime_gate_required",
+          "note": "offline geometric nodal interpolation/diagnostic only (snapshot d_node, placeholder u_disp=0/gp_h=0); no solver healing0 or force-hold pass claimed; runtime gates mandatory; accepted-history force/healing metrics shown separately"
+        },
+        "accepted_history_force_healing": {
+          "cycle": 39,
+          "attempt_id": "cycle39_att01_h0",
+          "status": "ACCEPTED_SNAP_EXCEPTION",
+          "rf2_hold_end_jump_pct": -56.0977,
+          "e_el_hold_end_jump_pct": -73.1269,
+          "e_fr_hold_end_jump_pct": 6.7313,
+          "d_healing_count": 0,
+          "h_healing_count": 0,
+          "min_dd": -1.4901161193847656e-08,
+          "min_dh": 0.0,
+          "snap_exception_applied": true,
+          "rf2_end_kN": 0.00021421373,
+          "u2_end_mm": 0.02831563,
+          "elems": 44878,
+          "severance_reached": true,
+          "coverage_guard_passed": true,
+          "path_ahead_guard_passed": true
+        }
+      },
+      "C4_REDUCED_1432672_CYCLE11": {
+        "old_elems": 13442,
+        "v13_elems": 8590,
+        "reduction_pct": 36.1,
+        "zones": {
+          "tip_core": 40,
+          "narrow_wake": 3546,
+          "hole_annulus": 0,
+          "secondary_hotspot_core": 14,
+          "ring1": 1093,
+          "ring2": 1052,
+          "coarse": 2845
+        },
+        "refined_area_fraction": 0.043059,
+        "fine_inside_required_pct": 65.253,
+        "fine_distance_max_l0": 5.22142,
+        "fine_distance_p95_l0": 2.25303,
+        "outside_required_fine": 1917,
+        "transition_ring_fine": 1773,
+        "closure_explained": 144,
+        "base_inherent_fine": 0,
+        "unexplained_fine": 0,
+        "locality_ok": true,
+        "growth": -4852,
+        "growth_reason": "NO_GROWTH_OR_COARSENED",
+        "transfer_check": {
+          "attempted": true,
+          "ok": true,
+          "method": "fast_idw_diagnostic_only",
+          "transferred_elems": 8590,
+          "transferred_nodes": 8265,
+          "transferred_d_min": 1.9173484164472754e-10,
+          "transferred_d_max": 1.0,
+          "transferred_d_mean": 0.29386565172533724,
+          "near_donor_d_negative_delta_gt_0p05_count": 177,
+          "d_lb_floor_ok": true,
+          "donor_rf2_kN": 0.001081,
+          "rf2_value_preserved_by_transfer": "runtime_gate_required",
+          "note": "offline geometric nodal interpolation/diagnostic only (snapshot d_node, placeholder u_disp=0/gp_h=0); no solver healing0 or force-hold pass claimed; runtime gates mandatory; accepted-history force/healing metrics shown separately"
+        },
+        "accepted_history_force_healing": {
+          "cycle": 11,
+          "attempt_id": "cycle11_att01_h0",
+          "status": "ACCEPTED_SNAP_EXCEPTION",
+          "rf2_hold_end_jump_pct": -7.0702,
+          "e_el_hold_end_jump_pct": -7.5199,
+          "e_fr_hold_end_jump_pct": 0.5912,
+          "d_healing_count": 0,
+          "h_healing_count": 0,
+          "min_dd": 0.0,
+          "min_dh": 0.0,
+          "snap_exception_applied": true,
+          "rf2_end_kN": 0.00108092,
+          "u2_end_mm": 0.00747007,
+          "elems": 13442,
+          "severance_reached": true,
+          "coverage_guard_passed": true,
+          "path_ahead_guard_passed": true
+        }
+      }
+    },
+    "visual": "Composite visually inspected: broad old blobs replaced by narrow tip/wake/hole/active-secondary regions; c19/c25/surrogate/Case4 mesh-only and damage previews committed and linked.",
+    "disclosure": "Offline transfer is geometric IDW diagnostic only; solver healing0/force-hold gates remain mandatory runtime; accepted history force/healing metrics shown."
+  },
+  "v1_3_implementation": {
+    "generic": true,
+    "no_hardcoded_crack_path_corridor_hole_exit": true,
+    "locality": "every cycle rebuild from raw coarse deck base + active required zones only; obsolete cores/enlargements/rings coarsened; active secondary hotspot core only while active; directional sector enlargement max+2*l0/repeat with changed hash/area/elems; locality audit per cycle fail on unexplained fine/growth",
+    "v1_2_monitoring_accounting_revision": {
+      "adaptive_probes": "min2s/max20s, predicted front movement<0.5*l0; frequent near/fast, sparse large headroom; overhead separate",
+      "ceiling_velocity": "fastest relevant hotspot velocity not primary preference",
+      "csv": "CAP_GOVERNED/cycle_cap_reason/monitoring_overhead_sec in CSV_COLUMNS",
+      "cost_rollup": "accepted count/solver seconds use accepted bool and match history; totals include donor+rejected+monitoring overhead"
+    },
+    "physics_unchanged": "trigger distances, graded safety guard, healing0, force-hold, documented snap, rejection/rollback 1/2->1/4->1/8 and large-ceiling logic unchanged; final-stage boundary band narrow max2l0 widths"
+  },
+  "case2_v1_3_submission": {
+    "job_id": "1432726.mmaster02",
+    "state_at_08_20": "R longq 00:00",
+    "config_path": "results/validation/adaptive_increment_controller_v1/autonomous_driver_configs/case2_fresh_v1_3_locality_monitoring_accounting_r1.json",
+    "config_sha256": "643C9FF1B12EFF462C23616B1B2695360D836BECBE988EADCDF2A22EBEA375C9",
+    "manifest_sha256": "ACB3C958DBFE0E1DF6CE5090C70FF8DAA1A76100B0A8EF1D1DE402084C07B72C",
+    "pbs_sha256": "9519CFC0D4DF48CC89A9B3A65EB9CE9BC0CCFE6BC1552F8BB1E9BE8223C2F099",
+    "bundle_sha256": "5EA2FC77565CC249AD0C30EF3EA3B6CD973A8016BC77B1B48EE91132B4815ADA",
+    "verify_only": "PASS_BOTH active_jobs=0",
+    "duplicate_check": "PASS_NO_ACTIVE_JOB_BEFORE_SUBMIT",
+    "submitted_once": true,
+    "step0": {
+      "base_elems": 2906,
+      "step0_elems": 6371,
+      "q4": 4995,
+      "t3": 1376,
+      "disc_elems": 1489,
+      "annulus_elems": 441,
+      "hole_checks": [
+        {
+          "cx": 0.65,
+          "cy": 0.65,
+          "r": 0.1,
+          "min_node_r": 0.09999996492254654,
+          "untouched": true
+        }
+      ],
+      "outside_union_refined_elems": 1118,
+      "images": {
+        "mesh_only": {
+          "path": "results/validation/adaptive_increment_controller_v1/V1_3_CASE2_STEP0_PREVIEW_20270102/C2_V1_3_STEP0_mesh_only.png",
+          "sha256": "3A70E5C2194A6F1986F0855B9A79ED88855079597E98FB8313FD9DC5979A2E35",
+          "bytes": 150319
+        },
+        "damage_only": {
+          "path": "results/validation/adaptive_increment_controller_v1/V1_3_CASE2_STEP0_PREVIEW_20270102/C2_V1_3_STEP0_damage_only.png",
+          "sha256": "7831C99949EEF652946A0D0CE17D44930886BFB30799618801664543B922B636",
+          "bytes": 80212
+        }
+      }
+    }
+  },
+  "image_manifest": {
+    "note": "Offline old-vs-V1.3 preview images + V1.3 damage previews; V1.3 trial Step0 images; live V1.3 cycle images will be rendered/committed after accepted cycles",
+    "items": [
+      {
+        "case_id": "C2_V12_1432721_CYCLE19",
+        "kind": "old_vs_v13_mesh_side_by_side",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_IMAGES_20270102/C2_V12_1432721_CYCLE19_OLD_vs_V13_MESH_SIDE_BY_SIDE.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/5f2ff634c0594f7bcf249b94eec7c73516bccee2/results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_IMAGES_20270102/C2_V12_1432721_CYCLE19_OLD_vs_V13_MESH_SIDE_BY_SIDE.png",
+        "sha256": "745F88F4CFE4EFCDC3A5EC7A94D434DBD4EAFD3A054C9A410208FC605AB29C17"
+      },
+      {
+        "case_id": "C2_V12_1432721_CYCLE25",
+        "kind": "old_vs_v13_mesh_side_by_side",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_IMAGES_20270102/C2_V12_1432721_CYCLE25_OLD_vs_V13_MESH_SIDE_BY_SIDE.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/5f2ff634c0594f7bcf249b94eec7c73516bccee2/results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_IMAGES_20270102/C2_V12_1432721_CYCLE25_OLD_vs_V13_MESH_SIDE_BY_SIDE.png",
+        "sha256": "515461A4FDA505D2D6784F766F1B41D7CDC49B7A3DE0D6461E9D8DCF0F77364D"
+      },
+      {
+        "case_id": "C3_SURROGATE_1432720_CYCLE39",
+        "kind": "old_vs_v13_mesh_side_by_side",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_IMAGES_20270102/C3_SURROGATE_1432720_CYCLE39_OLD_vs_V13_MESH_SIDE_BY_SIDE.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/5f2ff634c0594f7bcf249b94eec7c73516bccee2/results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_IMAGES_20270102/C3_SURROGATE_1432720_CYCLE39_OLD_vs_V13_MESH_SIDE_BY_SIDE.png",
+        "sha256": "3B3A1457D6532C68CE40439DD4FC61C439077AC7EF70835AA529583B449CCB70"
+      },
+      {
+        "case_id": "C4_REDUCED_1432672_CYCLE11",
+        "kind": "old_vs_v13_mesh_side_by_side",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_IMAGES_20270102/C4_REDUCED_1432672_CYCLE11_OLD_vs_V13_MESH_SIDE_BY_SIDE.png",
+        "url": "https://github.com/PRVSTUDENT/adaptive-remeshing-phase-field-thesis/blob/5f2ff634c0594f7bcf249b94eec7c73516bccee2/results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_IMAGES_20270102/C4_REDUCED_1432672_CYCLE11_OLD_vs_V13_MESH_SIDE_BY_SIDE.png",
+        "sha256": "A8A6156A0CCE206E492EBA238FCC4F6F24D6D60EC11912356989CB4330929B2D"
+      },
+      {
+        "case_id": "Case2 V1.2 accepted cycle19 (same preserved mesh source)",
+        "cycle": 19,
+        "kind": "v13_damage_preview",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_GEOMETRY_20270102/C2_V12_1432721_CYCLE19_V13_GEOMETRY.json",
+        "sha256": "94CCC55D5B2A5037585186616415EF10B22AB9D18BCE45D2CB460E0F794C8273",
+        "note": "nodal_interpolation_transfer_preview"
+      },
+      {
+        "case_id": "Case2 V1.2 final accepted severance cycle25",
+        "cycle": 25,
+        "kind": "v13_damage_preview",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_GEOMETRY_20270102/C2_V12_1432721_CYCLE25_V13_GEOMETRY.json",
+        "sha256": "0AB20A330AB2CEA4327E05BB2905C39AE7DD327F51E2F33053E83F5EBF24C9D0",
+        "note": "nodal_interpolation_transfer_preview"
+      },
+      {
+        "case_id": "NON-EQUIVALENT Case3 surrogate final accepted cycle39",
+        "cycle": 39,
+        "kind": "v13_damage_preview",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_GEOMETRY_20270102/C3_SURROGATE_1432720_CYCLE39_V13_GEOMETRY.json",
+        "sha256": "C92827AC0F232E4A32B12D49CE76B624F3A4836462E4F85D8A61DE740CDA77D2",
+        "note": "nodal_interpolation_transfer_preview"
+      },
+      {
+        "case_id": "Reduced Case4 final accepted cycle11",
+        "cycle": 11,
+        "kind": "v13_damage_preview",
+        "repo_path": "results/validation/adaptive_increment_controller_v1/OFFLINE_V1_3_PREVIEW_GEOMETRY_20270102/C4_REDUCED_1432672_CYCLE11_V13_GEOMETRY.json",
+        "sha256": "889E423D9651672ABFED9D2000796D11BF0B7075656C36D5E7E4691574E80B8B",
+        "note": "nodal_interpolation_transfer_preview"
+      }
+    ],
+    "link_verification": "results/validation/adaptive_increment_controller_v1/HND124_LINK_VERIFICATION_20270102.json",
+    "all_links_200": true
+  },
+  "model_used": {
+    "coordinator": "DeepSeek coordinator current Command Code session",
+    "subagents_actual": [
+      {
+        "role": "free-explorer",
+        "model": "stealth/crux-alpha:free",
+        "task": "mesh refinement pipeline"
+      },
+      {
+        "role": "free-auditor",
+        "model": "stealth/glyph-cluster:free",
+        "task": "V1.2 monitoring/accounting audit"
+      },
+      {
+        "role": "free-explorer",
+        "model": "stealth/crux-alpha:free",
+        "task": "offline fixtures/tooling"
+      },
+      {
+        "role": "free-auditor",
+        "model": "stealth/glyph-cluster:free",
+        "task": "full-case inputs inventory"
+      }
+    ]
+  },
+  "research_contract": {
+    "goal_id": "METHOD_C_NORMAL_BASELINE_RESOLUTION_V1",
+    "method": "METHOD_C",
+    "operation": "normal_baseline_diagnosis_and_rerun",
+    "numerical_uncertainty": "V1.3 offline locality reduced elements 24-61% with zero unexplained fine; Case2 V1.3 trial just started (no cycles yet); force/healing offline diagnostic only; full Case3/Case1/Case4 gated until Case2 V1.3 trial passes and harvested.",
+    "expected_numerical_result": "Case2 V1.3 remains local, advances large trigger-governed cycles, rejections<=15%, healing0/snaps disclosed, elements materially below 21,492, severs and harvests before full cases.",
+    "indicator_type": "METHOD_C_COMBINED_DRIVER",
+    "indicator_role": "METHOD_C_DRIVER",
+    "causal_evidence_status": "MISSING"
+  },
+  "review_request": {
+    "requested_decision": "Return valid CHATGPT_SUPERVISOR_V1 JSON with mandatory action. 1) Review V1.3 offline locality gate (4 cases, previews/images verified) and Case2 V1.3 fresh submission 1432726 once; confirm APPROVE CONTINUE for 10-min monitoring/30/60m trial. 2) Note adaptive monitoring/fastest hotspot/CAP CSV/cost rollup fixes included; physics unchanged. 3) Full Case3/Case1/Case4 remain blocked until Case2 V1.3 trial passes and harvest; do not submit yet. 4) Next check 08:30; report accepted/current, advance, trigger/cap, u2/RF2/peaks, elems by zone/locality audit, hotspots, rejections/share, healing/snaps, advance/hour, cost incl rejected+monitoring, memory/PBS elapsed."
+  },
+  "next_check_local": "2027-01-02T08:30:00+01:00"
+}
