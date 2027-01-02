@@ -1,0 +1,778 @@
+{
+  "schema": "V1_3_R3_1432739_STOP_HARVEST_20270102_V1",
+  "job_id": "1432739.mmaster02",
+  "model_used": "DeepSeek coordinator; no free subagents used for this harvest",
+  "pbs": {
+    "requested": "1 node / 1 CPU / 64 GB / 168 h / longq",
+    "submission_time": "2027-01-02T11:02:30+01",
+    "terminal_qstat_available": false,
+    "terminal_note": "Job no longer present in qstat at 12:42 check; PBS scheduler post-exit record not observable via qstat. Driver run_summary is terminal FAILED_PREPROCESSING.",
+    "memory_observed_qstat_f": "2210280 kb at 30 min",
+    "cpupercent_observed": "149%",
+    "cput_observed": "00:36:36 at 30 min",
+    "walltime_observed_30min": "00:30:26"
+  },
+  "driver_status": "FAILED_PREPROCESSING",
+  "phase": "terminal",
+  "termination_reason": "PREPROCESSING_FAILED_PRESERVE_FOR_REVIEW:PREPROCESSING_FAILED:RuntimeError:LOCAL_PATCH_H_GUARD_UNSATISFIED: receiver local-patch h_target not reached (centers=13, covered=11, exempt=1, uncovered=1, max_min_h_at_centers_mm=0.0026424511378661613, pending_elems=0, pending_max_h_mm=None, core_incident_coarse_nodes=None, h_allowed_mm=0.00375, iterations_used=3, cap=14, center_details=[{'center': [0.6137546055717558, 0.5522940580707081], 'status': 'COVERED', 'min_h_mm': 0.002275062340942558, 'element': 6278, 'exemption': None}, {'center': [0.6287546055717558, 0.5522940580707081], 'status': 'COVERED', 'min_h_mm': 0.00240294851173247, 'element': 4084, 'exemption': None}, {'center': [0.49109523488092205, 0.5052146692871977], 'status': 'COVERED', 'min_h_mm': 0.0026227174242800058, 'element': 4418, 'exemption': None}, {'center': [0.506095234880922, 0.5052146692871977], 'status': 'COVERED', 'min_h_mm': 0.0017929757546858228, 'element': 9009, 'exemption': None}, {'center': [0.7518886040222093, 0.6454472055111744], 'status': 'COVERED', 'min_h_mm': 0.002177138714122224, 'element': 6188, 'exemption': None}, {'center': [0.7668886040222093, 0.6454472055111744], 'status': 'COVERED', 'min_h_mm': 0.0020982099347286, 'element': 4259, 'exemption': None}, {'center': [0.7566814248558168, 0.6200365782986696], 'status': 'COVERED', 'min_h_mm': 0.002571199720225705, 'element': 4303, 'exemption': None}, {'center': [0.7716814248558168, 0.6200365782986696], 'status': 'COVERED', 'min_h_mm': 0.0023969923012988462, 'element': 4202, 'exemption': None}, {'center': [0.6437546055717558, 0.5522940580707081], 'status': 'EXPLICIT_GEOMETRY_EXEMPT', 'min_h_mm': None, 'element': None, 'exemption': 'HOLE_RIM_OR_INTERIOR'}, {'center': [0.477132353983317, 0.49973290902642703], 'status': 'UNCOVERED_NO_REMEDY', 'min_h_mm': None, 'element': None, 'exemption': None}, {'center': [0.7818886040222093, 0.6454472055111744], 'status': 'COVERED', 'min_h_mm': 0.0024814147584617673, 'element': 4246, 'exemption': None}, {'center': [0.7522865052566281, 0.667849629785361], 'status': 'COVERED', 'min_h_mm': 0.0023193703978666093, 'element': 4647, 'exemption': None}, {'center': [0.7822865052566281, 0.667849629785361], 'status': 'COVERED', 'min_h_mm': 0.0026424511378661613, 'element': 7417, 'exemption': None}])",
+  "accepted_cycles": 3,
+  "last_accepted_cycle": 3,
+  "last_accepted_label": "AUTOC2_CYCLE03_ATT01_H0_R2",
+  "severance_achieved": false,
+  "severed": false,
+  "stopped_failed": true,
+  "stopping_event": {
+    "cycle": 4,
+    "attempt_id": "cycle04_att01_h0_r2",
+    "status": "REJECTED_COVERAGE_GUARD",
+    "rejection_reason_logged": "COVERAGE_GUARD_METRICS_MISSING",
+    "failure": "LOCAL_PATCH_H_GUARD_UNSATISFIED",
+    "centers": 13,
+    "covered": 11,
+    "exempt": 1,
+    "uncovered": 1,
+    "h_allowed_mm": 0.00375,
+    "max_min_h_at_centers_mm": 0.0026424511378661613,
+    "iterations_used": 3,
+    "cap": 14,
+    "uncovered_center_xy": [
+      0.477132353983317,
+      0.49973290902642703
+    ],
+    "geometry_diagnosis": "Slit opening mesh faces are y=0.499 and y=0.501; center y=0.499733 lies 0.000733 mm above lower slit face and 0.000733 mm from any element, inside void. Nominal SLIT_BOUNDARY exemption checks |y-slit_y|<=1e-5 (0.000267 mm from centerline), so it did not exempt. Neighbor covered centers all have min h<=0.002642<0.00375; no material coverage defect.",
+    "solver_wall_sec": 0.0,
+    "driver_wall_sec": 82.406673,
+    "preprocessing_sec": 82.395008
+  },
+  "cycle3_accepted": {
+    "cycle": 3,
+    "attempt_id": "cycle03_att01_h0_r2",
+    "status": "ACCEPTED",
+    "advance_mm": 0.0009,
+    "u2_start_mm": 0.0059401429,
+    "u2_end_mm": 0.0068401429,
+    "final_rf2_kN": 0.46185131,
+    "peak_rf2_kN": 0.55246385,
+    "complete_peak_location": {
+      "attempt_id": "cycle02_att01_h0_r1",
+      "cycle": 2,
+      "increment": 23,
+      "step": 2,
+      "u2_mm": 0.00528014
+    },
+    "complete_peak_note": "complete peak remains cycle2 inherited peak 0.55246385 kN; cycle3 periodic/raw max 0.5015354 kN; cycle3 endpoint 0.46185131 kN = 83.5985% complete peak",
+    "final_rf2_pct_of_peak": 83.5985,
+    "peak_pct_of_fixed_0p544716": 101.4224,
+    "cycle_cap_reason": "CAP_GOVERNED",
+    "cap_governed": true,
+    "healing_d": 0,
+    "healing_h": 0,
+    "snaps_accepted": 0,
+    "rejected_in_cycle": 0,
+    "solver_wall_sec": 1787.946995,
+    "driver_wall_sec": 2001.671405,
+    "monitoring_overhead_live_feed_sec": 367.621871,
+    "monitoring_overhead_cost_rollup_sec": null,
+    "elems": 9039,
+    "refined_area_mm2": 0.036762,
+    "elements_by_zone": {
+      "tip_core": 790,
+      "headroom_sector": 672,
+      "narrow_wake": 748,
+      "hole_annulus": 380,
+      "secondary_hotspot_core": 0,
+      "ring1": 1224,
+      "ring2": 1309,
+      "coarse": 3916
+    },
+    "locality_ok": true,
+    "unexplained_fine_elements_count": 0,
+    "fine_h_le_l0_half_elements": 5465,
+    "fine_inside_required_pct": 47.392,
+    "tip_xy_mm": [
+      0.610746,
+      0.551258
+    ],
+    "sector_headroom_repeats": [
+      {
+        "repeat": 0,
+        "elems": 6879,
+        "d50_l0": 0.8023251297432223,
+        "d30_l0": 0.0,
+        "minimum_headroom_ok": false,
+        "headroom_ok": false,
+        "enlargement": {
+          "headroom_before_l0": 0.8023251297432223,
+          "headroom_after_l0": 1.6307972134944257,
+          "headroom_nondecreasing": true,
+          "headroom_changed": true,
+          "refined_area_after_mm2": 0.03394148,
+          "elems_before": 6879,
+          "elems_after": 8353,
+          "sector_union_count": 1,
+          "sector_union_extent": {
+            "max_half_width_l0": 4.698210896210778,
+            "max_length_l0": 11.834117153534288,
+            "sector_area_mm2": [
+              0.00625491
+            ],
+            "sector_count": 1,
+            "union_box_area_mm2": 0.0062549075427490875
+          },
+          "front_extent_summary": {
+            "d30_limiting_count": 470,
+            "d50_limiting_count": 245,
+            "front_coverage_pct": 0.0,
+            "front_covered_count": 0,
+            "front_limiting_count": 470,
+            "front_uncovered_count": 470,
+            "min_d30_l0": 0.0,
+            "min_d50_l0": 0.8023251297432223,
+            "sectors_audit": [],
+            "target_headroom_l0_mult": 3.0
+          },
+          "sector_directions": [
+            {
+              "angular_extent_deg": [
+                -41.547613444783735,
+                25.696758102730172
+              ],
+              "direction_reason": "TOWARD_D50_D30_FRONT_AND_NEAREST_COARSE_H_GT_L0_HALF_BOUNDARY",
+              "direction_xy": [
+                -0.9938157452602887,
+                -0.11104172401731155
+              ],
+              "front_forward_points": 245,
+              "front_points_outside_current": 470,
+              "h_required_mm": 0.00375,
+              "half_width_l0": 4.698210896210778,
+              "half_width_mm": 0.03523658172158083,
+              "headroom_before_l0": 0.8023251297432223,
+              "increment_ahead_l0_this_repeat": 2.0,
+              "lateral_extent_l0": 2.698210896210778,
+              "lateral_widening_proof": {
+                "front_points_outside_current": 470,
+                "lateral_extent_l0": 2.698210896210778,
+                "required_half_width_l0": 4.698210896210778,
+                "sample": [
+                  {
+                    "component": "d30",
+                    "d": 0.31272023,
+                    "dist_l0": 0.0,
+                    "dist_mm": 0.0,
+                    "xy": [
+                      0.49834153615625,
+                      0.51399356870625
+                    ]
+                  },
+                  {
+                    "component": "d30",
+                    "d": 0.31942946,
+                    "dist_l0": 0.0,
+                    "dist_mm": 0.0,
+                    "xy": [
+                      0.50283487326875,
+                      0.5161648616187501
+                    ]
+                  },
+                  {
+                    "component": "d30",
+                    "d": 0.31942946,
+                    "dist_l0": 0.2976910819914809,
+                    "dist_mm": 0.0022326831149361067,
+                    "xy": [
+                      0.5005882047125,
+                      0.5150792151625001
+                    ]
+                  },
+                  {
+                    "component": "d30",
+                    "d": 0.31942946,
+                    "dist_l0": 0.30219491471483895,
+                    "dist_mm": 0.002266461860361292,
+                    "xy": [
+                      0.505081541825,
+                      0.5172505080750001
+                    ]
+                  },
+                  {
+                    "component": "d30",
+                    "d": 0.42413353,
+                    "dist_l0": 0.40116256487161117,
+                    "dist_mm": 0.0030087192365370837,
+                    "xy": [
+                      0.5039670052859375,
+                      0.5133772697296876
+                    ]
+                  },
+                  {
+                    "component": "d30",
+                    "d": 0.42413353,
+                    "dist_l0": 0.4119935872804559,
+                    "dist_mm": 0.003089951904603419,
+                    "xy": [
+                      0.4993697688953125,
+                      0.5110797155515625
+                    ]
+                  },
+                  {
+                    "component": "d30",
+                    "d": 0.42413353,
+                    "dist_l0": 0.5021452761368544,
+                    "dist_mm": 0.0037660895710264083,
+                    "xy": [
+                      0.501668387090625,
+                      0.5122284926406251
+                    ]
+                  },
+                  {
+                    "component": "d30",
+                    "d": 0.42309289,
+                    "dist_l0": 0.5069430994897884,
+                    "dist_mm": 0.003802073246173413,
+                    "xy": [
+                      0.5062656234812499,
+                      0.51452604681875
+                    ]
+                  }
+                ]
+              },
+              "length_l0": 11.834117153534288,
+              "length_mm": 0.08875587865150716,
+              "origin_xy_mm": [
+                0.5783988908125001,
+                0.5187796577625
+              ],
+              "repeat_index": 1,
+              "required_half_width_l0": 4.698210896210778,
+              "target_xy_mm": [
+                0.5050991373031251,
+                0.510589677840625
+              ],
+              "union_history": [
+                {
+                  "added_length_l0": 2.0,
+                  "direction_xy": [
+                    -0.9938157452602887,
+                    -0.11104172401731155
+                  ],
+                  "repeat_index": 1
+                }
+              ],
+              "width_from_front_extent": true
+            }
+          ]
+        }
+      },
+      {
+        "repeat": 1,
+        "elems": 8353,
+        "d50_l0": 1.6307972134944257,
+        "d30_l0": 1.0349446103326343,
+        "minimum_headroom_ok": false,
+        "headroom_ok": false,
+        "enlargement": {
+          "headroom_before_l0": 1.6307972134944257,
+          "headroom_after_l0": 2.8572996457484203,
+          "headroom_nondecreasing": true,
+          "headroom_changed": true,
+          "refined_area_after_mm2": 0.03541896,
+          "elems_before": 8353,
+          "elems_after": 8995,
+          "sector_union_count": 2,
+          "sector_union_extent": {
+            "max_half_width_l0": 4.698210896210778,
+            "max_length_l0": 13.22957304287481,
+            "sector_area_mm2": [
+              0.00625491,
+              0.00297665
+            ],
+            "sector_count": 2,
+            "union_box_area_mm2": 0.009231561477395919
+          },
+          "front_extent_summary": {
+            "d30_limiting_count": 128,
+            "d50_limiting_count": 61,
+            "front_coverage_pct": 100.0,
+            "front_covered_count": 128,
+            "front_limiting_count": 128,
+            "front_uncovered_count": 0,
+            "min_d30_l0": 1.0349446103326343,
+            "min_d50_l0": 1.6307972134944257,
+            "sectors_audit": [
+              {
+                "angular_extent_deg": [
+                  -3.652606052376385,
+                  29.289858273189104
+                ],
+                "current_half_width_l0": 4.698210896210778,
+                "direction_xy": [
+                  -0.9938157452602888,
+                  -0.11104172401731156
+                ],
+                "front_coverage_pct": 100.0,
+                "front_points_forward": 128,
+                "front_points_outside_lateral": 0,
+                "front_points_outside_sector": 0,
+                "lateral_extent_l0": 3.4730607444859825,
+                "lateral_extent_mm": 0.026047955583644866,
+                "required_half_width_l0": 5.4730607444859825,
+                "sector_index": 0
+              }
+            ],
+            "target_headroom_l0_mult": 3.0
+          },
+          "sector_directions": [
+            {
+              "angular_extent_deg": [
+                -9.603983914129053,
+                8.861104433518332
+              ],
+              "direction_reason": "TOWARD_D50_D30_FRONT_AND_NEAREST_COARSE_H_GT_L0_HALF_BOUNDARY",
+              "direction_xy": [
+                -0.9578805164881222,
+                -0.2871670526582887
+              ],
+              "front_forward_points": 61,
+              "front_points_outside_current": 0,
+              "h_required_mm": 0.00375,
+              "half_width_l0": 2.0,
+              "half_width_mm": 0.015,
+              "headroom_before_l0": 1.6307972134944257,
+              "increment_ahead_l0_this_repeat": 2.0,
+              "lateral_extent_l0": 1.695785976103819,
+              "lateral_widening_proof": {
+                "front_points_outside_current": 0,
+                "lateral_extent_l0": 1.695785976103819,
+                "required_half_width_l0": 3.695785976103819,
+                "sample": []
+              },
+              "length_l0": 13.22957304287481,
+              "length_mm": 0.09922179782156107,
+              "origin_xy_mm": [
+                0.5783988908125001,
+                0.5187796577625
+              ],
+              "repeat_index": 2,
+              "required_half_width_l0": 3.695785976103819,
+              "target_xy_mm": [
+                0.49772447161562494,
+                0.49459393231250004
+              ],
+              "union_history": [
+                {
+                  "added_length_l0": 2.0,
+                  "direction_xy": [
+                    -0.9578805164881222,
+                    -0.2871670526582887
+                  ],
+                  "repeat_index": 2
+                }
+              ],
+              "width_from_front_extent": false
+            }
+          ]
+        }
+      },
+      {
+        "repeat": 2,
+        "elems": 8995,
+        "d50_l0": 2.8572996457484203,
+        "d30_l0": 2.1062611125174397,
+        "minimum_headroom_ok": true,
+        "headroom_ok": false,
+        "enlargement": {
+          "headroom_before_l0": 2.8572996457484203,
+          "headroom_after_l0": 2.8934692670452984,
+          "headroom_nondecreasing": true,
+          "headroom_changed": true,
+          "refined_area_after_mm2": 0.036762,
+          "elems_before": 8995,
+          "elems_after": 9039,
+          "sector_union_count": 3,
+          "sector_union_extent": {
+            "max_half_width_l0": 4.698210896210778,
+            "max_length_l0": 13.22957304287481,
+            "sector_area_mm2": [
+              0.00625491,
+              0.00297665,
+              0.0029588
+            ],
+            "sector_count": 3,
+            "union_box_area_mm2": 0.012190356877295756
+          },
+          "front_extent_summary": {
+            "d30_limiting_count": 75,
+            "d50_limiting_count": 13,
+            "front_coverage_pct": 100.0,
+            "front_covered_count": 75,
+            "front_limiting_count": 75,
+            "front_uncovered_count": 0,
+            "min_d30_l0": 2.1062611125174397,
+            "min_d50_l0": 2.8572996457484203,
+            "sectors_audit": [
+              {
+                "angular_extent_deg": [
+                  -0.23394296515831037,
+                  29.289858273189104
+                ],
+                "current_half_width_l0": 4.698210896210778,
+                "direction_xy": [
+                  -0.9938157452602888,
+                  -0.11104172401731156
+                ],
+                "front_coverage_pct": 100.0,
+                "front_points_forward": 75,
+                "front_points_outside_lateral": 0,
+                "front_points_outside_sector": 0,
+                "lateral_extent_l0": 3.4730607444859825,
+                "lateral_extent_mm": 0.026047955583644866,
+                "required_half_width_l0": 5.4730607444859825,
+                "sector_index": 0
+              },
+              {
+                "angular_extent_deg": [
+                  -10.547000476886577,
+                  18.976800761460833
+                ],
+                "current_half_width_l0": 2.0,
+                "direction_xy": [
+                  -0.9578805164881222,
+                  -0.2871670526582887
+                ],
+                "front_coverage_pct": 92.0,
+                "front_points_forward": 75,
+                "front_points_outside_lateral": 6,
+                "front_points_outside_sector": 6,
+                "lateral_extent_l0": 2.2342815527069275,
+                "lateral_extent_mm": 0.016757111645301956,
+                "required_half_width_l0": 4.2342815527069275,
+                "sector_index": 1
+              }
+            ],
+            "target_headroom_l0_mult": 3.0
+          },
+          "sector_directions": [
+            {
+              "angular_extent_deg": [
+                0.0,
+                17.34703077149393
+              ],
+              "direction_reason": "TOWARD_D50_D30_FRONT_AND_NEAREST_COARSE_H_GT_L0_HALF_BOUNDARY",
+              "direction_xy": [
+                -0.9897700040148307,
+                -0.14267213866933456
+              ],
+              "front_forward_points": 13,
+              "front_points_outside_current": 0,
+              "h_required_mm": 0.00375,
+              "half_width_l0": 2.0,
+              "half_width_mm": 0.015,
+              "headroom_before_l0": 2.8572996457484203,
+              "increment_ahead_l0_this_repeat": 2.0,
+              "lateral_extent_l0": 2.449435681378733,
+              "lateral_widening_proof": {
+                "front_points_outside_current": 0,
+                "lateral_extent_l0": 2.449435681378733,
+                "required_half_width_l0": 4.449435681378733,
+                "sample": []
+              },
+              "length_l0": 13.150201777332615,
+              "length_mm": 0.09862651332999461,
+              "origin_xy_mm": [
+                0.5783988908125001,
+                0.5187796577625
+              ],
+              "repeat_index": 3,
+              "required_half_width_l0": 4.449435681378733,
+              "target_xy_mm": [
+                0.495627876378125,
+                0.5068484842562501
+              ],
+              "union_history": [
+                {
+                  "added_length_l0": 2.0,
+                  "direction_xy": [
+                    -0.9897700040148307,
+                    -0.14267213866933456
+                  ],
+                  "repeat_index": 3
+                }
+              ],
+              "width_from_front_extent": false
+            }
+          ]
+        }
+      }
+    ],
+    "headroom_prepare_applied": true,
+    "headroom_minimum_only_accepted": true,
+    "preferred_target_l0_mult": 3.0,
+    "minimum_headroom_l0_mult": 2.5,
+    "live_feed": {
+      "observations": 140,
+      "probes": 274,
+      "overhead_sec": 367.621871,
+      "rf2_periodic_max": 0.5015354156494141,
+      "rf2_last": 0.4618512988090515,
+      "u2_last": 0.006840142887085676,
+      "intervals": [
+        2.0,
+        17.36,
+        17.5846,
+        18.165,
+        19.0678,
+        19.0885,
+        19.6713,
+        20.0
+      ]
+    }
+  },
+  "cycle1_cycle2_inherited": {
+    "cycle1": {
+      "status": "ACCEPTED",
+      "cap_governed": true,
+      "advance_mm": 0.0009,
+      "u2_mm": 0.0051651429,
+      "peak_rf2_kN": 0.54693609,
+      "elems": 5324
+    },
+    "cycle2": {
+      "status": "ACCEPTED_STOP_AND_ACCEPT",
+      "advance_mm": 0.000775,
+      "u2_mm": 0.0059401429,
+      "peak_rf2_kN": 0.55246385,
+      "elems": 6613
+    }
+  },
+  "trigger_cap": {
+    "trigger_stop_accepted_count": 1,
+    "trigger_stop_cycle": 2,
+    "cap_governed_accepted_count": 2,
+    "cap_governed_cycles": [
+      1,
+      3
+    ]
+  },
+  "rejections": {
+    "cycle_attempts_total": 4,
+    "accepted_cycle_attempts": 3,
+    "rejected_cycle_attempts": 1,
+    "rejected_share_pct_attempts": 25.0,
+    "rejected_attempt_ids": [
+      "cycle04_att01_h0_r2"
+    ],
+    "rejected_status": "REJECTED_COVERAGE_GUARD",
+    "rejected_solver_wall_sec": 0.0,
+    "rejected_preprocessing_sec": 82.395
+  },
+  "healing_snaps": {
+    "cycle1_healing_d": 0,
+    "cycle1_healing_h": 0,
+    "cycle2_healing_d": 0,
+    "cycle2_healing_h": 0,
+    "cycle3_healing_d": 0,
+    "cycle3_healing_h": 0,
+    "accepted_snaps": 0,
+    "snap_exception_evaluated": 6,
+    "documented_snap_evaluated": 6
+  },
+  "cost": {
+    "accepted_solver_wall_sec": 3250.237,
+    "coarse_donor_solver_wall_sec": 733.674,
+    "rejected_solver_wall_sec": 0.0,
+    "total_solver_wall_sec_incl_rejected": 3983.91,
+    "monitoring_overhead_sec_cost_rollup": 84.189,
+    "cycle3_monitoring_overhead_live_sec": 367.621871,
+    "monitoring_rollup_disclosure": "R3 cost/history rollup records only cycle2 monitoring overhead 84.189 s; cycle3 live producer overhead 367.622 s (140 obs/274 probes) is disclosed and not included in 84.189 s rollup.",
+    "total_solver_plus_monitoring_sec": 4068.099,
+    "total_driver_wall_sec": 4522.7758,
+    "total_driver_wall_min": 75.38,
+    "total_preprocessing_sec": 258.635,
+    "accepted_preprocessing_sec": 157.977,
+    "rejected_preprocessing_sec": 82.395,
+    "total_postprocess_sec": 280.194,
+    "rejected_share_cost_pct": 1.82,
+    "total_increments": 1045,
+    "total_iterations": 4639,
+    "cycle_breakdown": [
+      {
+        "abaqus_solve_sec": 733.673588,
+        "accepted": true,
+        "attempt_id": "coarse_donor",
+        "attempt_index": 0,
+        "cutbacks": 0,
+        "cycle": 0,
+        "d_healing_count": null,
+        "elems": 6371,
+        "h_healing_count": null,
+        "halving_level": 0,
+        "increments": 500,
+        "iterations": 617,
+        "kind": "COARSE_DONOR",
+        "postprocess_sec": 30.315721,
+        "preprocessing_sec": 18.262987,
+        "rejection_reason": "",
+        "rf2_hold_end_jump_pct": null,
+        "seq": 1,
+        "status": "ACCEPTED",
+        "total_cycle_sec": 782.262269
+      },
+      {
+        "abaqus_solve_sec": 307.539607,
+        "accepted": true,
+        "attempt_id": "cycle01_att01_h0",
+        "attempt_index": 1,
+        "cutbacks": 0,
+        "cycle": 1,
+        "d_healing_count": 0,
+        "elems": 5324,
+        "h_healing_count": 0,
+        "halving_level": 0,
+        "increments": 190,
+        "iterations": 393,
+        "kind": "CYCLE_ATTEMPT",
+        "postprocess_sec": 59.785908,
+        "preprocessing_sec": 10.326594,
+        "rejection_reason": "",
+        "rf2_hold_end_jump_pct": -0.1105,
+        "seq": 2,
+        "status": "ACCEPTED",
+        "total_cycle_sec": 377.655668
+      },
+      {
+        "abaqus_solve_sec": 1154.750033,
+        "accepted": true,
+        "attempt_id": "cycle02_att01_h0_r1",
+        "attempt_index": 1,
+        "cutbacks": 0,
+        "cycle": 2,
+        "d_healing_count": 0,
+        "elems": 6613,
+        "h_healing_count": 0,
+        "halving_level": 0,
+        "increments": 165,
+        "iterations": 1832,
+        "kind": "CYCLE_ATTEMPT",
+        "postprocess_sec": 71.023909,
+        "preprocessing_sec": 53.001385,
+        "rejection_reason": "",
+        "rf2_hold_end_jump_pct": -0.2094,
+        "seq": 3,
+        "status": "ACCEPTED_STOP_AND_ACCEPT",
+        "total_cycle_sec": 1278.779785
+      },
+      {
+        "abaqus_solve_sec": 1787.946995,
+        "accepted": true,
+        "attempt_id": "cycle03_att01_h0_r2",
+        "attempt_index": 1,
+        "cutbacks": 0,
+        "cycle": 3,
+        "d_healing_count": 0,
+        "elems": 9039,
+        "h_healing_count": 0,
+        "halving_level": 0,
+        "increments": 190,
+        "iterations": 1797,
+        "kind": "CYCLE_ATTEMPT",
+        "postprocess_sec": 119.068222,
+        "preprocessing_sec": 94.64932,
+        "rejection_reason": "",
+        "rf2_hold_end_jump_pct": -1.7132,
+        "seq": 4,
+        "status": "ACCEPTED",
+        "total_cycle_sec": 2001.671405
+      },
+      {
+        "abaqus_solve_sec": 0.0,
+        "accepted": false,
+        "attempt_id": "cycle04_att01_h0_r2",
+        "attempt_index": 1,
+        "cutbacks": null,
+        "cycle": 4,
+        "d_healing_count": null,
+        "elems": null,
+        "h_healing_count": null,
+        "halving_level": 0,
+        "increments": null,
+        "iterations": null,
+        "kind": "CYCLE_ATTEMPT",
+        "postprocess_sec": 0.0,
+        "preprocessing_sec": 82.395008,
+        "rejection_reason": "COVERAGE_GUARD_METRICS_MISSING",
+        "rf2_hold_end_jump_pct": null,
+        "seq": 5,
+        "status": "REJECTED_COVERAGE_GUARD",
+        "total_cycle_sec": 82.406673
+      }
+    ]
+  },
+  "advance_rate": {
+    "accepted_advance_total_mm": 0.002575,
+    "accepted_advance_per_total_driver_hour_mm_per_h": 0.00204963,
+    "accepted_advance_per_accepted_cycle_driver_hour_mm_per_h": 0.0025341,
+    "accepted_cycles": 3,
+    "cycle3_advance_mm": 0.0009000000000000006,
+    "note": "Cycle1 inherited R1 CAP_GOVERNED; cycle2 inherited R2 STOP_AND_ACCEPT; R3 ran cycle3 ACCEPTED CAP_GOVERNED and stopped cycle4 preprocessing."
+  },
+  "comparison_to_references": {
+    "fixed_reference_peak_kN": 0.544716,
+    "v1_2_completed_severance": {
+      "job_id": "1432721.mmaster02",
+      "accepted_cycles": 25,
+      "elems": 21492,
+      "total_driver_wall_min": 301.33,
+      "severed": true
+    },
+    "r3_vs_v1_2": {
+      "elems_delta_pct": -57.942,
+      "driver_wall_min": 75.38,
+      "note": "R3 accepted 3 cycles then stopped cycle4 preprocessing; not like-for-like completed severance."
+    }
+  },
+  "rf_u": {
+    "cumulative_csv": "C2_V1_3_R3_1432739_RF_u_FROM_0_0_WITH_DONOR_RAW.csv",
+    "rows": 857,
+    "from": "(0,0)",
+    "includes": "donor raw + cycle1 R1 + cycle2 R2 + cycle3 R3 raw increments",
+    "raw_max_rf2_kN": 0.55246385,
+    "raw_max_u2_mm": 0.0068401429,
+    "cycle3_raw_rows": 190
+  },
+  "images": {
+    "mesh_only": "results/validation/adaptive_increment_controller_v1/final_1432739_case2_v13_r3/C2_V1_3_R3_1432739_CYCLE03_ACCEPTED_mesh_only.png",
+    "damage_only": "results/validation/adaptive_increment_controller_v1/final_1432739_case2_v13_r3/C2_V1_3_R3_1432739_CYCLE03_ACCEPTED_damage_only.png",
+    "rf_u_from_0_0": "results/validation/adaptive_increment_controller_v1/final_1432739_case2_v13_r3/C2_V1_3_R3_1432739_RF_u_FROM_0_0.png",
+    "cycle4_local_patch_centers": "results/validation/adaptive_increment_controller_v1/final_1432739_case2_v13_r3/C4_LOCAL_PATCH_CENTERS_FAILURE_1432739.png"
+  },
+  "gate_decision": "FAILED_TRIAL_STOPPED_BEFORE_SEVERANCE; full Case3/Case1/Case4 remain BLOCKED; cycle4 local-patch slit-opening center requires generic geometry fix + offline gate before next Case2 trial",
+  "next_generic_fix_required": {
+    "defect": "cycle4 local patch center [0.477132,0.499733] generated inside physical slit opening between mesh faces y=0.499 and y=0.501; audit_local_patch_center_coverage SLIT_BOUNDARY exemption only accepts |y-slit_y|<=1e-5, leaving center UNCOVERED_NO_REMEDY despite no material coverage issue.",
+    "required": "Generic local-patch center geometry filter/exemption: drop or explicitly exempt centers inside physical slit/void opening derived from mesh/geometry gap (while keeping material h_target coverage strict); offline cycle3->cycle4 gate on preserved snapshot must cover 13/13 centers with 0 uncovered and monotonic headroom>2.5; producer unchanged."
+  },
+  "schema_hashes": {
+    "C2_V1_3_R3_1432739_CYCLE03_ACCEPTED_damage_only.png": "2C92410658D2A1FC425D3D6CBD559638FF1527A46D996035E198EA5612EB488A",
+    "C2_V1_3_R3_1432739_CYCLE03_ACCEPTED_mesh_only.png": "47B074B7F02FAD5EC9965F3674549B8EE1791FF06484DCF6C52B2F9841267597",
+    "C2_V1_3_R3_1432739_RF_u_FROM_0_0.png": "C640A183AA4F6A0AD3C50736C36A2854E5BE13B5292B92CB856A73F2839517B5",
+    "C2_V1_3_R3_1432739_RF_u_FROM_0_0_WITH_DONOR_RAW.csv": "CF90C988549A2F77DE1BBE938AC8F5536F4E540076F32935E9506781FB2AF7D1",
+    "c3_live_metrics_feed.json": "2AB16E91F494DE3BE4D865BBFDC82B41FC7B8FA5A3A2773DB9FCC6B5C9EDBD21",
+    "c3_mesh_damage_snapshot.json": "066AC8E426FF640D6FE9E425D12EBBB1B911D86B413AE29ACADF91F114A43D68",
+    "c3_prepare_meta.json": "842DC5F36D1A5D16133918FF396FCD26BA4C7999D48E78ECE45B35169D3F73EA",
+    "c3_rf_u_increments.csv": "2C1FA2030DE82282DABC600F096EAD3F12CA8DCCC7AB900AD555BEE728687F55",
+    "c3_uel_energy_balance.csv": "551218AE7826014CB4559AC8FCF5C936B85FCDF440E409290AFAC18E056368FD",
+    "c3_v1_3_locality_audit.json": "69001135E7AB79C64B5DC7ED0F17E832C515F71E5ABC833EE0B4976391D14D9D",
+    "C4_LOCAL_PATCH_CENTERS_FAILURE_1432739.png": "23A9BB7F8B5FBA375498B1AB79C0BE32269D637A3750410C072CEB267340FCF3",
+    "c4_local_patch_h_guard_failure.json": "8CC4D4251B260303DC5591AA09B5633F0FF37ADCD1E54642D9FC8BB28070573B",
+    "checkpoint.json": "826387DC51BCEF22CABBE3EC7CA06EE201AF82AB6E1C3186C5F892A4CF43CB63",
+    "config_snapshot.json": "A0AA497700C186A37103B692CEF88C269C4F60D3841B1245F5DE54AF01F960DD",
+    "cost_accounting.json": "70A85BA6755B12C1A75A0B3EAE2503BA6CC5220CCA0908BCB42497E01433C6A0",
+    "cycle_cost_breakdown.json": "C701CAF39E81C1C19CC6C7704864544113BAC740D937FF320AFFA44C7974822F",
+    "driver.log.jsonl": "2941C1B9C23595B70324AE4216E84686115389083B926A25813BC3EBB202A18B",
+    "full_history.json": "4A02F01FB24505A95BD9B3A700AB1B31C1DB6C172BA2C658DCE704DF39700108",
+    "manifest.json": "C58B0737321267480A402023B5520C92D07C84D03E843415C700BE9F6C47F8B3",
+    "root_cycle_cost_breakdown.csv": "7F7C43D713D9256D8B5684309C15AE2EAA0BE2E1418E2FEE2B72631DD5530260",
+    "root_full_history.csv": "39F8C603E5673CF4C9FD61E88CE7C88137F5C577E56B632DC1C528C5F304B8D0",
+    "run_summary.json": "24F265ECB7E3365F8A9D277912992D16749B8DA474F9CDC8497986AE5F829461"
+  }
+}
