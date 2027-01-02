@@ -1,0 +1,1140 @@
+{
+  "advance_mm": 0.0009,
+  "attempt_id": "cycle02_att01_h0_r1",
+  "attempt_index": 1,
+  "base_donor_attempt_id": "coarse_donor",
+  "bc_collar": {
+    "clamped_nonzero_d_nodes": 0,
+    "enabled": false,
+    "include_nodesets": [],
+    "node_count": 0,
+    "phase_dof": 3,
+    "radius_mm": 0.0
+  },
+  "conformity": {
+    "conforming_q4_t3": true,
+    "hanging_ties": 0,
+    "min_q4_jacobian": 1.2334588815098022e-07,
+    "min_t3_area": 1.0339228513345233e-06,
+    "n_nodes": 6256,
+    "n_quads": 5374,
+    "n_tris": 1239,
+    "t_junctions": 0,
+    "unexpected_interior_deg1": 0
+  },
+  "contract": {
+    "auth_id": "AUTOC2_CYCLE02_ATT01_H0_R1-AUTH-0001",
+    "auth_sha256": "3954526F8ABA60583C6BC2CD32B1156B49124F623A65F77FBDD84CBD9BA17441",
+    "conn_digest": "C124FEF6E51B39E4",
+    "d_lb_digest": "E86032FBA99FC150",
+    "exec_mode_sha256": "EDBF4D72C225A59A598E6405DAFB1E29450433F57A38B8D5CB71E0DD614407E6",
+    "mesh_sha256": "0EF3894CE8C2C74A0B31C728FFBC057D02F77D6AB393ACED9878A7238A79458E",
+    "nnode": 6256,
+    "nphys": 6613,
+    "obstacle_sha256": "11BA5D85B5245D3F6B05B86FD9282C8D7F58842266EE761A505348CAA261BACB",
+    "operation_id": "AUTONOMOUS_DRIVER_V1_CASE2_SOLVE"
+  },
+  "coverage_enlarge_level": 0,
+  "cycle": 2,
+  "d_lb_floor": {
+    "enabled": true,
+    "raised_nodes": 0,
+    "rule": "d_lb := max(transferred d_lb, transferred d)"
+  },
+  "damage_pin": {
+    "enabled": false,
+    "node_count": 0,
+    "phase_dof": 3,
+    "rule": "transferred d or d_lb >= 1-tol pinned as Dirichlet DOF3=1",
+    "saturated_tol": 0.05,
+    "value": 1.0
+  },
+  "deck_name": "AUTOC2_CYCLE02_ATT01_H0_R1.inp",
+  "deck_sha256_lower": "69e86b59abe77499ee33e416da3dd95e5d6dac26f9f504143b59906c9a6fc34b",
+  "deck_stats": {
+    "bc_collar_enabled": false,
+    "bc_collar_node_count": 0,
+    "cosine_ramp_points": null,
+    "damage_pinned_enabled": false,
+    "damage_pinned_node_count": 0,
+    "fix_bottom_u1_all": false,
+    "n_nodes": 6256,
+    "n_phys": 6613,
+    "n_quads": 5374,
+    "n_tris": 1239,
+    "rp_coords_mm": [
+      0.5,
+      1.0
+    ],
+    "step1_line_search": false,
+    "step1_time_inc_controls": [
+      20,
+      20,
+      25,
+      35,
+      30,
+      4,
+      50,
+      10
+    ],
+    "step2_dt": 0.005555555555555556,
+    "step2_extrapolation": "NO",
+    "step2_inc_limit": 325,
+    "step2_inc_limit_plan": {
+      "step2_inc_limit": 325,
+      "step2_inc_limit_minimum": 200,
+      "step2_inc_limit_policy": "max(minimum, ceil(max(num_increments,ceil(|advance|/max_du2),ceil(|u2_target|*max_amp_slope/max_du2))*safety_factor)+safety_margin)",
+      "step2_inc_limit_required": 180,
+      "step2_inc_limit_required_advance": 180,
+      "step2_inc_limit_required_amplitude": 180,
+      "step2_inc_limit_safety_factor": 1.25,
+      "step2_inc_limit_safety_margin": 100
+    },
+    "step2_line_search": false,
+    "step2_num_increments": 180,
+    "step2_ramp": "linear_hold",
+    "step2_settle_frac": 0.49,
+    "step2_subdivision": {
+      "step2_increment_subdivision_enforced": true,
+      "step2_increment_subdivision_satisfied": true,
+      "step2_max_amplitude_slope_per_time": 0.14838891924541464,
+      "step2_max_u2_increment_mm_bound": 4.9999999999999996e-06,
+      "step2_max_u2_increment_mm_requested": 5e-06,
+      "step2_num_increments": 180,
+      "step2_num_increments_base": 80
+    },
+    "u2_hold_mm": 0.0051651429,
+    "u2_target_mm": 0.0060651429
+  },
+  "distorted_repair": {
+    "deficit_after": 2139.5087,
+    "distorted_after": 21,
+    "nodes_moved": 0,
+    "sweeps_used": 1
+  },
+  "donor_attempt_id": "cycle01_att01_h0",
+  "donor_cutoff_inc": 180,
+  "donor_cutoff_step": 2,
+  "donor_rollback_halving": 0,
+  "flank_aware_transfer": {
+    "enabled": true,
+    "mechanism": "pilot._interpolate_nodal_state_nonmatching on-slit side_override",
+    "slit_a0": 0.5,
+    "slit_y": 0.5
+  },
+  "frozen_uel_sha256_untouched": "CE8D5EDCD2911DCB018BB15275271F874E7EA62B8FB48CF4A8297469A83ACDD6",
+  "h_transfer_policy": "donor_local_interpolation_cap",
+  "halving_level": 0,
+  "hole_checks": [
+    {
+      "cx": 0.6500000044387225,
+      "cy": 0.649999997872523,
+      "min_node_radius_mm": 0.09999996871859504,
+      "r": 0.0999999971737072,
+      "untouched": true
+    }
+  ],
+  "job": "AUTOC2_CYCLE02_ATT01_H0_R1",
+  "late_stage_active": false,
+  "posm_lifted_gps": 10288,
+  "receiver": {
+    "elems": 6613,
+    "hanging_ties": 0,
+    "n_nodes": 6256,
+    "q4": 5374,
+    "t3": 1239
+  },
+  "refinement": {
+    "allowed_max_level": 14,
+    "applied_refinement_levels": 3,
+    "apply_arc_snapback": true,
+    "branch": {},
+    "corridor_bounds_mm": {
+      "x_hi": 1.0,
+      "x_lo": 0.0,
+      "y_hi": 1.0,
+      "y_lo": 0.0
+    },
+    "coverage_guard_enlargement": {
+      "base_eval_radius_l0": 4.0,
+      "base_refine_radius_l0": 6.0,
+      "corridor_half_height_mm_after": null,
+      "corridor_half_height_mm_before": null,
+      "effective_eval_radius_l0": 4.0,
+      "effective_refine_radius_l0": 6.0,
+      "enabled": false,
+      "enlarge_step_l0": 4.0,
+      "guard_ahead_l0": 4.0,
+      "level": 0,
+      "rule": "coarse-ahead-only guard rejection enlarges damage-derived path-ahead refinement band; advance unchanged"
+    },
+    "cycle": 2,
+    "donor_h_guard": {
+      "after": {
+        "enabled": true,
+        "h_max_mm": 0.011400769255906823,
+        "l0_mm": 0.0075,
+        "max_allowed_h_mm": 0.015,
+        "max_h_over_target_ratio": 0.8914595028264679,
+        "mode": "reduced_refinement",
+        "passed": true,
+        "required_extra_levels": 0,
+        "target_elem_count": 2984,
+        "violating_elems": 0,
+        "worst_elements": [],
+        "zone_elem_counts": {
+          "headroom_sector": 67,
+          "hole_annulus": 423,
+          "narrow_wake": 17,
+          "ring1": 970,
+          "ring2": 807,
+          "tip_core": 700
+        }
+      },
+      "before": {
+        "enabled": true,
+        "h_max_mm": 0.024003855492164636,
+        "l0_mm": 0.0075,
+        "max_allowed_h_mm": 0.015,
+        "max_h_over_target_ratio": 5.80582482337799,
+        "mode": "reduced_refinement",
+        "note": "reduced framework guard over defined core/ring/wake/thin-annulus target zones only",
+        "passed": false,
+        "required_extra_levels": 3,
+        "target_elem_count": 83,
+        "violating_elems": 81,
+        "worst_elements": [
+          {
+            "cx": 0.505082,
+            "cy": 0.517251,
+            "eid": 636,
+            "excess_h_mm": 0.018022,
+            "h_mm": 0.021772,
+            "target_h_mm": 0.00375,
+            "zone": "tip_core"
+          },
+          {
+            "cx": 0.490777,
+            "cy": 0.48941,
+            "eid": 647,
+            "excess_h_mm": 0.015486,
+            "h_mm": 0.019236,
+            "target_h_mm": 0.00375,
+            "zone": "headroom_sector"
+          },
+          {
+            "cx": 0.632948,
+            "cy": 0.75964,
+            "eid": 520,
+            "excess_h_mm": 0.015002,
+            "h_mm": 0.022502,
+            "target_h_mm": 0.0075,
+            "zone": "ring1"
+          },
+          {
+            "cx": 0.655347,
+            "cy": 0.760452,
+            "eid": 1085,
+            "excess_h_mm": 0.014929,
+            "h_mm": 0.022429,
+            "target_h_mm": 0.0075,
+            "zone": "ring1"
+          },
+          {
+            "cx": 0.612013,
+            "cy": 0.754434,
+            "eid": 521,
+            "excess_h_mm": 0.014872,
+            "h_mm": 0.022372,
+            "target_h_mm": 0.0075,
+            "zone": "ring1"
+          },
+          {
+            "cx": 0.749564,
+            "cy": 0.699591,
+            "eid": 1083,
+            "excess_h_mm": 0.014042,
+            "h_mm": 0.021542,
+            "target_h_mm": 0.0075,
+            "zone": "ring1"
+          },
+          {
+            "cx": 0.677206,
+            "cy": 0.756471,
+            "eid": 505,
+            "excess_h_mm": 0.014036,
+            "h_mm": 0.021536,
+            "target_h_mm": 0.0075,
+            "zone": "ring1"
+          },
+          {
+            "cx": 0.533787,
+            "cy": 0.515016,
+            "eid": 1187,
+            "excess_h_mm": 0.013699,
+            "h_mm": 0.017449,
+            "target_h_mm": 0.00375,
+            "zone": "tip_core"
+          }
+        ],
+        "zone_elem_counts": {
+          "headroom_sector": 1,
+          "ring1": 40,
+          "ring2": 30,
+          "tip_core": 12
+        }
+      },
+      "enabled": true,
+      "iteration_cap": 14,
+      "iterations_used": 3,
+      "l0_mm": 0.0075,
+      "max_h_over_l0": 0.5,
+      "post_repair_passes": []
+    },
+    "final_stage_band": {
+      "cycle": 2,
+      "enabled": false,
+      "h_limit_over_l0": 0.5,
+      "hotspot_id": null,
+      "plate_right_x_mm": 1.0,
+      "rect_mm": null,
+      "threshold_x_mm": 0.85,
+      "tip_x_fraction_of_width": 0.85,
+      "tip_x_mm": 0.50238625891,
+      "triggered": false,
+      "x_start_mode": "threshold",
+      "y_extent": "same as selected tip/rightmost hotspot bbox y extent"
+    },
+    "front_x_mm": 0.50238625891,
+    "local_patch": {
+      "all_covered_or_exempt": true,
+      "center_details": [
+        {
+          "center": [
+            0.504772517825,
+            0.5023598000375
+          ],
+          "element": 5699,
+          "exemption": null,
+          "min_h_mm": 0.001129333711697901,
+          "status": "COVERED"
+        },
+        {
+          "center": [
+            0.519772517825,
+            0.5023598000375
+          ],
+          "element": 5348,
+          "exemption": null,
+          "min_h_mm": 0.0018776542390793914,
+          "status": "COVERED"
+        },
+        {
+          "center": [
+            0.4901735951395166,
+            0.5156051594708783
+          ],
+          "element": 4316,
+          "exemption": null,
+          "min_h_mm": 0.002595662206668792,
+          "status": "COVERED"
+        },
+        {
+          "center": [
+            0.5051735951395165,
+            0.5156051594708783
+          ],
+          "element": 4535,
+          "exemption": null,
+          "min_h_mm": 0.0027490573158468964,
+          "status": "COVERED"
+        },
+        {
+          "center": [
+            0.534772517825,
+            0.5023598000375
+          ],
+          "element": 5354,
+          "exemption": null,
+          "min_h_mm": 0.0018010400939351304,
+          "status": "COVERED"
+        },
+        {
+          "center": [
+            0.4857669178894438,
+            0.4875943393278951
+          ],
+          "element": 4582,
+          "exemption": null,
+          "min_h_mm": 0.002482041568188664,
+          "status": "COVERED"
+        },
+        {
+          "center": [
+            0.5157669178894438,
+            0.4875943393278951
+          ],
+          "element": 4765,
+          "exemption": null,
+          "min_h_mm": 0.001959114686375505,
+          "status": "COVERED"
+        }
+      ],
+      "centers_count": 7,
+      "core_incident_h_audit": {
+        "audit_mode": "V1_3_ACTIVE_LOCALITY_ONLY_NOT_GLOBAL_DONOR_INCIDENT",
+        "h_allowed_mm": 0.00375,
+        "note": "V1.3 replaces global donor d>=0.30 incident forcing with active required zones + locality audit + graded safety guard; exact local patch remains enforced separately.",
+        "passed": true
+      },
+      "core_incident_h_ok": true,
+      "covered_centers": 7,
+      "enabled": true,
+      "exempt_centers": 0,
+      "h_allowed_mm": 0.00375,
+      "h_at_centers_ok": true,
+      "legacy_covered_centers_poly_tol_1e8": 7,
+      "legacy_max_min_h_at_centers_mm": 0.0027490573158468964,
+      "max_min_h_at_centers_mm": 0.0027490573158468964,
+      "patch_level": 3,
+      "pending_elems_final": 0,
+      "pending_max_h_final_mm": null,
+      "radius_mm": 0.0075,
+      "refined_h_ok": true,
+      "uncovered_centers": 0
+    },
+    "marked_eids_count": 0,
+    "max_elem_d_elem": 0.6,
+    "max_level_reached": 3,
+    "max_refinement_iterations": 14,
+    "min_elem_area_mm2": 1e-05,
+    "multi_hotspot": {
+      "damage_node_threshold": null,
+      "disc_radius_l0_mult": null,
+      "disc_radius_mm": null,
+      "enabled": false,
+      "gradual_ring_count": 0,
+      "gradual_ring_width_l0_mult": 1.0,
+      "guard_margin_l0_mult": null,
+      "hotspot_count": 0,
+      "hotspot_guards": [],
+      "hotspot_outer_radius_mm": 0.0,
+      "hotspots": [],
+      "refine_radius_mm": null
+    },
+    "path_ahead_guard": {
+      "enabled": false
+    },
+    "reduced_refinement": {
+      "boundary_bands": [],
+      "core_incident_h_audit": {
+        "audit_mode": "V1_3_ACTIVE_LOCALITY_ONLY_NOT_GLOBAL_DONOR_INCIDENT",
+        "h_allowed_mm": 0.00375,
+        "note": "V1.3 replaces global donor d>=0.30 incident forcing with active required zones + locality audit + graded safety guard; exact local patch remains enforced separately.",
+        "passed": true
+      },
+      "enabled": true,
+      "guard_after": {
+        "enabled": true,
+        "h_max_mm": 0.011400769255906823,
+        "l0_mm": 0.0075,
+        "max_allowed_h_mm": 0.015,
+        "max_h_over_target_ratio": 0.8914595028264679,
+        "mode": "reduced_refinement",
+        "passed": true,
+        "required_extra_levels": 0,
+        "target_elem_count": 2984,
+        "violating_elems": 0,
+        "worst_elements": [],
+        "zone_elem_counts": {
+          "headroom_sector": 67,
+          "hole_annulus": 423,
+          "narrow_wake": 17,
+          "ring1": 970,
+          "ring2": 807,
+          "tip_core": 700
+        }
+      },
+      "iterations_used": 3,
+      "l0_mm": 0.0075,
+      "parameters": {
+        "directional": {
+          "ahead_l0_mult": 12.0,
+          "behind_l0_mult": 1.0,
+          "core_damage_threshold": 0.3,
+          "core_h_over_l0": 0.5,
+          "lateral_l0_mult": 2.0
+        },
+        "graded": {
+          "ring1_h_over_l0": 1.0,
+          "ring1_width_l0_mult": 1.0,
+          "ring2_h_over_l0": 2.0,
+          "ring2_width_l0_mult": 2.0
+        },
+        "narrow_wake": {
+          "coarsening_enabled": false,
+          "fine_margin_l0_mult": 1.5,
+          "mature_damage_threshold": 0.5,
+          "wake_half_width_l0_mult": 1.5
+        },
+        "separate_hotspots": {
+          "connect_only_if_damage_bridges": true,
+          "enabled": true
+        },
+        "thin_hole_annulus": {
+          "active_pockets": 1,
+          "core_h_over_l0": 0.5,
+          "downgrade_after_arrival": false,
+          "downgraded_pockets": 0,
+          "ring1_width_l0_mult": 0.5,
+          "ring2_width_l0_mult": 1.0,
+          "v4_never_downgrade": false,
+          "width_l0_mult": 0.5
+        }
+      },
+      "pockets_v2": [
+        {
+          "active": true,
+          "r": 0.1,
+          "x": 0.65,
+          "y": 0.65
+        }
+      ],
+      "policy": "direction_graded_narrow_wake_thin_annulus_separate_hotspots",
+      "rebuild_from_base_step0": false,
+      "separate_hotspot_components": 1,
+      "tip_x_mm": 0.50238625891,
+      "tip_y_mm": 0.50142989679,
+      "v2_enabled": false,
+      "v2_width_scale": 1.0,
+      "wake_coarsening_enabled": false,
+      "zone_elem_counts": {
+        "annulus": 423,
+        "core": 0,
+        "local_patch": 366,
+        "outside_target_coarse": 3629,
+        "ring1": 970,
+        "ring2": 807,
+        "strict_core_incident": 0,
+        "total": 6613,
+        "transition": 1777,
+        "wake": 0
+      },
+      "zone_elem_counts_raw": {
+        "headroom_sector": 67,
+        "hole_annulus": 423,
+        "narrow_wake": 17,
+        "ring1": 970,
+        "ring2": 807,
+        "tip_core": 700
+      }
+    },
+    "refinement_iteration_cap": 14,
+    "refinement_iterations": [
+      {
+        "core_incident_pending_elems": 0,
+        "core_incident_pending_max_h_mm": null,
+        "elems_after": 3555,
+        "h_guard_passed": false,
+        "h_max_after_mm": null,
+        "h_target_seeds": 82,
+        "iteration": 1,
+        "local_patch_pending_elems": 32,
+        "local_patch_pending_max_h_mm": 0.011325023028355691,
+        "marked_eids_count": 0,
+        "reduced_guard_violating_elems": null,
+        "reduced_zone_elem_counts": null,
+        "seeds": 82
+      },
+      {
+        "core_incident_pending_elems": 0,
+        "core_incident_pending_max_h_mm": null,
+        "elems_after": 4781,
+        "h_guard_passed": false,
+        "h_max_after_mm": null,
+        "h_target_seeds": 147,
+        "iteration": 2,
+        "local_patch_pending_elems": 71,
+        "local_patch_pending_max_h_mm": 0.005646195403816697,
+        "marked_eids_count": 0,
+        "reduced_guard_violating_elems": null,
+        "reduced_zone_elem_counts": null,
+        "seeds": 147
+      },
+      {
+        "core_incident_pending_elems": 0,
+        "core_incident_pending_max_h_mm": null,
+        "elems_after": 6613,
+        "h_guard_passed": false,
+        "h_max_after_mm": null,
+        "h_target_seeds": 291,
+        "iteration": 3,
+        "local_patch_pending_elems": 0,
+        "local_patch_pending_max_h_mm": null,
+        "marked_eids_count": 0,
+        "reduced_guard_violating_elems": null,
+        "reduced_zone_elem_counts": null,
+        "seeds": 291
+      }
+    ],
+    "refinement_iterations_used": 3,
+    "same_mesh_continuation": false,
+    "selected_info": {},
+    "strategy": "red_green_current",
+    "tip_xy_mm": [
+      0.50238625891,
+      0.50142989679
+    ],
+    "v1_1_start_headroom_audit": {
+      "applied": true,
+      "attempts": [
+        {
+          "elems": 5352,
+          "enlargement": {
+            "ahead_l0_mult": 8.0,
+            "all_three_progress_hash_area_headroom": true,
+            "candidate_coords": 2,
+            "direction": "SECTOR_DIRECTIONAL_TO_BOUNDARY_OR_HOTSPOT",
+            "elems_after": 5742,
+            "elems_before": 5352,
+            "elems_increased": true,
+            "extra_l0": 2.0,
+            "headroom_after_l0": 1.644714473224268,
+            "headroom_before_l0": 1.1951676722389408,
+            "headroom_increased": true,
+            "headroom_sectors": [
+              {
+                "direction_reason": "TOWARD_D50_D30_FRONT_AND_NEAREST_COARSE_H_GT_L0_HALF_BOUNDARY",
+                "direction_xy": [
+                  -0.7406060274436822,
+                  0.6719395152199994
+                ],
+                "h_required_mm": 0.00375,
+                "half_width_l0": 2.0,
+                "half_width_mm": 0.015,
+                "headroom_before_l0": 1.1951676722389408,
+                "increment_ahead_l0_this_repeat": 2.0,
+                "length_l0": 2.628284070884283,
+                "length_mm": 0.01971213053163212,
+                "origin_xy_mm": [
+                  0.504772517825,
+                  0.5023598000375
+                ],
+                "repeat_index": 1,
+                "target_xy_mm": [
+                  0.5012826855511718,
+                  0.5055260667425783
+                ]
+              }
+            ],
+            "lateral_l0_mult": 2.0,
+            "lateral_unchanged_v1_3": true,
+            "local_patch_radius_l0_mult": 1.0,
+            "mesh_area_after_mm2": 0.967587,
+            "mesh_area_before_mm2": 0.967587,
+            "mesh_area_increased": false,
+            "mesh_hash_after": "8811BEDC70E84C4B21711D7FBDB5CF7749CDA94019B24270378275E403B92CAA",
+            "mesh_hash_before": "38BDD2A9A244A9ADF6508FAAAF9C39436FCF4BB366FC7922E68060B4D9D997CF",
+            "mesh_hash_changed": true,
+            "patch_centers": 4,
+            "patch_level": 1,
+            "refined_area_after_mm2": 0.02708882,
+            "refined_area_before_mm2": 0.02545643,
+            "refined_area_increased": true,
+            "repeat_index": 1,
+            "sector_ahead_increment_l0": 2.0,
+            "sector_count": 1,
+            "sector_directions": [
+              {
+                "direction_reason": "TOWARD_D50_D30_FRONT_AND_NEAREST_COARSE_H_GT_L0_HALF_BOUNDARY",
+                "direction_xy": [
+                  -0.7406060274436822,
+                  0.6719395152199994
+                ],
+                "h_required_mm": 0.00375,
+                "half_width_l0": 2.0,
+                "half_width_mm": 0.015,
+                "headroom_before_l0": 1.1951676722389408,
+                "increment_ahead_l0_this_repeat": 2.0,
+                "length_l0": 2.628284070884283,
+                "length_mm": 0.01971213053163212,
+                "origin_xy_mm": [
+                  0.504772517825,
+                  0.5023598000375
+                ],
+                "repeat_index": 1,
+                "target_xy_mm": [
+                  0.5012826855511718,
+                  0.5055260667425783
+                ]
+              }
+            ],
+            "sector_max_lateral_l0_mult": 2.0,
+            "v1_3_sector_based": true,
+            "whole_perimeter_enlargement": false
+          },
+          "explicit_geometry_exemption": false,
+          "graded_safety_safe": true,
+          "headroom_ok": false,
+          "headroom_reasons": [
+            "HS0_HEADROOM_NOT_GT_2.50L0"
+          ],
+          "hotspots": [
+            {
+              "component_id": 0,
+              "d30_closest_xy_mm": [
+                0.5050991373031251,
+                0.510589677840625
+              ],
+              "d30_l0": 0.8023251297432223,
+              "d30_min_dist_mm": 0.0060174384730741675,
+              "d30_reaches": false,
+              "d50_closest_xy_mm": [
+                0.5012826855511718,
+                0.5055260667425783
+              ],
+              "d50_l0": 1.1951676722389408,
+              "d50_min_dist_mm": 0.008963757541792057,
+              "headroom_ok": false,
+              "insufficient": true,
+              "tip_near_hole": false,
+              "tip_xy_mm": [
+                0.504772517825,
+                0.5023598000375
+              ]
+            }
+          ],
+          "insufficient": true,
+          "insufficient_reasons": [
+            "HS0_D50_1.195L0_LE_1.500L0"
+          ],
+          "mesh_changed_from_previous": true,
+          "mesh_changed_vs_donor": true,
+          "mesh_hash": "38BDD2A9A244A9ADF6508FAAAF9C39436FCF4BB366FC7922E68060B4D9D997CF",
+          "repeat_index": 0,
+          "tip_near_hole": false
+        },
+        {
+          "elems": 5742,
+          "enlargement": {
+            "ahead_l0_mult": 12.0,
+            "all_three_progress_hash_area_headroom": true,
+            "candidate_coords": 2,
+            "direction": "SECTOR_DIRECTIONAL_TO_BOUNDARY_OR_HOTSPOT",
+            "elems_after": 6613,
+            "elems_before": 5742,
+            "elems_increased": true,
+            "extra_l0": 4.0,
+            "headroom_after_l0": 2.8701067878587576,
+            "headroom_before_l0": 1.644714473224268,
+            "headroom_increased": true,
+            "headroom_sectors": [
+              {
+                "direction_reason": "TOWARD_D50_D30_FRONT_AND_NEAREST_COARSE_H_GT_L0_HALF_BOUNDARY",
+                "direction_xy": [
+                  -0.7406060274436822,
+                  0.6719395152199994
+                ],
+                "h_required_mm": 0.00375,
+                "half_width_l0": 2.0,
+                "half_width_mm": 0.015,
+                "headroom_before_l0": 1.1951676722389408,
+                "increment_ahead_l0_this_repeat": 2.0,
+                "length_l0": 2.628284070884283,
+                "length_mm": 0.01971213053163212,
+                "origin_xy_mm": [
+                  0.504772517825,
+                  0.5023598000375
+                ],
+                "repeat_index": 1,
+                "target_xy_mm": [
+                  0.5012826855511718,
+                  0.5055260667425783
+                ]
+              },
+              {
+                "direction_reason": "TOWARD_D50_D30_FRONT_AND_NEAREST_COARSE_H_GT_L0_HALF_BOUNDARY",
+                "direction_xy": [
+                  -0.789687816641245,
+                  -0.6135088852236645
+                ],
+                "h_required_mm": 0.00375,
+                "half_width_l0": 2.0,
+                "half_width_mm": 0.015,
+                "headroom_before_l0": 1.644714473224268,
+                "increment_ahead_l0_this_repeat": 2.0,
+                "length_l0": 3.2089642742439834,
+                "length_mm": 0.024067232056829875,
+                "origin_xy_mm": [
+                  0.504772517825,
+                  0.5023598000375
+                ],
+                "repeat_index": 2,
+                "target_xy_mm": [
+                  0.4976122351390625,
+                  0.49679697260625005
+                ]
+              }
+            ],
+            "lateral_l0_mult": 2.0,
+            "lateral_unchanged_v1_3": true,
+            "local_patch_radius_l0_mult": 1.0,
+            "mesh_area_after_mm2": 0.967587,
+            "mesh_area_before_mm2": 0.967587,
+            "mesh_area_increased": false,
+            "mesh_hash_after": "0EFB2277829E7FECEBB1D44FAB7066EA555353521639BD148A714A7E738C47E6",
+            "mesh_hash_before": "8811BEDC70E84C4B21711D7FBDB5CF7749CDA94019B24270378275E403B92CAA",
+            "mesh_hash_changed": true,
+            "patch_centers": 7,
+            "patch_level": 3,
+            "refined_area_after_mm2": 0.02874043,
+            "refined_area_before_mm2": 0.02708882,
+            "refined_area_increased": true,
+            "repeat_index": 2,
+            "sector_ahead_increment_l0": 2.0,
+            "sector_count": 2,
+            "sector_directions": [
+              {
+                "direction_reason": "TOWARD_D50_D30_FRONT_AND_NEAREST_COARSE_H_GT_L0_HALF_BOUNDARY",
+                "direction_xy": [
+                  -0.789687816641245,
+                  -0.6135088852236645
+                ],
+                "h_required_mm": 0.00375,
+                "half_width_l0": 2.0,
+                "half_width_mm": 0.015,
+                "headroom_before_l0": 1.644714473224268,
+                "increment_ahead_l0_this_repeat": 2.0,
+                "length_l0": 3.2089642742439834,
+                "length_mm": 0.024067232056829875,
+                "origin_xy_mm": [
+                  0.504772517825,
+                  0.5023598000375
+                ],
+                "repeat_index": 2,
+                "target_xy_mm": [
+                  0.4976122351390625,
+                  0.49679697260625005
+                ]
+              }
+            ],
+            "sector_max_lateral_l0_mult": 2.0,
+            "v1_3_sector_based": true,
+            "whole_perimeter_enlargement": false
+          },
+          "explicit_geometry_exemption": false,
+          "graded_safety_safe": true,
+          "headroom_ok": false,
+          "headroom_reasons": [
+            "HS0_HEADROOM_NOT_GT_2.50L0"
+          ],
+          "hotspots": [
+            {
+              "component_id": 0,
+              "d30_closest_xy_mm": [
+                0.494999997325,
+                0.5009999871
+              ],
+              "d30_l0": 1.3597385618039934,
+              "d30_min_dist_mm": 0.01019803921352995,
+              "d30_reaches": false,
+              "d50_closest_xy_mm": [
+                0.4976122351390625,
+                0.49679697260625005
+              ],
+              "d50_l0": 1.644714473224268,
+              "d50_min_dist_mm": 0.01233535854918201,
+              "headroom_ok": false,
+              "insufficient": false,
+              "tip_near_hole": false,
+              "tip_xy_mm": [
+                0.504772517825,
+                0.5023598000375
+              ]
+            }
+          ],
+          "insufficient": false,
+          "insufficient_reasons": [],
+          "mesh_changed_from_previous": true,
+          "mesh_changed_vs_donor": true,
+          "mesh_hash": "8811BEDC70E84C4B21711D7FBDB5CF7749CDA94019B24270378275E403B92CAA",
+          "repeat_index": 1,
+          "tip_near_hole": false
+        },
+        {
+          "elems": 6613,
+          "explicit_geometry_exemption": false,
+          "graded_safety_safe": true,
+          "headroom_ok": true,
+          "headroom_reasons": [],
+          "hotspots": [
+            {
+              "component_id": 0,
+              "d30_closest_xy_mm": [
+                0.5088986009562501,
+                0.4919614084125
+              ],
+              "d30_l0": 2.2096529523609814,
+              "d30_min_dist_mm": 0.01657239714270736,
+              "d30_reaches": false,
+              "d50_closest_xy_mm": [
+                0.5044343806906251,
+                0.49636461773124996
+              ],
+              "d50_l0": 2.8701067878587576,
+              "d50_min_dist_mm": 0.02152580090894068,
+              "headroom_ok": true,
+              "insufficient": false,
+              "tip_near_hole": false,
+              "tip_xy_mm": [
+                0.504772517825,
+                0.5023598000375
+              ]
+            }
+          ],
+          "insufficient": false,
+          "insufficient_reasons": [],
+          "mesh_changed_from_previous": true,
+          "mesh_changed_vs_donor": true,
+          "mesh_hash": "0EFB2277829E7FECEBB1D44FAB7066EA555353521639BD148A714A7E738C47E6",
+          "repeat_index": 2,
+          "tip_near_hole": false
+        }
+      ],
+      "exemption_applied": false,
+      "schema": "V1_1_START_HEADROOM_APPROVED_V1"
+    },
+    "v1_3_locality_audit": {
+      "allowed_unexplained_fine": 0,
+      "base_mesh_inherent_fine_elements_count": 0,
+      "conforming_closure_explained_fine_elements_count": 128,
+      "cycle": 2,
+      "element_growth": null,
+      "element_growth_reason": "NO_PREVIOUS_CYCLE_REFERENCE",
+      "elements_by_zone": {
+        "coarse": 3629,
+        "headroom_sector": 67,
+        "hole_annulus": 423,
+        "narrow_wake": 17,
+        "ring1": 970,
+        "ring2": 807,
+        "secondary_hotspot_core": 0,
+        "tip_core": 700
+      },
+      "enabled": true,
+      "failure_reasons": [],
+      "fine_area_fraction": 0.014643,
+      "fine_distance_to_required_mm": {
+        "max": 0.0804054,
+        "max_l0": 10.72071,
+        "p95": 0.0221477,
+        "p95_l0": 2.95303
+      },
+      "fine_h_le_l0_half_elements": 2598,
+      "fine_inside_required_elements": 1207,
+      "fine_inside_required_pct": 46.459,
+      "growth_evidence": {
+        "active_secondary_count": 0,
+        "crack_or_hotspot_advance_evidence": true,
+        "current_accepted_cycle": 1,
+        "current_donor_total_elems": 5324,
+        "headroom_enlargement_repeat": 2,
+        "initial_cycle_or_no_previous": true,
+        "new_secondary_or_hotspot": true,
+        "previous_accepted_cycle": null,
+        "previous_total_elems": null,
+        "secondary_component_count_current": 2,
+        "secondary_component_count_previous": 0,
+        "tip_move_from_previous_l0": 0.0,
+        "tip_move_from_previous_mm": 0.0
+      },
+      "growth_explained": true,
+      "locality_ok": true,
+      "outside_required_fine_elements_count": 1391,
+      "previous_total_elems": null,
+      "raw_query_zone_counts": {
+        "coarse": 3629,
+        "headroom_sector": 67,
+        "hole_annulus": 423,
+        "narrow_wake": 17,
+        "ring1": 970,
+        "ring2": 807,
+        "tip_core": 700
+      },
+      "refined_area_fraction": 0.02874,
+      "refined_area_mm2": 0.02874,
+      "schema": "V1_3_MESH_LOCALITY_AUDIT_V1",
+      "total_elements": 6613,
+      "transition_ring_fine_elements_count": 1263,
+      "unexplained_fine_elements_count": 0,
+      "unexplained_fine_examples": []
+    },
+    "zz_proxy": {
+      "max": null,
+      "selected_top_count": 0
+    },
+    "zz_top_count": 150,
+    "zz_top_frac": 0.02
+  },
+  "rollback_monotonic_donor_end_hold": true,
+  "schema": "AUTONOMOUS_DRIVER_PREPARE_META_V1",
+  "step2_num_increments": 180,
+  "step2_settle_frac": 0.49,
+  "step2_subdivision": {
+    "step2_increment_subdivision_enforced": true,
+    "step2_increment_subdivision_satisfied": true,
+    "step2_max_amplitude_slope_per_time": 0.14838891924541464,
+    "step2_max_u2_increment_mm_bound": 4.9999999999999996e-06,
+    "step2_max_u2_increment_mm_requested": 5e-06,
+    "step2_num_increments": 180,
+    "step2_num_increments_base": 80
+  },
+  "stepping_decision": null,
+  "transfer_d_policy": "plain_donor_interpolation",
+  "transfer_max_preserving": false,
+  "u2_hold_mm": 0.0051651429,
+  "u2_target_mm": 0.0060651429,
+  "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+  "upgrade": {
+    "conforming_q4_t3": true,
+    "donor_h_guard": {
+      "after": {
+        "enabled": true,
+        "h_max_mm": 0.011400769255906823,
+        "l0_mm": 0.0075,
+        "max_allowed_h_mm": 0.015,
+        "max_h_over_target_ratio": 0.8914595028264679,
+        "mode": "reduced_refinement",
+        "passed": true,
+        "required_extra_levels": 0,
+        "target_elem_count": 2984,
+        "violating_elems": 0,
+        "worst_elements": [],
+        "zone_elem_counts": {
+          "headroom_sector": 67,
+          "hole_annulus": 423,
+          "narrow_wake": 17,
+          "ring1": 970,
+          "ring2": 807,
+          "tip_core": 700
+        }
+      },
+      "before": {
+        "enabled": true,
+        "h_max_mm": 0.024003855492164636,
+        "l0_mm": 0.0075,
+        "max_allowed_h_mm": 0.015,
+        "max_h_over_target_ratio": 5.80582482337799,
+        "mode": "reduced_refinement",
+        "note": "reduced framework guard over defined core/ring/wake/thin-annulus target zones only",
+        "passed": false,
+        "required_extra_levels": 3,
+        "target_elem_count": 83,
+        "violating_elems": 81,
+        "worst_elements": [
+          {
+            "cx": 0.505082,
+            "cy": 0.517251,
+            "eid": 636,
+            "excess_h_mm": 0.018022,
+            "h_mm": 0.021772,
+            "target_h_mm": 0.00375,
+            "zone": "tip_core"
+          },
+          {
+            "cx": 0.490777,
+            "cy": 0.48941,
+            "eid": 647,
+            "excess_h_mm": 0.015486,
+            "h_mm": 0.019236,
+            "target_h_mm": 0.00375,
+            "zone": "headroom_sector"
+          },
+          {
+            "cx": 0.632948,
+            "cy": 0.75964,
+            "eid": 520,
+            "excess_h_mm": 0.015002,
+            "h_mm": 0.022502,
+            "target_h_mm": 0.0075,
+            "zone": "ring1"
+          },
+          {
+            "cx": 0.655347,
+            "cy": 0.760452,
+            "eid": 1085,
+            "excess_h_mm": 0.014929,
+            "h_mm": 0.022429,
+            "target_h_mm": 0.0075,
+            "zone": "ring1"
+          },
+          {
+            "cx": 0.612013,
+            "cy": 0.754434,
+            "eid": 521,
+            "excess_h_mm": 0.014872,
+            "h_mm": 0.022372,
+            "target_h_mm": 0.0075,
+            "zone": "ring1"
+          },
+          {
+            "cx": 0.749564,
+            "cy": 0.699591,
+            "eid": 1083,
+            "excess_h_mm": 0.014042,
+            "h_mm": 0.021542,
+            "target_h_mm": 0.0075,
+            "zone": "ring1"
+          },
+          {
+            "cx": 0.677206,
+            "cy": 0.756471,
+            "eid": 505,
+            "excess_h_mm": 0.014036,
+            "h_mm": 0.021536,
+            "target_h_mm": 0.0075,
+            "zone": "ring1"
+          },
+          {
+            "cx": 0.533787,
+            "cy": 0.515016,
+            "eid": 1187,
+            "excess_h_mm": 0.013699,
+            "h_mm": 0.017449,
+            "target_h_mm": 0.00375,
+            "zone": "tip_core"
+          }
+        ],
+        "zone_elem_counts": {
+          "headroom_sector": 1,
+          "ring1": 40,
+          "ring2": 30,
+          "tip_core": 12
+        }
+      },
+      "enabled": true,
+      "iteration_cap": 14,
+      "iterations_used": 3,
+      "l0_mm": 0.0075,
+      "max_h_over_l0": 0.5,
+      "post_repair_passes": []
+    },
+    "features": [],
+    "hanging_ties": 0,
+    "iteration_cap": 100,
+    "max_d_cutoff_threshold": 0.3,
+    "path_ahead_guard": {
+      "enabled": false
+    },
+    "refinement_ratio": 1.25,
+    "rollback_monotonic_donor_end_hold": true,
+    "rollback_policy": "half_advance",
+    "schema": null,
+    "step2_ramp": "linear_hold",
+    "uel_sha256": "3DCE168BB5658DB6D8A2A150DD84772459B91E7FF4ABB806834942FD24CF8E35",
+    "zz_proxy": {
+      "max": null,
+      "selected_top_count": 0
+    }
+  }
+}
