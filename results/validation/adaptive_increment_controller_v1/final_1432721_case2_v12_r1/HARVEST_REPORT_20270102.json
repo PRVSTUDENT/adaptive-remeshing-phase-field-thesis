@@ -1,0 +1,206 @@
+{
+  "schema": "FINAL_OVERNIGHT_HARVEST_REPORT_20270102_V1",
+  "job_id": "1432721.mmaster02",
+  "case_label": "Case2 V1.2 trigger-governed R1",
+  "final_dir": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1",
+  "pbs_terminal": {
+    "job_state": "F",
+    "Exit_status": "0",
+    "resources_used.walltime": "02:47:25",
+    "resources_used.cput": "03:44:18",
+    "resources_used.mem": "18872184kb",
+    "obittime": "Sat",
+    "comment_tail": "see PBS_QSTAT_X_F_FINAL.txt"
+  },
+  "driver_status": "COMPLETED_SEVERANCE",
+  "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+  "severed": true,
+  "stopped_failed": false,
+  "accepted_cycles": 25,
+  "attempts": 26,
+  "current_cycle_checkpoint": 25,
+  "last_accepted_attempt": "cycle25_att01_h0_r4",
+  "last_accepted_status": "ACCEPTED_SNAP_EXCEPTION",
+  "peaks_kN": {
+    "complete": 0.55132741,
+    "endpoint": 0.54712721,
+    "endpoint_pct_complete": 99.2382
+  },
+  "terminal": {
+    "u2_mm": 0.00894264,
+    "rf2_kN": 4.0387831e-05,
+    "rf2_pct_of_peak": 0.0073,
+    "elem_count": 21492,
+    "q4": 14278,
+    "t3": 7214,
+    "nodes": 18174,
+    "primary_tip_xy_mm": [
+      0.60824912202,
+      0.55913271415
+    ],
+    "tip_max_x_mm": 1.0,
+    "severance_reached": true,
+    "snap_reasons": [
+      "RF2_HOLD_JUMP_-99.9185PCT_OUTSIDE_PM5PCT"
+    ]
+  },
+  "path_exit": {
+    "primary_tip_xy_mm": [
+      0.60824912202,
+      0.55913271415
+    ],
+    "tip_max_x_mm": 1.0,
+    "tip_to_hole_rim_mm": -3.739887385889595e-09,
+    "holes": [
+      [
+        0.65,
+        0.65,
+        0.1
+      ]
+    ],
+    "note": "tip_max_x reaches right specimen boundary at severance; primary tip component may remain at hole rim"
+  },
+  "trigger_cap": {
+    "trigger_count": 17,
+    "cap_governed_count": 2,
+    "trigger_cycles": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      21,
+      22,
+      23,
+      24
+    ],
+    "cap_governed_cycles": [
+      20,
+      25
+    ],
+    "legacy_job_no_stop_accept_trigger": false
+  },
+  "rejections": {
+    "count": 1,
+    "attempt_share_pct": 3.85,
+    "rejected_solver_wall_sec": 929.653,
+    "rejected_cost_share_pct": 5.79,
+    "details": [
+      {
+        "cycle": 22,
+        "attempt_id": "cycle22_att01_h0_r4",
+        "status": "REJECTED_GATE_BREACH",
+        "reasons": [
+          "RF2_HOLD_JUMP_-10.0471PCT_OUTSIDE_PM5PCT"
+        ],
+        "advance_mm": 0.0009,
+        "halving_level": 0,
+        "donor_attempt_id": "cycle21_att01_h0_r4",
+        "elems": 20149
+      }
+    ]
+  },
+  "healing_snaps": {
+    "d_healing_count_total": 0,
+    "h_healing_count_total": 0,
+    "snap_count": 4,
+    "snap_cycles": [
+      22,
+      23,
+      24,
+      25
+    ],
+    "snap_reasons": [
+      {
+        "cycle": 22,
+        "attempt_id": "cycle22_att02_h1_r4",
+        "status": "ACCEPTED_DOCUMENTED_SNAP",
+        "reasons": [
+          "RF2_HOLD_JUMP_-10.0471PCT_OUTSIDE_PM5PCT"
+        ]
+      },
+      {
+        "cycle": 23,
+        "attempt_id": "cycle23_att01_h0_r4",
+        "status": "ACCEPTED_SNAP_EXCEPTION",
+        "reasons": [
+          "RF2_HOLD_JUMP_-15.7394PCT_OUTSIDE_PM5PCT"
+        ]
+      },
+      {
+        "cycle": 24,
+        "attempt_id": "cycle24_att01_h0_r4",
+        "status": "ACCEPTED_SNAP_EXCEPTION",
+        "reasons": [
+          "RF2_HOLD_JUMP_-24.3409PCT_OUTSIDE_PM5PCT"
+        ]
+      },
+      {
+        "cycle": 25,
+        "attempt_id": "cycle25_att01_h0_r4",
+        "status": "ACCEPTED_SNAP_EXCEPTION",
+        "reasons": [
+          "RF2_HOLD_JUMP_-99.9185PCT_OUTSIDE_PM5PCT"
+        ]
+      }
+    ]
+  },
+  "cost": {
+    "accepted_solver_wall_sec_rollup": 14374.48,
+    "accepted_solver_wall_sec_history_sum": 14374.48,
+    "accepted_cost_attempts_count": 25,
+    "coarse_donor_solver_wall_sec": 738.332,
+    "rejected_solver_wall_sec": 929.653,
+    "total_solver_wall_sec_incl_rejected": 16042.465,
+    "monitoring_overhead_sec": 1293.176,
+    "total_solver_plus_monitoring_sec": 17335.641,
+    "total_driver_wall_sec": 18079.962175,
+    "total_driver_wall_min": 301.33,
+    "cost_rollup_discrepancy": "see accepted_cost_attempts_count vs accepted_cycles; history sum disclosed"
+  },
+  "rf_u": {
+    "raw_accepted_csv": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_RF_u_FROM_0_0_RAW.csv",
+    "sha256": "9AA468762BD1520BAC0A965767ADB29B6BCB4934B58B6BDEBB7AEBE7BA279576",
+    "rows": 1346,
+    "from_0_0": true,
+    "raw_attempt_csv_dir": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/attempts",
+    "plot": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_RF_u_FROM_0_0.png",
+    "plot_sha256": "A70F4E28DFBA6B2E17BFB2576C0BA84726F6E4AE2F75499C5C86B2B77D766B48"
+  },
+  "images": [
+    {
+      "kind": "mesh_only",
+      "path": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_mesh_only.png",
+      "sha256": "A3E4091787F0B655C975DCEB9F6FB103036B66D388DE516FDF7C6978EA2ABD53",
+      "caption": "Case2 V1.2 trigger-governed R1 | job 1432721 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 25 (cycle25_att01_h0_r4) | u2 0.00894264 mm | RF2 4.0387831e-05 kN = 0.0073% complete peak 0.55132741 kN | endpoint peak 0.54712721 kN | 21,492 elements | healing d/h 0/0 | severed cycle 25 | tip_max_x 1.0 | snaps total 4 | raw CSV C2_V12_1432721_CYCLE25_RF_u_FROM_0_0_RAW.csv"
+    },
+    {
+      "kind": "damage_only",
+      "path": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_damage_only.png",
+      "sha256": "AD94220275423FD0540A7B5E5EF257F216FC30F6FAFA402CDE62A4198F959E4A",
+      "caption": "Case2 V1.2 trigger-governed R1 | job 1432721 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 25 (cycle25_att01_h0_r4) | u2 0.00894264 mm | RF2 4.0387831e-05 kN = 0.0073% complete peak 0.55132741 kN | endpoint peak 0.54712721 kN | 21,492 elements | healing d/h 0/0 | severed cycle 25 | tip_max_x 1.0 | snaps total 4 | raw CSV C2_V12_1432721_CYCLE25_RF_u_FROM_0_0_RAW.csv"
+    }
+  ],
+  "snapshot_path": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/attempt_cycle25_att01_h0_r4_mesh_damage_snapshot.json",
+  "snapshot_sha256": "651DA6730DD190B499852DE7246C651A9C322F6891A39992762C6A6257B95362",
+  "raw_files_sha256": {
+    "checkpoint.json": "67A14CADE79521B5DB8CB4ACE6ED1D09DC796620ED86627B616EF655A2A5D7EF",
+    "full_history.json": "1DFDBA59CD5F0DE30977317F6EB18EC4B90EFDF8C2D33B8EF383DF7E2535D358",
+    "cost_accounting.json": "AE68388491733B59D23A808778739773F832D4F6ED6F541019FB176F93F3B110",
+    "cycle_cost_breakdown.json": "0A27517CA8AD705DFEE289246046DB53DD5559C48A88CFFE796D0B5CAEF4FD98",
+    "run_summary.json": "4DE05F3DD3EFBFDE45E0015C3D9F938E7C34D0C53135BD11ED236FC070341943",
+    "config_snapshot.json": "DAD4A5C33CB74A578873B76FF2A6F7E53AAD8D8C9F738B739B82E1464757937A"
+  },
+  "stopping_cycle": 25,
+  "stopping_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+  "stopped_or_failed": false,
+  "cost_rollup_note": "accepted 25 matches cost rollup accepted count 25; accepted solver history sum14374.48s matches rollup14374.48s; rejected1 929.653s; monitoring rollup1293.176s; total solver incl rejected16042.465s plus monitoring=17335.641s; driver wall301.33min; rejected solver-cost share5.79%, attempt share3.85%; snaps4 (source accepted rows)"
+}

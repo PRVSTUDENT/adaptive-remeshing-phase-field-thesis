@@ -1,0 +1,964 @@
+{
+  "schema": "FINAL_OVERNIGHT_HARVEST_MANIFEST_20270102_V1",
+  "date": "2027-01-02",
+  "jobs": [
+    {
+      "job_id": "1432721.mmaster02",
+      "report": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/HARVEST_REPORT_20270102.json",
+      "images": [
+        {
+          "kind": "mesh_only",
+          "path": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_mesh_only.png",
+          "sha256": "A3E4091787F0B655C975DCEB9F6FB103036B66D388DE516FDF7C6978EA2ABD53",
+          "caption": "Case2 V1.2 trigger-governed R1 | job 1432721 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 25 (cycle25_att01_h0_r4) | u2 0.00894264 mm | RF2 4.0387831e-05 kN = 0.0073% complete peak 0.55132741 kN | endpoint peak 0.54712721 kN | 21,492 elements | healing d/h 0/0 | severed cycle 25 | tip_max_x 1.0 | snaps total 4 | raw CSV C2_V12_1432721_CYCLE25_RF_u_FROM_0_0_RAW.csv"
+        },
+        {
+          "kind": "damage_only",
+          "path": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_damage_only.png",
+          "sha256": "AD94220275423FD0540A7B5E5EF257F216FC30F6FAFA402CDE62A4198F959E4A",
+          "caption": "Case2 V1.2 trigger-governed R1 | job 1432721 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 25 (cycle25_att01_h0_r4) | u2 0.00894264 mm | RF2 4.0387831e-05 kN = 0.0073% complete peak 0.55132741 kN | endpoint peak 0.54712721 kN | 21,492 elements | healing d/h 0/0 | severed cycle 25 | tip_max_x 1.0 | snaps total 4 | raw CSV C2_V12_1432721_CYCLE25_RF_u_FROM_0_0_RAW.csv"
+        }
+      ],
+      "rf_u": {
+        "raw_accepted_csv": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_RF_u_FROM_0_0_RAW.csv",
+        "sha256": "9AA468762BD1520BAC0A965767ADB29B6BCB4934B58B6BDEBB7AEBE7BA279576",
+        "rows": 1346,
+        "from_0_0": true,
+        "raw_attempt_csv_dir": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/attempts",
+        "plot": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_RF_u_FROM_0_0.png",
+        "plot_sha256": "A70F4E28DFBA6B2E17BFB2576C0BA84726F6E4AE2F75499C5C86B2B77D766B48"
+      },
+      "report_obj": {
+        "schema": "FINAL_OVERNIGHT_HARVEST_REPORT_20270102_V1",
+        "job_id": "1432721.mmaster02",
+        "case_label": "Case2 V1.2 trigger-governed R1",
+        "final_dir": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1",
+        "pbs_terminal": {
+          "job_state": "F",
+          "Exit_status": "0",
+          "resources_used.walltime": "02:47:25",
+          "resources_used.cput": "03:44:18",
+          "resources_used.mem": "18872184kb",
+          "obittime": "Sat",
+          "comment_tail": "see PBS_QSTAT_X_F_FINAL.txt"
+        },
+        "driver_status": "COMPLETED_SEVERANCE",
+        "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+        "severed": true,
+        "stopped_failed": false,
+        "accepted_cycles": 25,
+        "attempts": 26,
+        "current_cycle_checkpoint": 25,
+        "last_accepted_attempt": "cycle25_att01_h0_r4",
+        "last_accepted_status": "ACCEPTED_SNAP_EXCEPTION",
+        "peaks_kN": {
+          "complete": 0.55132741,
+          "endpoint": 0.54712721,
+          "endpoint_pct_complete": 99.2382
+        },
+        "terminal": {
+          "u2_mm": 0.00894264,
+          "rf2_kN": 4.0387831e-05,
+          "rf2_pct_of_peak": 0.0073,
+          "elem_count": 21492,
+          "q4": 14278,
+          "t3": 7214,
+          "nodes": 18174,
+          "primary_tip_xy_mm": [
+            0.60824912202,
+            0.55913271415
+          ],
+          "tip_max_x_mm": 1.0,
+          "severance_reached": true,
+          "snap_reasons": [
+            "RF2_HOLD_JUMP_-99.9185PCT_OUTSIDE_PM5PCT"
+          ]
+        },
+        "path_exit": {
+          "primary_tip_xy_mm": [
+            0.60824912202,
+            0.55913271415
+          ],
+          "tip_max_x_mm": 1.0,
+          "tip_to_hole_rim_mm": -3.739887385889595e-09,
+          "holes": [
+            [
+              0.65,
+              0.65,
+              0.1
+            ]
+          ],
+          "note": "tip_max_x reaches right specimen boundary at severance; primary tip component may remain at hole rim"
+        },
+        "trigger_cap": {
+          "trigger_count": 17,
+          "cap_governed_count": 2,
+          "trigger_cycles": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            21,
+            22,
+            23,
+            24
+          ],
+          "cap_governed_cycles": [
+            20,
+            25
+          ],
+          "legacy_job_no_stop_accept_trigger": false
+        },
+        "rejections": {
+          "count": 1,
+          "attempt_share_pct": 3.85,
+          "rejected_solver_wall_sec": 929.653,
+          "rejected_cost_share_pct": 5.79,
+          "details": [
+            {
+              "cycle": 22,
+              "attempt_id": "cycle22_att01_h0_r4",
+              "status": "REJECTED_GATE_BREACH",
+              "reasons": [
+                "RF2_HOLD_JUMP_-10.0471PCT_OUTSIDE_PM5PCT"
+              ],
+              "advance_mm": 0.0009,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle21_att01_h0_r4",
+              "elems": 20149
+            }
+          ]
+        },
+        "healing_snaps": {
+          "d_healing_count_total": 0,
+          "h_healing_count_total": 0,
+          "snap_count": 4,
+          "snap_cycles": [
+            22,
+            23,
+            24,
+            25
+          ],
+          "snap_reasons": [
+            {
+              "cycle": 22,
+              "attempt_id": "cycle22_att02_h1_r4",
+              "status": "ACCEPTED_DOCUMENTED_SNAP",
+              "reasons": [
+                "RF2_HOLD_JUMP_-10.0471PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 23,
+              "attempt_id": "cycle23_att01_h0_r4",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-15.7394PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 24,
+              "attempt_id": "cycle24_att01_h0_r4",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-24.3409PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 25,
+              "attempt_id": "cycle25_att01_h0_r4",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-99.9185PCT_OUTSIDE_PM5PCT"
+              ]
+            }
+          ]
+        },
+        "cost": {
+          "accepted_solver_wall_sec_rollup": 14374.48,
+          "accepted_solver_wall_sec_history_sum": 14374.48,
+          "accepted_cost_attempts_count": 25,
+          "coarse_donor_solver_wall_sec": 738.332,
+          "rejected_solver_wall_sec": 929.653,
+          "total_solver_wall_sec_incl_rejected": 16042.465,
+          "monitoring_overhead_sec": 1293.176,
+          "total_solver_plus_monitoring_sec": 17335.641,
+          "total_driver_wall_sec": 18079.962175,
+          "total_driver_wall_min": 301.33,
+          "cost_rollup_discrepancy": "see accepted_cost_attempts_count vs accepted_cycles; history sum disclosed"
+        },
+        "rf_u": {
+          "raw_accepted_csv": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_RF_u_FROM_0_0_RAW.csv",
+          "sha256": "9AA468762BD1520BAC0A965767ADB29B6BCB4934B58B6BDEBB7AEBE7BA279576",
+          "rows": 1346,
+          "from_0_0": true,
+          "raw_attempt_csv_dir": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/attempts",
+          "plot": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_RF_u_FROM_0_0.png",
+          "plot_sha256": "A70F4E28DFBA6B2E17BFB2576C0BA84726F6E4AE2F75499C5C86B2B77D766B48"
+        },
+        "images": [
+          {
+            "kind": "mesh_only",
+            "path": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_mesh_only.png",
+            "sha256": "A3E4091787F0B655C975DCEB9F6FB103036B66D388DE516FDF7C6978EA2ABD53",
+            "caption": "Case2 V1.2 trigger-governed R1 | job 1432721 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 25 (cycle25_att01_h0_r4) | u2 0.00894264 mm | RF2 4.0387831e-05 kN = 0.0073% complete peak 0.55132741 kN | endpoint peak 0.54712721 kN | 21,492 elements | healing d/h 0/0 | severed cycle 25 | tip_max_x 1.0 | snaps total 4 | raw CSV C2_V12_1432721_CYCLE25_RF_u_FROM_0_0_RAW.csv"
+          },
+          {
+            "kind": "damage_only",
+            "path": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/C2_V12_1432721_CYCLE25_damage_only.png",
+            "sha256": "AD94220275423FD0540A7B5E5EF257F216FC30F6FAFA402CDE62A4198F959E4A",
+            "caption": "Case2 V1.2 trigger-governed R1 | job 1432721 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 25 (cycle25_att01_h0_r4) | u2 0.00894264 mm | RF2 4.0387831e-05 kN = 0.0073% complete peak 0.55132741 kN | endpoint peak 0.54712721 kN | 21,492 elements | healing d/h 0/0 | severed cycle 25 | tip_max_x 1.0 | snaps total 4 | raw CSV C2_V12_1432721_CYCLE25_RF_u_FROM_0_0_RAW.csv"
+          }
+        ],
+        "snapshot_path": "results/validation/adaptive_increment_controller_v1/final_1432721_case2_v12_r1/attempt_cycle25_att01_h0_r4_mesh_damage_snapshot.json",
+        "snapshot_sha256": "651DA6730DD190B499852DE7246C651A9C322F6891A39992762C6A6257B95362",
+        "raw_files_sha256": {
+          "checkpoint.json": "67A14CADE79521B5DB8CB4ACE6ED1D09DC796620ED86627B616EF655A2A5D7EF",
+          "full_history.json": "1DFDBA59CD5F0DE30977317F6EB18EC4B90EFDF8C2D33B8EF383DF7E2535D358",
+          "cost_accounting.json": "AE68388491733B59D23A808778739773F832D4F6ED6F541019FB176F93F3B110",
+          "cycle_cost_breakdown.json": "0A27517CA8AD705DFEE289246046DB53DD5559C48A88CFFE796D0B5CAEF4FD98",
+          "run_summary.json": "4DE05F3DD3EFBFDE45E0015C3D9F938E7C34D0C53135BD11ED236FC070341943",
+          "config_snapshot.json": "DAD4A5C33CB74A578873B76FF2A6F7E53AAD8D8C9F738B739B82E1464757937A"
+        },
+        "stopping_cycle": 25,
+        "stopping_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+        "stopped_or_failed": false,
+        "cost_rollup_note": "accepted 25 matches cost rollup accepted count 25; accepted solver history sum14374.48s matches rollup14374.48s; rejected1 929.653s; monitoring rollup1293.176s; total solver incl rejected16042.465s plus monitoring=17335.641s; driver wall301.33min; rejected solver-cost share5.79%, attempt share3.85%; snaps4 (source accepted rows)"
+      }
+    },
+    {
+      "job_id": "1432720.mmaster02",
+      "report": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/HARVEST_REPORT_20270102.json",
+      "images": [
+        {
+          "kind": "mesh_only",
+          "path": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/C3_SURROGATE_1432720_CYCLE39_mesh_only.png",
+          "sha256": "4F651F197B063BFBD30D730B09FBF53EF41CE8FD5865E7FDF09EDD8F45DA9833",
+          "caption": "NON-EQUIVALENT Case3 surrogate | job 1432720 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 39 (cycle39_att01_h0) | u2 0.02831563 mm | RF2 0.00021421373 kN = 0.0364% complete peak 0.5881088 kN | endpoint peak 0.5881088 kN | 44,878 elements | healing d/h 0/0 | severed cycle 39 | tip_max_x 6.5 | snaps total 16 | raw CSV C3_SURROGATE_1432720_CYCLE39_RF_u_FROM_0_0_RAW.csv"
+        },
+        {
+          "kind": "damage_only",
+          "path": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/C3_SURROGATE_1432720_CYCLE39_damage_only.png",
+          "sha256": "0428FC0100D449317D243D4C0CF640BFE997241AB99598F48930B50793D63103",
+          "caption": "NON-EQUIVALENT Case3 surrogate | job 1432720 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 39 (cycle39_att01_h0) | u2 0.02831563 mm | RF2 0.00021421373 kN = 0.0364% complete peak 0.5881088 kN | endpoint peak 0.5881088 kN | 44,878 elements | healing d/h 0/0 | severed cycle 39 | tip_max_x 6.5 | snaps total 16 | raw CSV C3_SURROGATE_1432720_CYCLE39_RF_u_FROM_0_0_RAW.csv"
+        }
+      ],
+      "rf_u": {
+        "raw_accepted_csv": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/C3_SURROGATE_1432720_CYCLE39_RF_u_FROM_0_0_RAW.csv",
+        "sha256": "49654DE00BE569CA31D17BBEDF96AB420331890DCA877D494562C14F0019B581",
+        "rows": 700,
+        "from_0_0": true,
+        "raw_attempt_csv_dir": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/attempts",
+        "plot": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/C3_SURROGATE_1432720_CYCLE39_RF_u_FROM_0_0.png",
+        "plot_sha256": "5967CBF6E5C68D4D92F67FC82A56E796CAE218B15408E7C1F51CD724B4029A15"
+      },
+      "report_obj": {
+        "schema": "FINAL_OVERNIGHT_HARVEST_REPORT_20270102_V1",
+        "job_id": "1432720.mmaster02",
+        "case_label": "NON-EQUIVALENT Case3 surrogate",
+        "final_dir": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3",
+        "pbs_terminal": {
+          "job_state": "F",
+          "Exit_status": "0",
+          "resources_used.walltime": "07:05:15",
+          "resources_used.cput": "08:07:18",
+          "resources_used.mem": "36459484kb",
+          "obittime": "Sat",
+          "comment_tail": "see PBS_QSTAT_X_F_FINAL.txt"
+        },
+        "driver_status": "COMPLETED_SEVERANCE",
+        "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+        "severed": true,
+        "stopped_failed": false,
+        "accepted_cycles": 39,
+        "attempts": 49,
+        "current_cycle_checkpoint": 39,
+        "last_accepted_attempt": "cycle39_att01_h0",
+        "last_accepted_status": "ACCEPTED_SNAP_EXCEPTION",
+        "peaks_kN": {
+          "complete": 0.5881088,
+          "endpoint": 0.5881088,
+          "endpoint_pct_complete": 100.0
+        },
+        "terminal": {
+          "u2_mm": 0.02831563,
+          "rf2_kN": 0.00021421373,
+          "rf2_pct_of_peak": 0.0364,
+          "elem_count": 44878,
+          "q4": 23411,
+          "t3": 21467,
+          "nodes": 34765,
+          "primary_tip_xy_mm": [
+            3.4226649937,
+            6.2330526211
+          ],
+          "tip_max_x_mm": 6.5,
+          "severance_reached": true,
+          "snap_reasons": [
+            "RF2_HOLD_JUMP_-56.0977PCT_OUTSIDE_PM5PCT"
+          ]
+        },
+        "path_exit": {
+          "primary_tip_xy_mm": [
+            3.4226649937,
+            6.2330526211
+          ],
+          "tip_max_x_mm": 6.5,
+          "tip_to_hole_rim_mm": null,
+          "holes": [
+            [
+              3.6500000000000004,
+              5.1000000000000005,
+              1.0
+            ],
+            [
+              2.0,
+              2.0,
+              0.5
+            ],
+            [
+              2.0,
+              10.0,
+              0.5
+            ]
+          ],
+          "note": "tip_max_x reaches right specimen boundary at severance; primary tip component may remain at hole rim"
+        },
+        "trigger_cap": {
+          "trigger_count": 1,
+          "cap_governed_count": 0,
+          "trigger_cycles": [
+            10
+          ],
+          "cap_governed_cycles": [],
+          "legacy_job_no_stop_accept_trigger": false
+        },
+        "rejections": {
+          "count": 10,
+          "attempt_share_pct": 20.41,
+          "rejected_solver_wall_sec": 3568.829,
+          "rejected_cost_share_pct": 16.64,
+          "details": [
+            {
+              "cycle": 5,
+              "attempt_id": "cycle05_att01_h0",
+              "status": "REJECTED_COVERAGE_GUARD",
+              "reasons": [
+                "COVERAGE_GUARD_METRICS_MISSING"
+              ],
+              "advance_mm": 0.000625,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle04_att01_h0",
+              "elems": 12260
+            },
+            {
+              "cycle": 8,
+              "attempt_id": "cycle08_att01_h0",
+              "status": "REJECTED_GATE_BREACH",
+              "reasons": [
+                "RF2_HOLD_JUMP_-6.5771PCT_OUTSIDE_PM5PCT"
+              ],
+              "advance_mm": 0.000625,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle07_att01_h0",
+              "elems": 13946
+            },
+            {
+              "cycle": 9,
+              "attempt_id": "cycle09_att01_h0",
+              "status": "REJECTED_GATE_BREACH",
+              "reasons": [
+                "RF2_HOLD_JUMP_-8.4099PCT_OUTSIDE_PM5PCT"
+              ],
+              "advance_mm": 0.000625,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle08_att02_h1",
+              "elems": 14035
+            },
+            {
+              "cycle": 10,
+              "attempt_id": "cycle10_att01_h0",
+              "status": "REJECTED_GATE_BREACH",
+              "reasons": [
+                "RF2_HOLD_JUMP_-9.6829PCT_OUTSIDE_PM5PCT"
+              ],
+              "advance_mm": 0.00125,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle09_att02_h1",
+              "elems": 14594
+            },
+            {
+              "cycle": 11,
+              "attempt_id": "cycle11_att01_h0",
+              "status": "REJECTED_GATE_BREACH",
+              "reasons": [
+                "RF2_HOLD_JUMP_-10.4738PCT_OUTSIDE_PM5PCT"
+              ],
+              "advance_mm": 0.00125,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle10_att02_h1",
+              "elems": 15829
+            },
+            {
+              "cycle": 12,
+              "attempt_id": "cycle12_att01_h0",
+              "status": "REJECTED_GATE_BREACH",
+              "reasons": [
+                "RF2_HOLD_JUMP_-10.7970PCT_OUTSIDE_PM5PCT"
+              ],
+              "advance_mm": 0.00125,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle11_att02_h1",
+              "elems": 16011
+            },
+            {
+              "cycle": 13,
+              "attempt_id": "cycle13_att01_h0",
+              "status": "REJECTED_GATE_BREACH",
+              "reasons": [
+                "RF2_HOLD_JUMP_-10.7332PCT_OUTSIDE_PM5PCT"
+              ],
+              "advance_mm": 0.00125,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle12_att02_h1",
+              "elems": 17352
+            },
+            {
+              "cycle": 14,
+              "attempt_id": "cycle14_att01_h0",
+              "status": "REJECTED_GATE_BREACH",
+              "reasons": [
+                "RF2_HOLD_JUMP_-9.8045PCT_OUTSIDE_PM5PCT"
+              ],
+              "advance_mm": 0.00125,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle13_att02_h1",
+              "elems": 17446
+            },
+            {
+              "cycle": 15,
+              "attempt_id": "cycle15_att01_h0",
+              "status": "REJECTED_GATE_BREACH",
+              "reasons": [
+                "RF2_HOLD_JUMP_-9.3318PCT_OUTSIDE_PM5PCT"
+              ],
+              "advance_mm": 0.00125,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle14_att02_h1",
+              "elems": 22672
+            },
+            {
+              "cycle": 17,
+              "attempt_id": "cycle17_att01_h0",
+              "status": "REJECTED_GATE_BREACH",
+              "reasons": [
+                "RF2_HOLD_JUMP_-11.3738PCT_OUTSIDE_PM5PCT"
+              ],
+              "advance_mm": 0.000625,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle16_att01_h0",
+              "elems": 22672
+            }
+          ]
+        },
+        "healing_snaps": {
+          "d_healing_count_total": 0,
+          "h_healing_count_total": 0,
+          "snap_count": 16,
+          "snap_cycles": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39
+          ],
+          "snap_reasons": [
+            {
+              "cycle": 8,
+              "attempt_id": "cycle08_att02_h1",
+              "status": "ACCEPTED_DOCUMENTED_SNAP",
+              "reasons": [
+                "RF2_HOLD_JUMP_-6.5771PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 9,
+              "attempt_id": "cycle09_att02_h1",
+              "status": "ACCEPTED_DOCUMENTED_SNAP",
+              "reasons": [
+                "RF2_HOLD_JUMP_-8.4099PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 10,
+              "attempt_id": "cycle10_att02_h1",
+              "status": "ACCEPTED_DOCUMENTED_SNAP",
+              "reasons": [
+                "RF2_HOLD_JUMP_-9.6829PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 11,
+              "attempt_id": "cycle11_att02_h1",
+              "status": "ACCEPTED_DOCUMENTED_SNAP",
+              "reasons": [
+                "RF2_HOLD_JUMP_-10.4738PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 12,
+              "attempt_id": "cycle12_att02_h1",
+              "status": "ACCEPTED_DOCUMENTED_SNAP",
+              "reasons": [
+                "RF2_HOLD_JUMP_-10.7970PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 13,
+              "attempt_id": "cycle13_att02_h1",
+              "status": "ACCEPTED_DOCUMENTED_SNAP",
+              "reasons": [
+                "RF2_HOLD_JUMP_-10.7332PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 14,
+              "attempt_id": "cycle14_att02_h1",
+              "status": "ACCEPTED_DOCUMENTED_SNAP",
+              "reasons": [
+                "RF2_HOLD_JUMP_-9.8045PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 15,
+              "attempt_id": "cycle15_att02_h1",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-9.3318PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 16,
+              "attempt_id": "cycle16_att01_h0",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-10.2919PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 17,
+              "attempt_id": "cycle17_att02_h1",
+              "status": "ACCEPTED_DOCUMENTED_SNAP",
+              "reasons": [
+                "RF2_HOLD_JUMP_-11.3738PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 34,
+              "attempt_id": "cycle34_att01_h0",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-10.5104PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 35,
+              "attempt_id": "cycle35_att01_h0",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-8.3226PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 36,
+              "attempt_id": "cycle36_att01_h0",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-7.2193PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 37,
+              "attempt_id": "cycle37_att01_h0",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-6.7915PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 38,
+              "attempt_id": "cycle38_att01_h0",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-6.8578PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 39,
+              "attempt_id": "cycle39_att01_h0",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-56.0977PCT_OUTSIDE_PM5PCT"
+              ]
+            }
+          ]
+        },
+        "cost": {
+          "accepted_solver_wall_sec_rollup": 15837.644,
+          "accepted_solver_wall_sec_history_sum": 15837.644,
+          "accepted_cost_attempts_count": 39,
+          "coarse_donor_solver_wall_sec": 2041.554,
+          "rejected_solver_wall_sec": 3568.829,
+          "total_solver_wall_sec_incl_rejected": 21448.027,
+          "monitoring_overhead_sec": 94.65,
+          "total_solver_plus_monitoring_sec": 21542.677,
+          "total_driver_wall_sec": 25506.973755,
+          "total_driver_wall_min": 425.12,
+          "cost_rollup_discrepancy": "see accepted_cost_attempts_count vs accepted_cycles; history sum disclosed"
+        },
+        "rf_u": {
+          "raw_accepted_csv": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/C3_SURROGATE_1432720_CYCLE39_RF_u_FROM_0_0_RAW.csv",
+          "sha256": "49654DE00BE569CA31D17BBEDF96AB420331890DCA877D494562C14F0019B581",
+          "rows": 700,
+          "from_0_0": true,
+          "raw_attempt_csv_dir": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/attempts",
+          "plot": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/C3_SURROGATE_1432720_CYCLE39_RF_u_FROM_0_0.png",
+          "plot_sha256": "5967CBF6E5C68D4D92F67FC82A56E796CAE218B15408E7C1F51CD724B4029A15"
+        },
+        "images": [
+          {
+            "kind": "mesh_only",
+            "path": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/C3_SURROGATE_1432720_CYCLE39_mesh_only.png",
+            "sha256": "4F651F197B063BFBD30D730B09FBF53EF41CE8FD5865E7FDF09EDD8F45DA9833",
+            "caption": "NON-EQUIVALENT Case3 surrogate | job 1432720 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 39 (cycle39_att01_h0) | u2 0.02831563 mm | RF2 0.00021421373 kN = 0.0364% complete peak 0.5881088 kN | endpoint peak 0.5881088 kN | 44,878 elements | healing d/h 0/0 | severed cycle 39 | tip_max_x 6.5 | snaps total 16 | raw CSV C3_SURROGATE_1432720_CYCLE39_RF_u_FROM_0_0_RAW.csv"
+          },
+          {
+            "kind": "damage_only",
+            "path": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/C3_SURROGATE_1432720_CYCLE39_damage_only.png",
+            "sha256": "0428FC0100D449317D243D4C0CF640BFE997241AB99598F48930B50793D63103",
+            "caption": "NON-EQUIVALENT Case3 surrogate | job 1432720 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 39 (cycle39_att01_h0) | u2 0.02831563 mm | RF2 0.00021421373 kN = 0.0364% complete peak 0.5881088 kN | endpoint peak 0.5881088 kN | 44,878 elements | healing d/h 0/0 | severed cycle 39 | tip_max_x 6.5 | snaps total 16 | raw CSV C3_SURROGATE_1432720_CYCLE39_RF_u_FROM_0_0_RAW.csv"
+          }
+        ],
+        "snapshot_path": "results/validation/adaptive_increment_controller_v1/final_1432720_surrogate_c3/attempt_cycle39_att01_h0_mesh_damage_snapshot.json",
+        "snapshot_sha256": "8E2CB96EB5E3A8CACE6A98305B22A1CA2CC499D46D9C0D66ADFA2BE7101D2E50",
+        "raw_files_sha256": {
+          "checkpoint.json": "17595B0FA44B08B71CB02C62D8DF6E817430AE565E36E56572C0B1DDB548D108",
+          "full_history.json": "4746EF96E34D7D3F4683BBFFC81D327C0545EA9677878AE16DF77BF5CACF8A0C",
+          "cost_accounting.json": "C9EE5D3B150538D602D7AAA8AB9C065046CA8D872B711728D4202F9B9AFAAD4A",
+          "cycle_cost_breakdown.json": "41D84E29EDD25316CAC5A6BB0174DF77304FD4384CFA1FA1EA3C5B3C3CC238B2",
+          "run_summary.json": "D336D12C635DD8968898E59735425FB2CFBAE74E68A839580A380CD2ED023BAE",
+          "config_snapshot.json": "2A49BE343B428C8CD6901143D3A01BDFDAF4C82380F56730901D3578E65E1878"
+        },
+        "stopping_cycle": 39,
+        "stopping_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+        "stopped_or_failed": false,
+        "cost_rollup_note": "NON-EQUIVALENT surrogate label retained; accepted39 matches rollup count39; solver history sum15837.644s matches rollup; rejected10 3568.829s; monitoring rollup94.65s EXCLUDES donor feed overhead (30m donor feed126.915154s/100 probes) and some per-cycle feed overhead; total solver incl rejected21448.027s; solver+monitoring rollup21542.677s; driver425.12min; rejected solver-cost share16.64%, attempt share20.41%; snaps16 (source accepted rows)"
+      }
+    },
+    {
+      "job_id": "1432672.mmaster02",
+      "report": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/HARVEST_REPORT_20270102.json",
+      "images": [
+        {
+          "kind": "mesh_only",
+          "path": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/C4_REDUCED_1432672_CYCLE11_mesh_only.png",
+          "sha256": "ECC28ADBC8C2323116F772754A341B1257AC886E3C2EA9204F2BB91F5387A0A3",
+          "caption": "Reduced Case4 | job 1432672 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 11 (cycle11_att01_h0) | u2 0.00747007 mm | RF2 0.00108092 kN = 0.1473% complete peak 0.73384602 kN | endpoint peak 0.72710339 kN | 13,442 elements | healing d/h 0/0 | severed cycle 11 | tip_max_x 1.0 | snaps total 2 | raw CSV C4_REDUCED_1432672_CYCLE11_RF_u_FROM_0_0_RAW.csv"
+        },
+        {
+          "kind": "damage_only",
+          "path": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/C4_REDUCED_1432672_CYCLE11_damage_only.png",
+          "sha256": "A8B098EC027E8CBAA80955C14869BB9FC108242F2F73E0C8EF5CDD5C0402588A",
+          "caption": "Reduced Case4 | job 1432672 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 11 (cycle11_att01_h0) | u2 0.00747007 mm | RF2 0.00108092 kN = 0.1473% complete peak 0.73384602 kN | endpoint peak 0.72710339 kN | 13,442 elements | healing d/h 0/0 | severed cycle 11 | tip_max_x 1.0 | snaps total 2 | raw CSV C4_REDUCED_1432672_CYCLE11_RF_u_FROM_0_0_RAW.csv"
+        }
+      ],
+      "rf_u": {
+        "raw_accepted_csv": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/C4_REDUCED_1432672_CYCLE11_RF_u_FROM_0_0_RAW.csv",
+        "sha256": "FA4E23BBDAAFA303752B399FE0659FC71201ADDF5C4F4A79EAAE459C51345C97",
+        "rows": 2377,
+        "from_0_0": true,
+        "raw_attempt_csv_dir": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/attempts",
+        "plot": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/C4_REDUCED_1432672_CYCLE11_RF_u_FROM_0_0.png",
+        "plot_sha256": "4A5BCFE4EAD8394F1388D1B823B5E907A85230BC0BA7E0592B8A2C4BAC158139"
+      },
+      "report_obj": {
+        "schema": "FINAL_OVERNIGHT_HARVEST_REPORT_20270102_V1",
+        "job_id": "1432672.mmaster02",
+        "case_label": "Reduced Case4",
+        "final_dir": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced",
+        "pbs_terminal": {
+          "job_state": "F",
+          "Exit_status": "0",
+          "resources_used.walltime": "13:03:28",
+          "resources_used.cput": "12:31:20",
+          "resources_used.mem": "57670120kb",
+          "obittime": "Sat",
+          "comment_tail": "see PBS_QSTAT_X_F_FINAL.txt"
+        },
+        "driver_status": "COMPLETED_SEVERANCE",
+        "termination_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+        "severed": true,
+        "stopped_failed": false,
+        "accepted_cycles": 11,
+        "attempts": 19,
+        "current_cycle_checkpoint": 11,
+        "last_accepted_attempt": "cycle11_att01_h0",
+        "last_accepted_status": "ACCEPTED_SNAP_EXCEPTION",
+        "peaks_kN": {
+          "complete": 0.73384602,
+          "endpoint": 0.72710339,
+          "endpoint_pct_complete": 99.0812
+        },
+        "terminal": {
+          "u2_mm": 0.00747007,
+          "rf2_kN": 0.00108092,
+          "rf2_pct_of_peak": 0.1473,
+          "elem_count": 13442,
+          "q4": 7237,
+          "t3": 6205,
+          "nodes": 11083,
+          "primary_tip_xy_mm": [
+            0.7693971832,
+            0.55918772057
+          ],
+          "tip_max_x_mm": 1.0,
+          "severance_reached": true,
+          "snap_reasons": [
+            "RF2_HOLD_JUMP_-7.0702PCT_OUTSIDE_PM5PCT"
+          ]
+        },
+        "path_exit": {
+          "primary_tip_xy_mm": [
+            0.7693971832,
+            0.55918772057
+          ],
+          "tip_max_x_mm": 1.0,
+          "tip_to_hole_rim_mm": null,
+          "holes": [],
+          "note": "tip_max_x reaches right specimen boundary at severance; primary tip component may remain at hole rim"
+        },
+        "trigger_cap": {
+          "trigger_count": 0,
+          "cap_governed_count": 0,
+          "trigger_cycles": [],
+          "cap_governed_cycles": [],
+          "legacy_job_no_stop_accept_trigger": true
+        },
+        "rejections": {
+          "count": 8,
+          "attempt_share_pct": 42.11,
+          "rejected_solver_wall_sec": 16447.902,
+          "rejected_cost_share_pct": 39.21,
+          "details": [
+            {
+              "cycle": 1,
+              "attempt_id": "cycle01_att01_h0",
+              "status": "REJECTED_COVERAGE_GUARD",
+              "reasons": [
+                "COVERAGE_COARSE_ELEMENT_AHEAD_4L0_5_ELEMS_MAXH_0.004545MM"
+              ],
+              "advance_mm": 0.0002,
+              "halving_level": 0,
+              "donor_attempt_id": "coarse_donor",
+              "elems": 10373
+            },
+            {
+              "cycle": 3,
+              "attempt_id": "cycle03_att01_h0",
+              "status": "REJECTED_COVERAGE_GUARD",
+              "reasons": [
+                "COVERAGE_DAMAGE_OUTSIDE_REFINED_13_NODES_MAXD_1.0000",
+                "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS"
+              ],
+              "advance_mm": 0.0002,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle02_att01_h0",
+              "elems": 10588
+            },
+            {
+              "cycle": 4,
+              "attempt_id": "cycle04_att01_h0",
+              "status": "REJECTED_COVERAGE_GUARD",
+              "reasons": [
+                "COVERAGE_DAMAGE_OUTSIDE_REFINED_22_NODES_MAXD_1.0000",
+                "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS"
+              ],
+              "advance_mm": 0.0002,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle03_att02_h0",
+              "elems": 11507
+            },
+            {
+              "cycle": 5,
+              "attempt_id": "cycle05_att01_h0",
+              "status": "REJECTED_COVERAGE_GUARD",
+              "reasons": [
+                "COVERAGE_DAMAGE_OUTSIDE_REFINED_1_NODES_MAXD_0.3187",
+                "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS"
+              ],
+              "advance_mm": 0.0002,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle04_att02_h0",
+              "elems": 11843
+            },
+            {
+              "cycle": 8,
+              "attempt_id": "cycle08_att01_h0",
+              "status": "REJECTED_COVERAGE_GUARD",
+              "reasons": [
+                "COVERAGE_DAMAGE_OUTSIDE_REFINED_5_NODES_MAXD_0.3934",
+                "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS"
+              ],
+              "advance_mm": 0.0002,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle07_att01_h0",
+              "elems": 12314
+            },
+            {
+              "cycle": 9,
+              "attempt_id": "cycle09_att01_h0",
+              "status": "REJECTED_COVERAGE_GUARD",
+              "reasons": [
+                "COVERAGE_DAMAGE_OUTSIDE_REFINED_3_NODES_MAXD_0.5743",
+                "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS"
+              ],
+              "advance_mm": 0.0002,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle08_att02_h0",
+              "elems": 12506
+            },
+            {
+              "cycle": 9,
+              "attempt_id": "cycle09_att02_h0",
+              "status": "REJECTED_COVERAGE_GUARD",
+              "reasons": [
+                "COVERAGE_DAMAGE_OUTSIDE_REFINED_3_NODES_MAXD_0.5831",
+                "COVERAGE_SECONDARY_HOTSPOT_OUTSIDE_REFINED_1_COMPONENTS"
+              ],
+              "advance_mm": 0.0002,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle08_att02_h0",
+              "elems": 12672
+            },
+            {
+              "cycle": 10,
+              "attempt_id": "cycle10_att01_h0",
+              "status": "REJECTED_COVERAGE_GUARD",
+              "reasons": [
+                "COVERAGE_DAMAGE_OUTSIDE_REFINED_7_NODES_MAXD_0.9354"
+              ],
+              "advance_mm": 0.0002,
+              "halving_level": 0,
+              "donor_attempt_id": "cycle09_att03_h0",
+              "elems": 13087
+            }
+          ]
+        },
+        "healing_snaps": {
+          "d_healing_count_total": 0,
+          "h_healing_count_total": 0,
+          "snap_count": 2,
+          "snap_cycles": [
+            10,
+            11
+          ],
+          "snap_reasons": [
+            {
+              "cycle": 10,
+              "attempt_id": "cycle10_att02_h0",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-5.5207PCT_OUTSIDE_PM5PCT"
+              ]
+            },
+            {
+              "cycle": 11,
+              "attempt_id": "cycle11_att01_h0",
+              "status": "ACCEPTED_SNAP_EXCEPTION",
+              "reasons": [
+                "RF2_HOLD_JUMP_-7.0702PCT_OUTSIDE_PM5PCT"
+              ]
+            }
+          ]
+        },
+        "cost": {
+          "accepted_solver_wall_sec_rollup": 15238.928,
+          "accepted_solver_wall_sec_history_sum": 17815.051,
+          "accepted_cost_attempts_count": 9,
+          "coarse_donor_solver_wall_sec": 10259.079,
+          "rejected_solver_wall_sec": 16447.902,
+          "total_solver_wall_sec_incl_rejected": 41945.909,
+          "monitoring_overhead_sec": null,
+          "total_solver_plus_monitoring_sec": 41945.909,
+          "total_driver_wall_sec": 46994.557337,
+          "total_driver_wall_min": 783.24,
+          "cost_rollup_discrepancy": "see accepted_cost_attempts_count vs accepted_cycles; history sum disclosed"
+        },
+        "rf_u": {
+          "raw_accepted_csv": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/C4_REDUCED_1432672_CYCLE11_RF_u_FROM_0_0_RAW.csv",
+          "sha256": "FA4E23BBDAAFA303752B399FE0659FC71201ADDF5C4F4A79EAAE459C51345C97",
+          "rows": 2377,
+          "from_0_0": true,
+          "raw_attempt_csv_dir": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/attempts",
+          "plot": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/C4_REDUCED_1432672_CYCLE11_RF_u_FROM_0_0.png",
+          "plot_sha256": "4A5BCFE4EAD8394F1388D1B823B5E907A85230BC0BA7E0592B8A2C4BAC158139"
+        },
+        "images": [
+          {
+            "kind": "mesh_only",
+            "path": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/C4_REDUCED_1432672_CYCLE11_mesh_only.png",
+            "sha256": "ECC28ADBC8C2323116F772754A341B1257AC886E3C2EA9204F2BB91F5387A0A3",
+            "caption": "Reduced Case4 | job 1432672 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 11 (cycle11_att01_h0) | u2 0.00747007 mm | RF2 0.00108092 kN = 0.1473% complete peak 0.73384602 kN | endpoint peak 0.72710339 kN | 13,442 elements | healing d/h 0/0 | severed cycle 11 | tip_max_x 1.0 | snaps total 2 | raw CSV C4_REDUCED_1432672_CYCLE11_RF_u_FROM_0_0_RAW.csv"
+          },
+          {
+            "kind": "damage_only",
+            "path": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/C4_REDUCED_1432672_CYCLE11_damage_only.png",
+            "sha256": "A8B098EC027E8CBAA80955C14869BB9FC108242F2F73E0C8EF5CDD5C0402588A",
+            "caption": "Reduced Case4 | job 1432672 | FINAL ACCEPTED / COMPLETED_SEVERANCE cycle 11 (cycle11_att01_h0) | u2 0.00747007 mm | RF2 0.00108092 kN = 0.1473% complete peak 0.73384602 kN | endpoint peak 0.72710339 kN | 13,442 elements | healing d/h 0/0 | severed cycle 11 | tip_max_x 1.0 | snaps total 2 | raw CSV C4_REDUCED_1432672_CYCLE11_RF_u_FROM_0_0_RAW.csv"
+          }
+        ],
+        "snapshot_path": "results/validation/adaptive_increment_controller_v1/final_1432672_case4_reduced/attempt_cycle11_att01_h0_mesh_damage_snapshot.json",
+        "snapshot_sha256": "E10FD143E09A7E01F514E3CC2737DECD3F2134DDA66E956EA889FB6ABF386648",
+        "raw_files_sha256": {
+          "checkpoint.json": "A8D1C1001F36B754EEEDC985F71AFDC49610E40EC3D6ADB7FEBC3D1AFA06DB5F",
+          "full_history.json": "554214764C8E3483AC79BC6F0CE640ED94D478C10AE6A204BFBDDB8E6859C625",
+          "cost_accounting.json": "087885EC811D56382A9595F333F006EAD76A63CBE37BD02E3EEDDD3F33526AFB",
+          "cycle_cost_breakdown.json": "CBDC2C4A395129E63E66AB2947C976DD7F6929BD9ECA672CC31144F3648A67BC",
+          "run_summary.json": "D2C39F8FC8EAB891A4DBE05CFCB2A89AE86C4B1BFF0786E76675CDC4CAABA0ED",
+          "config_snapshot.json": "05ADDE5AED43B28CABB1EC2318C5115D0341B6E194B6EBF7B6A810A9244B143F"
+        },
+        "stopping_cycle": 11,
+        "stopping_reason": "RF2_TERMINAL_LE_SEVERANCE_FRACTION_OF_PEAK",
+        "stopped_or_failed": false,
+        "cost_rollup_note": "DISCREPANCY: cost rollup accepted_cycle_attempts_count=9 and accepted_solver_wall_sec=15238.928s vs history accepted cycles11 sum17815.051s (difference2576.123s); run_summary last_accepted_cycle=9/label AUTOC4_CYCLE09_ATT03_H0 vs checkpoint accepted_cycles11 and final history accepted row cycle11_att01_h0; final accepted state is cycle11_att01_h0 u2=0.00747007 RF2=0.00108092. Rejected8 solver16447.902s; total solver rollup41945.909s; monitoring overhead not present in cost rollup (0/missing); driver783.24min; rejected solver-cost share39.21%, attempt share42.11%; snaps2; pre-V1.1 legacy job trigger=0 cap=0"
+      }
+    }
+  ],
+  "composite": {
+    "path": "results/validation/adaptive_increment_controller_v1/FINAL_OVERNIGHT_3JOB_3x2_COMPOSITE_20270102.png",
+    "sha256": "BB1EB1A61A693FE7ACA7EFFE160DB586F181FC3291F80243061E5F8B98E3407F",
+    "order": "C2 mesh,C2 damage / surrogate mesh,surrogate damage / C4 mesh,C4 damage"
+  },
+  "combined_report": "results/validation/adaptive_increment_controller_v1/FINAL_OVERNIGHT_HARVEST_20270102.json",
+  "note": "All three jobs F Exit0 COMPLETED_SEVERANCE; raw final roots, all attempt RF-u CSVs, cumulative RF-u from (0,0), separate mesh-only/damage-only PNGs, 3x2 composite, terminal reports; no resubmission."
+}
